@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://dru3usokwlhd3" path="res://addons/mpf-gmc/classes/mpf_slide.gd" id="1_p3hcr"]
 [ext_resource type="Texture2D" uid="uid://balx0owdrfmi2" path="res://assets/sf2_logo_red.png" id="2_b8dkv"]
 
-[node name="MPFSlide" type="Control" unique_id=213916040]
+[node name="CarMbIntro" type="Control" unique_id=213916040]
 layout_mode = 3
 anchors_preset = 0
 offset_right = 1920.0

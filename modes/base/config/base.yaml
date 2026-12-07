@@ -301,31 +301,33 @@ variable_player:
     fighter_letters: 1
 
 event_player:
-  timer_finishing_vega_timer_complete: get_fighter_letter
-  timer_finishing_chunli_timer_complete: get_fighter_letter
-  timer_finishing_ehonda_timer_complete: get_fighter_letter
-  timer_finishing_zangief_timer_complete: get_fighter_letter
-  timer_finishing_sagat_timer_complete: get_fighter_letter
-  timer_finishing_dhalsim_timer_complete: get_fighter_letter
-  timer_finishing_balrog_timer_complete: get_fighter_letter
-  timer_finishing_blanka_timer_complete: get_fighter_letter
+  timer_finishing_vega_timer_started: get_fighter_letter
+  timer_finishing_chunli_timer_started: get_fighter_letter
+  timer_finishing_ehonda_timer_started: get_fighter_letter
+  timer_finishing_zangief_timer_started: get_fighter_letter
+  timer_finishing_sagat_timer_started: get_fighter_letter
+  timer_finishing_dhalsim_timer_started: get_fighter_letter
+  timer_finishing_balrog_timer_started: get_fighter_letter
+  timer_finishing_blanka_timer_started: get_fighter_letter
   mode_guile_mb_started: get_fighter_letter
   mode_millions_started: get_fighter_letter
-  vega_started: get_fighter_letter
-  ehonda_started: get_fighter_letter
-  zangief_started: get_fighter_letter
-  sagat_started: get_fighter_letter
-  dhalsim_started: get_fighter_letter
-  balrog_started: get_fighter_letter
-  blanka_started: get_fighter_letter
-  chunli_started: get_fighter_letter
+  mode_vega_started: get_fighter_letter
+  mode_ehonda_started: get_fighter_letter
+  mode_zangief_started: get_fighter_letter
+  mode_sagat_started: get_fighter_letter
+  mode_dhalsim_started: get_fighter_letter
+  mode_balrog_started: get_fighter_letter
+  mode_blanka_started: get_fighter_letter
+  mode_chunli_started: get_fighter_letter
   skillshot_hit_event: get_fighter_letter
   blanka_frenzy_started: get_fighter_letter
   blanka_frenzy_complete: get_fighter_letter
   guile_mb_base_jackpot_fighter_letter: get_fighter_letter
-  logicblock_center_standups_hits_updated{device.counters.center_standups_hits.value==24}: get_fighter_letter
+  logicblock_center_standups_hits_updated{device.counters.center_standups_hits.value==12}: get_fighter_letter
   cammy_combos_started: get_fighter_letter
   timer_cammy_combos_outro_timer_complete: get_fighter_letter
+  mode_car_mb_started: get_fighter_letter
+  
 
 sound_player:
   extra_ball_fighter_letters_1_awarded:
