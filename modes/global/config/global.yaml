@@ -345,6 +345,11 @@ random_event_player:
       ehonda_started{current_player.ehonda_completed!=1}: 12
       sagat_started{current_player.sagat_completed!=1}: 12
       dhalsim_started{current_player.dhalsim_completed!=1}: 12
+  # Random bonus stage, each one once per game
+  choose_bonus_stage:
+    events:
+      car_mb_started{current_player.car_mb_played!=1}: 1
+      car_mb2_started{current_player.car_mb2_played!=1}: 1
 
 timers:
   right_ramp_fight_timer:
@@ -362,7 +367,7 @@ timers:
     tick_interval: 1s
     control_events:
       - action: restart
-        event: left_orbit_hit{current_player.fight_running!=1}
+        event: left_orbit_hit{current_player.fight_running!=1 and not mode.car_mb2.active}
       - action: restart
         event: valid_action_button
   super_meter_timer:
@@ -441,6 +446,12 @@ variable_player:
     ramp_mode_running:
       int: 1
       action: set
+    bonus_stages_played: 1
+  car_mb2_started:
+    ramp_mode_running:
+      int: 1
+      action: set
+    bonus_stages_played: 1
   timer_skillshot_timer_complete:
     skillshot_running:
       int: 0
@@ -600,13 +611,16 @@ counters:
     direction: up
     persist_state: true
   car_loop_spinner_hits:
-    count_events: s_loop_spinner_active
+    # Spins during a bonus stage don't count, so field comes back at 0/60
+    count_events: s_loop_spinner_active{not mode.car_mb.active and not mode.car_mb2.active}
     starting_count: 0
     count_complete_value: 60
     direction: up
     persist_state: true
     disable_on_complete: true
     events_when_complete: car_mb_qualified_event
+    # 2 = total number of bonus stages. After the last one the counter stays at 60/60.
+    restart_events: mode_car_mb_started{current_player.bonus_stages_played<2}, mode_car_mb2_started{current_player.bonus_stages_played<2}
     reset_on_complete: false
   super_meter_counter:
     count_events: s_pop_bumper_active{device.counters.super_meter_counter.value<20 and current_player.super_meter_running!=1}, s_pop_standup_3_active{device.counters.super_meter_counter.value<20 and current_player.super_meter_running!=1}, s_pop_standup_2_active{device.counters.super_meter_counter.value<20 and current_player.super_meter_running!=1}, s_pop_standup_1_active{device.counters.super_meter_counter.value<20 and current_player.super_meter_running!=1}

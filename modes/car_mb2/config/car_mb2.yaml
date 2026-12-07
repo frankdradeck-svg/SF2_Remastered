@@ -1,0 +1,270 @@
+#config_version=6
+
+# Car Multiball 2 (junkyard bonus stage). The right ramp stays up throughout.
+# Build phase:   hit the one lit random shot (custom_code/junkyard_shots.py).
+#                Each adds 5M to a 5M jackpot.
+# Jackpot phase: every center standup hit scores the jackpot and damages the car.
+
+mode:
+  start_events: car_mb2_started
+  stop_events: ball_will_end, multiball_car_mb2_ended
+  priority: 300
+
+event_player:
+  s_center_standup_1_active{current_player.jackpot_time==1}: car_junkyard_jackpot
+  s_center_standup_2_active{current_player.jackpot_time==1}: car_junkyard_jackpot
+  s_center_standup_3_active{current_player.jackpot_time==1}: car_junkyard_jackpot
+
+sound_player:
+  mode_car_mb2_started:
+    car_mb2:
+      bus: music
+    bonus_stage_start:
+      bus: voice_boost
+  car_junkyard_shot_hit:
+    good_shot_randomizer:
+      bus: voice_loud
+  car_junkyard_jackpot:
+    car_mb_jackpot:
+      bus: voice_boost
+    car_mb_damage:
+      bus: effects_loud
+  logicblock_junkyard_standups_hits_updated{device.counters.junkyard_standups_hits.value==8}:
+    car_mb_progress_1:
+      bus: voice_boost
+  logicblock_junkyard_standups_hits_updated{device.counters.junkyard_standups_hits.value==16}:
+    car_mb_progress_2:
+      bus: voice_boost
+  logicblock_junkyard_standups_hits_updated{device.counters.junkyard_standups_hits.value==24}:
+    car_3:
+      bus: voice_boost
+  logicblock_junkyard_standups_hits_updated{device.counters.junkyard_standups_hits.value==30}:
+    car_4:
+      bus: voice_boost
+
+queue_relay_player:
+  balldevice_bd_left_vuk_ball_eject_attempt{current_player.car_junkyard_intro_complete!=1}:
+    post: car_junkyard_intro_event
+    wait_for: timer_car_junkyard_intro_timer_complete
+
+slide_player:
+  mode_car_mb2_started:
+    car_junkyard_dmg0:
+      action: play
+    field:
+      action: remove
+    car_junkyard_intro:
+      expire: 3s
+  timer_car_junkyard_intro_timer_complete:
+    car_junkyard_build:
+      action: play
+      priority: 3
+  timer_car_junkyard_jackpot_timer_complete:
+    car_junkyard_build:
+      action: play
+      priority: 3
+    car_mb_jackpot_time:
+      action: remove
+  timer_car_junkyard_build_timer_complete:
+    car_mb_jackpot_time:
+      action: play
+      priority: 3
+    car_junkyard_build:
+      action: remove
+  logicblock_junkyard_standups_hits_updated{device.counters.junkyard_standups_hits.value==2}:
+    car_junkyard_dmg1:
+      action: play
+      priority: 1
+    car_junkyard_dmg0:
+      action: remove
+  logicblock_junkyard_standups_hits_updated{device.counters.junkyard_standups_hits.value==4}:
+    car_junkyard_dmg2:
+      action: play
+      priority: 1
+    car_junkyard_dmg1:
+      action: remove
+  logicblock_junkyard_standups_hits_updated{device.counters.junkyard_standups_hits.value==6}:
+    car_junkyard_dmg3:
+      action: play
+      priority: 1
+    car_junkyard_dmg2:
+      action: remove
+  logicblock_junkyard_standups_hits_updated{device.counters.junkyard_standups_hits.value==10}:
+    car_junkyard_dmg4:
+      action: play
+      priority: 1
+    car_junkyard_dmg3:
+      action: remove
+  logicblock_junkyard_standups_hits_updated{device.counters.junkyard_standups_hits.value==14}:
+    car_junkyard_dmg5:
+      action: play
+      priority: 1
+    car_junkyard_dmg4:
+      action: remove
+  logicblock_junkyard_standups_hits_updated{device.counters.junkyard_standups_hits.value==18}:
+    car_junkyard_dmg6:
+      action: play
+      priority: 1
+    car_junkyard_dmg5:
+      action: remove
+  logicblock_junkyard_standups_hits_updated{device.counters.junkyard_standups_hits.value==22}:
+    car_junkyard_dmg7:
+      action: play
+      priority: 1
+    car_junkyard_dmg6:
+      action: remove
+  logicblock_junkyard_standups_hits_updated{device.counters.junkyard_standups_hits.value==26}:
+    car_junkyard_dmg8:
+      action: play
+      priority: 1
+    car_junkyard_dmg7:
+      action: remove
+  logicblock_junkyard_standups_hits_updated{device.counters.junkyard_standups_hits.value==30}:
+    car_junkyard_dmg9:
+      action: play
+      priority: 1
+    car_junkyard_dmg8:
+      action: remove
+
+show_player:
+  mode_car_mb2_started:
+    car_mb_idle:
+      speed: 12
+  multiball_car_mb2_timer_start:
+    flash_color:
+      key: ball_save2
+      speed: 2
+      show_tokens:
+        lights: led_shoot_again
+        color: red
+  multiball_car_mb2_hurry_up:
+    flash_color:
+      key: ball_save2
+      speed: 4
+      show_tokens:
+        lights: led_shoot_again
+        color: red
+  multiball_car_mb2_shoot_again_ended:
+    ball_save2: stop
+  # Center standups flash only during the jackpot phase
+  timer_car_junkyard_build_timer_complete:
+    flash_color:
+      key: junkyard_standups
+      speed: 6
+      show_tokens:
+        lights: led_extra_ball
+        color: red
+  timer_car_junkyard_jackpot_timer_complete:
+    junkyard_standups: stop
+  car_junkyard_shot_hit:
+    flash_color:
+      key: junkyard_shot_hit
+      speed: 6
+      priority: 1
+      loops: 2
+      show_tokens:
+        lights: led_flasher_middle
+        color: white
+  car_junkyard_jackpot:
+    car_mb_hit_single:
+      speed: 6
+      priority: 1
+      loops: 2
+
+multiballs:
+  car_mb2:
+    ball_count: 2
+    shoot_again: 30s
+    hurry_up_time: 10s
+    grace_period: 5s
+    start_events: mode_car_mb2_started
+
+counters:
+  junkyard_standups_hits:
+    count_events: car_junkyard_jackpot
+    starting_count: 0
+    direction: up
+    persist_state: false
+    start_enabled: true
+
+timers:
+  car_junkyard_intro_timer:
+    start_value: 2
+    end_value: 0
+    direction: down
+    tick_interval: 1s
+    control_events:
+      - action: start
+        event: car_junkyard_intro_event
+  car_junkyard_build_timer:
+    start_value: 15
+    end_value: 0
+    direction: down
+    tick_interval: 1s
+    control_events:
+      - action: start
+        event: timer_car_junkyard_intro_timer_complete
+      - action: restart
+        event: timer_car_junkyard_jackpot_timer_complete
+  car_junkyard_jackpot_timer:
+    start_value: 10
+    end_value: 0
+    direction: down
+    tick_interval: 1s
+    control_events:
+      - action: restart
+        event: timer_car_junkyard_build_timer_complete
+
+variable_player:
+  mode_car_mb2_started:
+    jackpot_time:
+      int: 0
+      action: set
+    jackpot_value:
+      int: 5000000
+      action: set
+    car_hits:
+      int: 0
+      action: set
+    car_mb_qualified:
+      int: 0
+      action: set
+    car_mb2_played:
+      int: 1
+      action: set
+    car_junkyard_intro_complete:
+      int: 0
+      action: set
+  car_junkyard_intro_event:
+    car_junkyard_intro_complete:
+      int: 1
+      action: set
+  car_junkyard_shot_hit:
+    jackpot_value: 5000000
+  timer_car_junkyard_build_timer_complete:
+    jackpot_time:
+      int: 1
+      action: set
+  timer_car_junkyard_jackpot_timer_complete:
+    jackpot_time:
+      int: 0
+      action: set
+    # Back to the 5M base each round. Delete these 3 lines to keep building instead.
+    jackpot_value:
+      int: 5000000
+      action: set
+  car_junkyard_jackpot:
+    score: current_player.jackpot_value
+  logicblock_junkyard_standups_hits_updated:
+    car_hits:
+      int: value
+      action: set
+  # Same time-left variables as Car Multiball 1, so the slides can be shared
+  timer_car_junkyard_build_timer_tick:
+    car_mb_smash_time_left:
+      int: device.timers.car_junkyard_build_timer.ticks
+      action: set
+  timer_car_junkyard_jackpot_timer_tick:
+    car_mb_jackpot_time_left:
+      int: device.timers.car_junkyard_jackpot_timer.ticks
+      action: set
