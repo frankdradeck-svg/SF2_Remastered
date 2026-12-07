@@ -77,54 +77,105 @@ slide_player:
       priority: 1
     car_junkyard_dmg0:
       action: remove
+    car_junkyard_hit_dmg0_to_dmg1:
+      expire: 2s
+      priority: 2
   logicblock_junkyard_standups_hits_updated{device.counters.junkyard_standups_hits.value==4}:
     car_junkyard_dmg2:
       action: play
       priority: 1
     car_junkyard_dmg1:
       action: remove
+    car_junkyard_hit_dmg1_to_dmg2:
+      expire: 2s
+      priority: 2
   logicblock_junkyard_standups_hits_updated{device.counters.junkyard_standups_hits.value==6}:
     car_junkyard_dmg3:
       action: play
       priority: 1
     car_junkyard_dmg2:
       action: remove
+    car_junkyard_hit_dmg2_to_dmg3:
+      expire: 2s
+      priority: 2
+  logicblock_junkyard_standups_hits_updated{device.counters.junkyard_standups_hits.value==8}:
+    car_junkyard_hit_dmg3_to_dmg3:
+      expire: 2s
+      priority: 2
   logicblock_junkyard_standups_hits_updated{device.counters.junkyard_standups_hits.value==10}:
     car_junkyard_dmg4:
       action: play
       priority: 1
     car_junkyard_dmg3:
       action: remove
+    car_junkyard_hit_dmg3_to_dmg4:
+      expire: 2s
+      priority: 2
+  logicblock_junkyard_standups_hits_updated{device.counters.junkyard_standups_hits.value==12}:
+    car_junkyard_hit_dmg4_to_dmg4:
+      expire: 2s
+      priority: 2
   logicblock_junkyard_standups_hits_updated{device.counters.junkyard_standups_hits.value==14}:
     car_junkyard_dmg5:
       action: play
       priority: 1
     car_junkyard_dmg4:
       action: remove
+    car_junkyard_hit_dmg4_to_dmg5:
+      expire: 2s
+      priority: 2
+  logicblock_junkyard_standups_hits_updated{device.counters.junkyard_standups_hits.value==16}:
+    car_junkyard_hit_dmg5_to_dmg5:
+      expire: 2s
+      priority: 2
   logicblock_junkyard_standups_hits_updated{device.counters.junkyard_standups_hits.value==18}:
     car_junkyard_dmg6:
       action: play
       priority: 1
     car_junkyard_dmg5:
       action: remove
+    car_junkyard_hit_dmg5_to_dmg6:
+      expire: 2s
+      priority: 2
+  logicblock_junkyard_standups_hits_updated{device.counters.junkyard_standups_hits.value==20}:
+    car_junkyard_hit_dmg6_to_dmg6:
+      expire: 2s
+      priority: 2
   logicblock_junkyard_standups_hits_updated{device.counters.junkyard_standups_hits.value==22}:
     car_junkyard_dmg7:
       action: play
       priority: 1
     car_junkyard_dmg6:
       action: remove
+    car_junkyard_hit_dmg6_to_dmg7:
+      expire: 2s
+      priority: 2
+  logicblock_junkyard_standups_hits_updated{device.counters.junkyard_standups_hits.value==24}:
+    car_junkyard_hit_dmg7_to_dmg7:
+      expire: 2s
+      priority: 2
   logicblock_junkyard_standups_hits_updated{device.counters.junkyard_standups_hits.value==26}:
     car_junkyard_dmg8:
       action: play
       priority: 1
     car_junkyard_dmg7:
       action: remove
+    car_junkyard_hit_dmg7_to_dmg8:
+      expire: 2s
+      priority: 2
+  logicblock_junkyard_standups_hits_updated{device.counters.junkyard_standups_hits.value==28}:
+    car_junkyard_hit_dmg8_to_dmg8:
+      expire: 2s
+      priority: 2
   logicblock_junkyard_standups_hits_updated{device.counters.junkyard_standups_hits.value==30}:
     car_junkyard_dmg9:
       action: play
       priority: 1
     car_junkyard_dmg8:
       action: remove
+    car_junkyard_hit_dmg8_to_dmg9:
+      expire: 2s
+      priority: 2
 
 show_player:
   mode_car_mb2_started:
