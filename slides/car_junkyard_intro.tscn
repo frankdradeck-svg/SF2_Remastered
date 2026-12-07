@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://dru3usokwlhd3" path="res://addons/mpf-gmc/classes/mpf_slide.gd" id="1_yr06i"]
 [ext_resource type="Texture2D" uid="uid://bfax86b0fvgf5" path="res://assets/3rd_strike_logo.png" id="2_yr06i"]
 
-[node name="MPFSlide" type="Control" unique_id=213916040]
+[node name="CarJunkyardIntro" type="Control" unique_id=213916040]
 layout_mode = 3
 anchors_preset = 0
 offset_right = 1920.0

@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://dru3usokwlhd3" path="res://addons/mpf-gmc/classes/mpf_slide.gd" id="1_36ved"]
 [ext_resource type="Texture2D" uid="uid://djxdqqqvyow2l" path="res://assets/car_junkyard_damage_2.png" id="2_36ved"]
 
-[node name="Field" type="Control" unique_id=2085516752]
+[node name="CarJunkyardDmg2" type="Control" unique_id=2085516752]
 layout_mode = 3
 anchors_preset = 0
 offset_right = 1920.0
