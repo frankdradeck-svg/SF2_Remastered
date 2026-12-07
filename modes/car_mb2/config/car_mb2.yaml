@@ -17,7 +17,7 @@ event_player:
 
 sound_player:
   mode_car_mb2_started:
-    car_mb2:
+    car_mb3:
       bus: music
     bonus_stage_start:
       bus: voice_boost
