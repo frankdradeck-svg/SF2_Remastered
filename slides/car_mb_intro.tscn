@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://wxd5kaxnh8ln"]
 
 [ext_resource type="Script" uid="uid://dru3usokwlhd3" path="res://addons/mpf-gmc/classes/mpf_slide.gd" id="1_p3hcr"]
+[ext_resource type="Texture2D" uid="uid://balx0owdrfmi2" path="res://assets/sf2_logo_red.png" id="2_b8dkv"]
 
 [node name="MPFSlide" type="Control" unique_id=213916040]
 layout_mode = 3
@@ -30,3 +31,7 @@ offset_bottom = 792.0
 theme_override_constants/outline_size = 14
 theme_override_font_sizes/font_size = 80
 text = "Shoot center standups to build jackpot value"
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2074019269]
+position = Vector2(479, 391)
+texture = ExtResource("2_b8dkv")

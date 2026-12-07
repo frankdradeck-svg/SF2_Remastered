@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://oham7hpn2x2f"]
+
+[ext_resource type="Script" uid="uid://dru3usokwlhd3" path="res://addons/mpf-gmc/classes/mpf_slide.gd" id="1_qo331"]
+[ext_resource type="Texture2D" uid="uid://d336hgdsy0vut" path="res://assets/car_junkyard_damage_8.png" id="2_qo331"]
+
+[node name="Field" type="Control" unique_id=2085516752]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+script = ExtResource("1_qo331")
+metadata/_custom_type_script = "uid://dru3usokwlhd3"
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1356588586]
+position = Vector2(962, 539)
+texture = ExtResource("2_qo331")

@@ -1,0 +1,581 @@
+diff --git a/config/config.yaml b/config/config.yaml
+index 9c24876..9e0730a 100644
+--- a/config/config.yaml
++++ b/config/config.yaml
+@@ -10,6 +10,7 @@ modes:
+  - guile_mb
+  - bonus
+  - car_mb
++ - car_mb2
+  - sagat
+  - blanka
+  - dhalsim
+@@ -52,6 +53,7 @@ custom_code:
+   - custom_code.chunli.ChunLi
+   - custom_code.power_shots.PowerShots
+   - custom_code.lane_lights.LaneLights
++  - custom_code.junkyard_shots.JunkyardShots
+ 
+ lights:
+   led_left_middle_gi_1:
+@@ -617,7 +619,7 @@ diverters:
+     type: hold
+     activate_events: fight_qualified_event, ball_started{current_player.fight_qualified==1 or current_player.fighter_mode_qualified==1}, logicblock_chunli_hits_hit{remaining==1}, logicblock_vega_hits_hit{remaining==1}, mode_field_started{current_player.fight_qualified==1 or current_player.fighter_mode_qualified==1}, logicblock_blanka_hits_hit{remaining==1}, logicblock_zangief_hits_hit{remaining==1}, logicblock_sagat_hits_hit{remaining==1}, logicblock_dhalsim_hits_hit{remaining==1}, logicblock_balrog_hits_hit{remaining==1}, logicblock_ehonda_hits_hit{remaining==1}, get_fighter_letter_field
+     enable_events: ball_started, multiball_guile_mb_ended
+-    deactivate_events: mode_car_mb_started, vega_started{device.counters.vega_hits.value<2}, chunli_started{device.counters.chunli_hits.value<2}, mode_field_started{current_player.fight_qualified!=1 and current_player.fighter_mode_qualified!=1}, ball_ended, game_ending, ehonda_started{device.counters.ehonda_hits.value<2}, blanka_started{device.counters.blanka_hits.value<2}, dhalsim_started{device.counters.dhalsim_hits.value<2}, sagat_started{device.counters.sagat_hits.value<2}, balrog_started{device.counters.balrog_hits.value<2}, zangief_started{device.counters.zangief_hits.value<2}, mode_akuma_started, mode_akuma_build_started, mode_fighter_mode_select_started, cammy_combos_started
++    deactivate_events: mode_car_mb_started, mode_car_mb2_started, vega_started{device.counters.vega_hits.value<2}, chunli_started{device.counters.chunli_hits.value<2}, mode_field_started{current_player.fight_qualified!=1 and current_player.fighter_mode_qualified!=1}, ball_ended, game_ending, ehonda_started{device.counters.ehonda_hits.value<2}, blanka_started{device.counters.blanka_hits.value<2}, dhalsim_started{device.counters.dhalsim_hits.value<2}, sagat_started{device.counters.sagat_hits.value<2}, balrog_started{device.counters.balrog_hits.value<2}, zangief_started{device.counters.zangief_hits.value<2}, mode_akuma_started, mode_akuma_build_started, mode_fighter_mode_select_started, cammy_combos_started
+     disable_events: ball_ended, game_ending, guile_mb_started
+     targets_when_active: playfield
+     targets_when_inactive: playfield
+@@ -625,8 +627,8 @@ diverters:
+   right_ramp:
+     activation_coil: c_right_ramp_divert
+     type: hold
+-    activate_events: valid_action_button, left_orbit_hit, mode_akuma_build_started, mode_akuma_started, mode_millions_started, ramp_skillshot_start
+-    deactivate_events: guile_mb_started, timer_right_ramp_field_timer_complete{current_player.ramp_mode_running!=1}, timer_right_ramp_fight_timer_complete{current_player.ramp_mode_running!=1}, sw_skillshot_ramp_trigger{current_player.ramp_mode_running!=1}, mode_akuma_ended, vega_started, chunli_started, ball_ended, game_ending, zangief_started, blanka_started, dhalsim_started, sagat_started, balrog_started, ehonda_started, mode_millions_ended, cammy_combos_started, ramp_skillshot_hit{current_player.ramp_mode_running!=1}, timer_skillshot_timer_complete{current_player.ramp_mode_running!=1}
++    activate_events: mode_car_mb2_started, valid_action_button, left_orbit_hit, mode_akuma_build_started, mode_akuma_started, mode_millions_started, ramp_skillshot_start
++    deactivate_events: mode_car_mb2_stopped, guile_mb_started, timer_right_ramp_field_timer_complete{current_player.ramp_mode_running!=1}, timer_right_ramp_fight_timer_complete{current_player.ramp_mode_running!=1}, sw_skillshot_ramp_trigger{current_player.ramp_mode_running!=1}, mode_akuma_ended, vega_started, chunli_started, ball_ended, game_ending, zangief_started, blanka_started, dhalsim_started, sagat_started, balrog_started, ehonda_started, mode_millions_ended, cammy_combos_started, ramp_skillshot_hit{current_player.ramp_mode_running!=1}, timer_skillshot_timer_complete{current_player.ramp_mode_running!=1}
+     targets_when_active: playfield
+     targets_when_inactive: playfield
+     disable_events: ball_ended, game_ending
+@@ -710,6 +712,10 @@ player_vars:
+     initial_value: 0
+   car_mb_played:
+     initial_value: 0
++  car_mb2_played:
++    initial_value: 0
++  bonus_stages_played:
++    initial_value: 0
+   fights_completed:
+     initial_value: 0
+   torpedo_hits_count:
+diff --git a/custom_code/junkyard_shots.py b/custom_code/junkyard_shots.py
+new file mode 100644
+index 0000000..80cd92a
+--- /dev/null
++++ b/custom_code/junkyard_shots.py
+@@ -0,0 +1,90 @@
++import random
++
++from mpf.core.custom_code import CustomCode
++
++
++class JunkyardShots(CustomCode):
++    """Car Multiball 2 build phase: one random lit shot at a time.
++
++    Posts car_junkyard_shot_hit each time the lit shot is collected, then
++    lights a different one, until the build timer runs out. The Chun-Li ramp
++    is left out because the right ramp stays up for the whole mode.
++
++    The flashing lights reuse the power_shot_selected_* and
++    power_shot_flash_stop_* shows that already live in global.yaml.
++    """
++
++    MODE = "car_mb2"
++
++    SHOTS = {
++        "s_left_vuk_active": "led_honda_double",
++        "s_right_vuk_active": "led_balrog_double",
++        "s_left_orbit_rollover_active": "led_blanka_double",
++        "spinner_center_spinner_active": "led_dhalsim_double",
++        "s_zangief_active": "led_zangief_double",
++        "s_guile_opto_active": "led_guile_double",
++        "spinner_loop_spinner_active": "led_ryu_double",
++    }
++
++    # One ball rolls through both of these on a loop, so never light one
++    # straight after the other (it would collect itself).
++    SAME_PATH = {
++        "spinner_loop_spinner_active": "s_left_orbit_rollover_active",
++        "s_left_orbit_rollover_active": "spinner_loop_spinner_active",
++    }
++
++    def on_load(self):
++        self.lit_shot = None
++        self.last_shot = None
++
++        add_handler = self.machine.events.add_handler
++
++        add_handler("timer_car_junkyard_intro_timer_complete", self.build_start)
++        add_handler("timer_car_junkyard_jackpot_timer_complete", self.build_start)
++        add_handler("timer_car_junkyard_build_timer_complete", self.build_stop)
++        add_handler(f"mode_{self.MODE}_started", self.mode_started)
++        add_handler(f"mode_{self.MODE}_stopped", self.build_stop)
++
++        for shot in self.SHOTS:
++            add_handler(shot, self.shot_hit, shot=shot)
++
++    def mode_started(self, **kwargs):
++        # The intro ball is kicked out of the left VUK, so don't light that first.
++        self.lit_shot = None
++        self.last_shot = "s_left_vuk_active"
++
++    def build_start(self, **kwargs):
++        if self.machine.modes[self.MODE].active:
++            self.light_new_shot()
++
++    def build_stop(self, **kwargs):
++        self.unlight_shot()
++
++    def shot_hit(self, shot, **kwargs):
++        if shot != self.lit_shot:
++            return
++
++        self.machine.events.post("car_junkyard_shot_hit")
++        self.light_new_shot()
++
++    def light_new_shot(self):
++        self.unlight_shot()
++
++        # Never repeat the last shot, or one on the same ball path.
++        blocked = (self.last_shot, self.SAME_PATH.get(self.last_shot))
++        self.lit_shot = random.choice(
++            [shot for shot in self.SHOTS if shot not in blocked]
++        )
++
++        light = self.SHOTS[self.lit_shot]
++        self.machine.events.post(f"power_shot_selected_{light}")
++        self.machine.log.info("Junkyard shot lit: %s -> %s", self.lit_shot, light)
++
++    def unlight_shot(self):
++        if not self.lit_shot:
++            return
++
++        light = self.SHOTS[self.lit_shot]
++        self.machine.events.post(f"power_shot_flash_stop_{light}")
++        self.last_shot = self.lit_shot
++        self.lit_shot = None
+diff --git a/modes/base/config/base.yaml b/modes/base/config/base.yaml
+index 42f1adf..7da5043 100644
+--- a/modes/base/config/base.yaml
++++ b/modes/base/config/base.yaml
+@@ -327,6 +327,8 @@ event_player:
+   cammy_combos_started: get_fighter_letter
+   timer_cammy_combos_outro_timer_complete: get_fighter_letter
+   mode_car_mb_started: get_fighter_letter
++  mode_car_mb2_started: get_fighter_letter
++  logicblock_junkyard_standups_hits_updated{device.counters.junkyard_standups_hits.value==12}: get_fighter_letter
+   
+ 
+ sound_player:
+diff --git a/modes/blanka_frenzy/config/blanka_frenzy.yaml b/modes/blanka_frenzy/config/blanka_frenzy.yaml
+index 6174188..2feb516 100644
+--- a/modes/blanka_frenzy/config/blanka_frenzy.yaml
++++ b/modes/blanka_frenzy/config/blanka_frenzy.yaml
+@@ -2,7 +2,7 @@
+ 
+ mode:
+   start_events: blanka_frenzy_started
+-  stop_events: timer_blanka_frenzy_outro_timer_complete, timer_blanka_frenzy_timer_complete, choose_fighter_mode, ball_will_end, chunli_started, vega_started, guile_mb_started, car_mb_started, blanka_started, zangief_started, dhalsim_started, balrog_started, sagat_started, ehonda_started, timer_ken_hurry_outro_timer_complete, timer_finishing_ken_timer_complete
++  stop_events: timer_blanka_frenzy_outro_timer_complete, timer_blanka_frenzy_timer_complete, choose_fighter_mode, ball_will_end, chunli_started, vega_started, guile_mb_started, car_mb_started, car_mb2_started, blanka_started, zangief_started, dhalsim_started, balrog_started, sagat_started, ehonda_started, timer_ken_hurry_outro_timer_complete, timer_finishing_ken_timer_complete
+   priority: 200
+ 
+ variable_player:
+diff --git a/modes/cammy_combos/config/cammy_combos.yaml b/modes/cammy_combos/config/cammy_combos.yaml
+index 8ca44d1..f1bde6a 100644
+--- a/modes/cammy_combos/config/cammy_combos.yaml
++++ b/modes/cammy_combos/config/cammy_combos.yaml
+@@ -2,7 +2,7 @@
+ 
+ mode:
+   start_events: cammy_combos_started
+-  stop_events: timer_cammy_combos_outro_timer_complete, ball_will_end, chunli_started, vega_started, guile_mb_started, car_mb_started, blanka_started, zangief_started, dhalsim_started, balrog_started, sagat_started, ehonda_started, timer_ken_hurry_outro_timer_complete, timer_finishing_ken_timer_complete
++  stop_events: timer_cammy_combos_outro_timer_complete, ball_will_end, chunli_started, vega_started, guile_mb_started, car_mb_started, car_mb2_started, blanka_started, zangief_started, dhalsim_started, balrog_started, sagat_started, ehonda_started, timer_ken_hurry_outro_timer_complete, timer_finishing_ken_timer_complete
+   priority: 200
+ 
+ variable_player:
+diff --git a/modes/car_mb2/config/car_mb2.yaml b/modes/car_mb2/config/car_mb2.yaml
+new file mode 100644
+index 0000000..711ba14
+--- /dev/null
++++ b/modes/car_mb2/config/car_mb2.yaml
+@@ -0,0 +1,270 @@
++#config_version=6
++
++# Car Multiball 2 (junkyard bonus stage). The right ramp stays up throughout.
++# Build phase:   hit the one lit random shot (custom_code/junkyard_shots.py).
++#                Each adds 5M to a 5M jackpot.
++# Jackpot phase: every center standup hit scores the jackpot and damages the car.
++
++mode:
++  start_events: car_mb2_started
++  stop_events: ball_will_end, multiball_car_mb2_ended
++  priority: 300
++
++event_player:
++  s_center_standup_1_active{current_player.jackpot_time==1}: car_junkyard_jackpot
++  s_center_standup_2_active{current_player.jackpot_time==1}: car_junkyard_jackpot
++  s_center_standup_3_active{current_player.jackpot_time==1}: car_junkyard_jackpot
++
++sound_player:
++  mode_car_mb2_started:
++    car_mb2:
++      bus: music
++    bonus_stage_start:
++      bus: voice_boost
++  car_junkyard_shot_hit:
++    good_shot_randomizer:
++      bus: voice_loud
++  car_junkyard_jackpot:
++    car_mb_jackpot:
++      bus: voice_boost
++    car_mb_damage:
++      bus: effects_loud
++  logicblock_junkyard_standups_hits_updated{device.counters.junkyard_standups_hits.value==8}:
++    car_mb_progress_1:
++      bus: voice_boost
++  logicblock_junkyard_standups_hits_updated{device.counters.junkyard_standups_hits.value==16}:
++    car_mb_progress_2:
++      bus: voice_boost
++  logicblock_junkyard_standups_hits_updated{device.counters.junkyard_standups_hits.value==24}:
++    car_3:
++      bus: voice_boost
++  logicblock_junkyard_standups_hits_updated{device.counters.junkyard_standups_hits.value==30}:
++    car_4:
++      bus: voice_boost
++
++queue_relay_player:
++  balldevice_bd_left_vuk_ball_eject_attempt{current_player.car_junkyard_intro_complete!=1}:
++    post: car_junkyard_intro_event
++    wait_for: timer_car_junkyard_intro_timer_complete
++
++slide_player:
++  mode_car_mb2_started:
++    car_junkyard_dmg0:
++      action: play
++    field:
++      action: remove
++    car_junkyard_intro:
++      expire: 3s
++  timer_car_junkyard_intro_timer_complete:
++    car_junkyard_build:
++      action: play
++      priority: 3
++  timer_car_junkyard_jackpot_timer_complete:
++    car_junkyard_build:
++      action: play
++      priority: 3
++    car_mb_jackpot_time:
++      action: remove
++  timer_car_junkyard_build_timer_complete:
++    car_mb_jackpot_time:
++      action: play
++      priority: 3
++    car_junkyard_build:
++      action: remove
++  logicblock_junkyard_standups_hits_updated{device.counters.junkyard_standups_hits.value==2}:
++    car_junkyard_dmg1:
++      action: play
++      priority: 1
++    car_junkyard_dmg0:
++      action: remove
++  logicblock_junkyard_standups_hits_updated{device.counters.junkyard_standups_hits.value==4}:
++    car_junkyard_dmg2:
++      action: play
++      priority: 1
++    car_junkyard_dmg1:
++      action: remove
++  logicblock_junkyard_standups_hits_updated{device.counters.junkyard_standups_hits.value==6}:
++    car_junkyard_dmg3:
++      action: play
++      priority: 1
++    car_junkyard_dmg2:
++      action: remove
++  logicblock_junkyard_standups_hits_updated{device.counters.junkyard_standups_hits.value==10}:
++    car_junkyard_dmg4:
++      action: play
++      priority: 1
++    car_junkyard_dmg3:
++      action: remove
++  logicblock_junkyard_standups_hits_updated{device.counters.junkyard_standups_hits.value==14}:
++    car_junkyard_dmg5:
++      action: play
++      priority: 1
++    car_junkyard_dmg4:
++      action: remove
++  logicblock_junkyard_standups_hits_updated{device.counters.junkyard_standups_hits.value==18}:
++    car_junkyard_dmg6:
++      action: play
++      priority: 1
++    car_junkyard_dmg5:
++      action: remove
++  logicblock_junkyard_standups_hits_updated{device.counters.junkyard_standups_hits.value==22}:
++    car_junkyard_dmg7:
++      action: play
++      priority: 1
++    car_junkyard_dmg6:
++      action: remove
++  logicblock_junkyard_standups_hits_updated{device.counters.junkyard_standups_hits.value==26}:
++    car_junkyard_dmg8:
++      action: play
++      priority: 1
++    car_junkyard_dmg7:
++      action: remove
++  logicblock_junkyard_standups_hits_updated{device.counters.junkyard_standups_hits.value==30}:
++    car_junkyard_dmg9:
++      action: play
++      priority: 1
++    car_junkyard_dmg8:
++      action: remove
++
++show_player:
++  mode_car_mb2_started:
++    car_mb_idle:
++      speed: 12
++  multiball_car_mb2_timer_start:
++    flash_color:
++      key: ball_save2
++      speed: 2
++      show_tokens:
++        lights: led_shoot_again
++        color: red
++  multiball_car_mb2_hurry_up:
++    flash_color:
++      key: ball_save2
++      speed: 4
++      show_tokens:
++        lights: led_shoot_again
++        color: red
++  multiball_car_mb2_shoot_again_ended:
++    ball_save2: stop
++  # Center standups flash only during the jackpot phase
++  timer_car_junkyard_build_timer_complete:
++    flash_color:
++      key: junkyard_standups
++      speed: 6
++      show_tokens:
++        lights: led_extra_ball
++        color: red
++  timer_car_junkyard_jackpot_timer_complete:
++    junkyard_standups: stop
++  car_junkyard_shot_hit:
++    flash_color:
++      key: junkyard_shot_hit
++      speed: 6
++      priority: 1
++      loops: 2
++      show_tokens:
++        lights: led_flasher_middle
++        color: white
++  car_junkyard_jackpot:
++    car_mb_hit_single:
++      speed: 6
++      priority: 1
++      loops: 2
++
++multiballs:
++  car_mb2:
++    ball_count: 2
++    shoot_again: 30s
++    hurry_up_time: 10s
++    grace_period: 5s
++    start_events: mode_car_mb2_started
++
++counters:
++  junkyard_standups_hits:
++    count_events: car_junkyard_jackpot
++    starting_count: 0
++    direction: up
++    persist_state: false
++    start_enabled: true
++
++timers:
++  car_junkyard_intro_timer:
++    start_value: 2
++    end_value: 0
++    direction: down
++    tick_interval: 1s
++    control_events:
++      - action: start
++        event: car_junkyard_intro_event
++  car_junkyard_build_timer:
++    start_value: 15
++    end_value: 0
++    direction: down
++    tick_interval: 1s
++    control_events:
++      - action: start
++        event: timer_car_junkyard_intro_timer_complete
++      - action: restart
++        event: timer_car_junkyard_jackpot_timer_complete
++  car_junkyard_jackpot_timer:
++    start_value: 10
++    end_value: 0
++    direction: down
++    tick_interval: 1s
++    control_events:
++      - action: restart
++        event: timer_car_junkyard_build_timer_complete
++
++variable_player:
++  mode_car_mb2_started:
++    jackpot_time:
++      int: 0
++      action: set
++    jackpot_value:
++      int: 5000000
++      action: set
++    car_hits:
++      int: 0
++      action: set
++    car_mb_qualified:
++      int: 0
++      action: set
++    car_mb2_played:
++      int: 1
++      action: set
++    car_junkyard_intro_complete:
++      int: 0
++      action: set
++  car_junkyard_intro_event:
++    car_junkyard_intro_complete:
++      int: 1
++      action: set
++  car_junkyard_shot_hit:
++    jackpot_value: 5000000
++  timer_car_junkyard_build_timer_complete:
++    jackpot_time:
++      int: 1
++      action: set
++  timer_car_junkyard_jackpot_timer_complete:
++    jackpot_time:
++      int: 0
++      action: set
++    # Back to the 5M base each round. Delete these 3 lines to keep building instead.
++    jackpot_value:
++      int: 5000000
++      action: set
++  car_junkyard_jackpot:
++    score: current_player.jackpot_value
++  logicblock_junkyard_standups_hits_updated:
++    car_hits:
++      int: value
++      action: set
++  # Same time-left variables as Car Multiball 1, so the slides can be shared
++  timer_car_junkyard_build_timer_tick:
++    car_mb_smash_time_left:
++      int: device.timers.car_junkyard_build_timer.ticks
++      action: set
++  timer_car_junkyard_jackpot_timer_tick:
++    car_mb_jackpot_time_left:
++      int: device.timers.car_junkyard_jackpot_timer.ticks
++      action: set
+diff --git a/modes/field/config/field.yaml b/modes/field/config/field.yaml
+index b33d654..2728e94 100644
+--- a/modes/field/config/field.yaml
++++ b/modes/field/config/field.yaml
+@@ -1,8 +1,8 @@
+ #config_version=6
+ 
+ mode:
+-  start_events: timer_blanka_losing_timer_complete, timer_sagat_losing_timer_complete, timer_ehonda_losing_timer_complete, timer_vega_losing_timer_complete, timer_chunli_losing_timer_complete, timer_balrog_losing_timer_complete, timer_zangief_losing_timer_complete, timer_dhalsim_losing_timer_complete, timer_cammy_combos_outro_timer_complete, timer_millions_timer_complete, multiball_akuma_mb_ended, ball_starting, timer_finishing_vega_timer_complete, timer_finishing_chunli_timer_complete, mode_guile_mb_stopped, multiball_car_mb_ended, timer_finishing_blanka_timer_complete, timer_finishing_ehonda_timer_complete, timer_finishing_sagat_timer_complete, timer_finishing_dhalsim_timer_complete, timer_finishing_balrog_timer_complete, timer_finishing_zangief_timer_complete
+-  stop_events: timer_finishing_ken_timer_complete{current_player.millions_played!=1}, ball_will_end, cammy_combos_started, choose_fighter_mode, chunli_started, vega_started, guile_mb_started, car_mb_started, blanka_started, zangief_started, dhalsim_started, balrog_started, sagat_started, ehonda_started
++  start_events: timer_blanka_losing_timer_complete, timer_sagat_losing_timer_complete, timer_ehonda_losing_timer_complete, timer_vega_losing_timer_complete, timer_chunli_losing_timer_complete, timer_balrog_losing_timer_complete, timer_zangief_losing_timer_complete, timer_dhalsim_losing_timer_complete, timer_cammy_combos_outro_timer_complete, timer_millions_timer_complete, multiball_akuma_mb_ended, ball_starting, timer_finishing_vega_timer_complete, timer_finishing_chunli_timer_complete, mode_guile_mb_stopped, multiball_car_mb_ended, multiball_car_mb2_ended, timer_finishing_blanka_timer_complete, timer_finishing_ehonda_timer_complete, timer_finishing_sagat_timer_complete, timer_finishing_dhalsim_timer_complete, timer_finishing_balrog_timer_complete, timer_finishing_zangief_timer_complete
++  stop_events: timer_finishing_ken_timer_complete{current_player.millions_played!=1}, ball_will_end, cammy_combos_started, choose_fighter_mode, chunli_started, vega_started, guile_mb_started, car_mb_started, car_mb2_started, blanka_started, zangief_started, dhalsim_started, balrog_started, sagat_started, ehonda_started
+   priority: 299
+ 
+ sound_player:
+@@ -388,7 +388,7 @@ show_player:
+ event_player:
+   get_fighter_letter{current_player.fighter_letters==6 or current_player.fighter_letters==13 or current_player.fighter_letters==20}: get_fighter_letter_field
+   s_left_ramp_rollover_active{current_player.fight_qualified==1 and current_player.fighter_mode_qualified!=1 and current_player.car_mb_qualified!=1}: choose_fight
+-  s_left_ramp_rollover_active{current_player.fight_qualified==1 and current_player.fighter_mode_qualified!=1 and current_player.car_mb_qualified==1}: car_mb_started
++  s_left_ramp_rollover_active{current_player.fight_qualified==1 and current_player.fighter_mode_qualified!=1 and current_player.car_mb_qualified==1}: choose_bonus_stage
+   s_left_ramp_rollover_active{current_player.fighter_mode_qualified==1}: choose_fighter_mode
+   s_guile_opto_active{current_player.guile_mb_qualified==1}: guile_mb_started
+   s_right_vuk_active{current_player.blanka_frenzy_qualified==1}: blanka_frenzy_started
+diff --git a/modes/global/config/global.yaml b/modes/global/config/global.yaml
+index 8a34d0c..d46aae4 100644
+--- a/modes/global/config/global.yaml
++++ b/modes/global/config/global.yaml
+@@ -345,6 +345,11 @@ random_event_player:
+       ehonda_started{current_player.ehonda_completed!=1}: 12
+       sagat_started{current_player.sagat_completed!=1}: 12
+       dhalsim_started{current_player.dhalsim_completed!=1}: 12
++  # Random bonus stage, each one once per game
++  choose_bonus_stage:
++    events:
++      car_mb_started{current_player.car_mb_played!=1}: 1
++      car_mb2_started{current_player.car_mb2_played!=1}: 1
+ 
+ timers:
+   right_ramp_fight_timer:
+@@ -362,7 +367,7 @@ timers:
+     tick_interval: 1s
+     control_events:
+       - action: restart
+-        event: left_orbit_hit{current_player.fight_running!=1}
++        event: left_orbit_hit{current_player.fight_running!=1 and not mode.car_mb2.active}
+       - action: restart
+         event: valid_action_button
+   super_meter_timer:
+@@ -441,6 +446,12 @@ variable_player:
+     ramp_mode_running:
+       int: 1
+       action: set
++    bonus_stages_played: 1
++  car_mb2_started:
++    ramp_mode_running:
++      int: 1
++      action: set
++    bonus_stages_played: 1
+   timer_skillshot_timer_complete:
+     skillshot_running:
+       int: 0
+@@ -600,13 +611,16 @@ counters:
+     direction: up
+     persist_state: true
+   car_loop_spinner_hits:
+-    count_events: s_loop_spinner_active
++    # Spins during a bonus stage don't count, so field comes back at 0/60
++    count_events: s_loop_spinner_active{not mode.car_mb.active and not mode.car_mb2.active}
+     starting_count: 0
+     count_complete_value: 60
+     direction: up
+     persist_state: true
+     disable_on_complete: true
+     events_when_complete: car_mb_qualified_event
++    # 2 = total number of bonus stages. After the last one the counter stays at 60/60.
++    restart_events: mode_car_mb_started{current_player.bonus_stages_played<2}, mode_car_mb2_started{current_player.bonus_stages_played<2}
+     reset_on_complete: false
+   super_meter_counter:
+     count_events: s_pop_bumper_active{device.counters.super_meter_counter.value<20 and current_player.super_meter_running!=1}, s_pop_standup_3_active{device.counters.super_meter_counter.value<20 and current_player.super_meter_running!=1}, s_pop_standup_2_active{device.counters.super_meter_counter.value<20 and current_player.super_meter_running!=1}, s_pop_standup_1_active{device.counters.super_meter_counter.value<20 and current_player.super_meter_running!=1}
+diff --git a/modes/ken_hurry/config/ken_hurry.yaml b/modes/ken_hurry/config/ken_hurry.yaml
+index c188597..41bd887 100644
+--- a/modes/ken_hurry/config/ken_hurry.yaml
++++ b/modes/ken_hurry/config/ken_hurry.yaml
+@@ -2,7 +2,7 @@
+ 
+ mode:
+   start_events: mode_field_started{current_player.fights_completed==2 and current_player.ken_hurry_played!=1}, ken_hurry_test_event
+-  stop_events: ball_will_end, chunli_started, vega_started, guile_mb_started, car_mb_started, blanka_started, zangief_started, dhalsim_started, balrog_started, sagat_started, ehonda_started, timer_ken_hurry_outro_timer_complete, timer_finishing_ken_timer_complete
++  stop_events: ball_will_end, chunli_started, vega_started, guile_mb_started, car_mb_started, car_mb2_started, blanka_started, zangief_started, dhalsim_started, balrog_started, sagat_started, ehonda_started, timer_ken_hurry_outro_timer_complete, timer_finishing_ken_timer_complete
+   priority: 200
+ 
+ sound_player:
+diff --git a/modes/millions/config/millions.yaml b/modes/millions/config/millions.yaml
+index c03c8e2..a7a6023 100644
+--- a/modes/millions/config/millions.yaml
++++ b/modes/millions/config/millions.yaml
+@@ -2,7 +2,7 @@
+ 
+ mode:
+   start_events: timer_finishing_ken_timer_complete{current_player.millions_played!=1}
+-  stop_events: ball_will_end, chunli_started, vega_started, guile_mb_started, car_mb_started, blanka_started, zangief_started, dhalsim_started, balrog_started, sagat_started, ehonda_started, timer_millions_timer_complete
++  stop_events: ball_will_end, chunli_started, vega_started, guile_mb_started, car_mb_started, car_mb2_started, blanka_started, zangief_started, dhalsim_started, balrog_started, sagat_started, ehonda_started, timer_millions_timer_complete
+   priority: 200
+ 
+ sound_player:
+diff --git a/modes/torpedo/config/torpedo.yaml b/modes/torpedo/config/torpedo.yaml
+index e451b2b..91f658f 100644
+--- a/modes/torpedo/config/torpedo.yaml
++++ b/modes/torpedo/config/torpedo.yaml
+@@ -2,7 +2,7 @@
+ 
+ mode:
+   start_events: torpedo_complete
+-  stop_events: ball_will_end, chunli_started, vega_started, guile_mb_started, car_mb_started, blanka_started, zangief_started, dhalsim_started, balrog_started, sagat_started, ehonda_started, timer_torpedo_outro_timer_stopped
++  stop_events: ball_will_end, chunli_started, vega_started, guile_mb_started, car_mb_started, car_mb2_started, blanka_started, zangief_started, dhalsim_started, balrog_started, sagat_started, ehonda_started, timer_torpedo_outro_timer_stopped
+   priority: 200
+ 
+ show_player:
