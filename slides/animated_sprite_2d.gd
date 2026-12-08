@@ -1,7 +1,7 @@
 
 extends AnimatedSprite2D
 
-enum State { IDLE, KICKING }
+enum State { IDLE, KICKING, CELEBRATING }
 
 var state: State = State.IDLE
 var facing_right: bool = false
@@ -26,11 +26,33 @@ func _ready() -> void:
     play("ryu_left")
     animation_finished.connect(_on_animation_finished)
 
+    # Posted by modes/barrel/config/barrel.yaml
+    MPF.server.add_event_handler("barrel_kick_left", _on_mpf_kick_left)
+    MPF.server.add_event_handler("barrel_kick_right", _on_mpf_kick_right)
+    MPF.server.add_event_handler("barrel_celebrate", _on_mpf_celebrate)
 
+
+func _exit_tree() -> void:
+    MPF.server.remove_event_handler("barrel_kick_left", _on_mpf_kick_left)
+    MPF.server.remove_event_handler("barrel_kick_right", _on_mpf_kick_right)
+    MPF.server.remove_event_handler("barrel_celebrate", _on_mpf_celebrate)
+
+
+func _on_mpf_kick_left(_payload: Dictionary = {}) -> void:
+    kick_left()
+
+
+func _on_mpf_kick_right(_payload: Dictionary = {}) -> void:
+    kick_right()
+
+
+func _on_mpf_celebrate(_payload: Dictionary = {}) -> void:
+    state = State.CELEBRATING
+    play("ryu_celebrate")
+
+
+# Arrow keys still work for testing in Godot.
 func _input(event: InputEvent) -> void:
-    if state == State.KICKING:
-        return
-
     if event.is_action_pressed("ui_left"):
         kick_left()
     elif event.is_action_pressed("ui_right"):
@@ -64,6 +86,9 @@ func kick_right() -> void:
 
 
 func _start_kick(to_right: bool) -> void:
+    if state != State.IDLE:
+        return
+
     state = State.KICKING
     facing_right = to_right
     hit_barrels.clear()

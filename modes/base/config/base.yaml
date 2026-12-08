@@ -328,6 +328,8 @@ event_player:
   timer_cammy_combos_outro_timer_complete: get_fighter_letter
   mode_car_mb_started: get_fighter_letter
   mode_car_mb2_started: get_fighter_letter
+  mode_barrel_started: get_fighter_letter
+  barrel_perfect: get_fighter_letter
   logicblock_junkyard_standups_hits_updated{device.counters.junkyard_standups_hits.value==12}: get_fighter_letter
   
 

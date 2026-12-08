@@ -1,0 +1,96 @@
+#config_version=6
+
+# Barrel bonus stage (video mode). The ball is held in the left VUK.
+# 0-22s:  flippers kick left/right. Each barrel is worth 10M.
+# 22-25s: Ryu celebrates, bonus_points slide shows the total.
+# 25s:    back to field, left VUK alert flashes, ball kicks out 1s later.
+# The ball hold, kickout timer and dead flippers are in global.yaml, because
+# they outlast this mode. Fighter letters (start, perfect) are in base.yaml.
+# Godot side: slides/bonus_stage_BARREL_bg.tscn posts barrel_spawned and
+# barrel_destroyed. If you change the 22s, also change spawn_cutoff in
+# slides/barrel_spawner.gd (keep it 4s less).
+
+mode:
+  start_events: barrel_started
+  stop_events: ball_will_end, timer_barrel_outro_timer_complete
+  priority: 300
+
+event_player:
+  s_left_flipper_active: barrel_kick_left
+  s_right_flipper_active: barrel_kick_right
+  timer_barrel_timer_complete: barrel_celebrate
+  timer_barrel_timer_complete{current_player.barrels_hit>0 and current_player.barrels_hit==current_player.barrels_total}: barrel_perfect
+  timer_barrel_timer_complete{current_player.barrels_hit==0 or current_player.barrels_hit!=current_player.barrels_total}: barrel_win
+
+sound_player:
+  mode_barrel_started:
+    barrel_music:
+      bus: music
+  barrel_perfect:
+    barrel_perfect:
+      bus: voice_boost
+  barrel_win:
+    barrel_win:
+      bus: voice_boost
+
+slide_player:
+  mode_barrel_started:
+    bonus_stage_BARREL_bg:
+      action: play
+    field:
+      action: remove
+  timer_barrel_timer_complete:
+    bonus_points:
+      action: play
+      priority: 3
+
+timers:
+  barrel_timer:
+    start_value: 22
+    end_value: 0
+    direction: down
+    tick_interval: 1s
+    start_running: true
+  barrel_outro_timer:
+    start_value: 3
+    end_value: 0
+    direction: down
+    tick_interval: 1s
+    control_events:
+      - action: restart
+        event: timer_barrel_timer_complete
+
+variable_player:
+  mode_barrel_started:
+    barrels_hit:
+      int: 0
+      action: set
+    barrels_total:
+      int: 0
+      action: set
+    bonus_points:
+      int: 0
+      action: set
+    barrel_time_left:
+      int: 22
+      action: set
+    barrel_played:
+      int: 1
+      action: set
+    car_mb_qualified:
+      int: 0
+      action: set
+  barrel_spawned:
+    barrels_total: 1
+  barrel_destroyed:
+    barrels_hit: 1
+    bonus_points: 10000000
+  timer_barrel_timer_tick:
+    barrel_time_left:
+      int: device.timers.barrel_timer.ticks
+      action: set
+  timer_barrel_timer_complete:
+    barrel_time_left:
+      int: 0
+      action: set
+    score: current_player.bonus_points

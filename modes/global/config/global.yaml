@@ -181,6 +181,12 @@ show_player:
 
   power_shot_flash_stop_led_guile_double:
     power_shot_guile: stop
+  # Kickout warning after the barrel stage
+  timer_barrel_outro_timer_complete:
+    left_vuk_alert:
+      speed: 12
+      loops: 5
+      priority: 200
   timer_cammy_blanka_intro_timer_tick{ticks_remaining==1}:
     right_vuk_alert:
       speed: 12
@@ -327,6 +333,13 @@ slide_player:
       priority: 801
 
 event_player:
+   # Dead flippers, only once a ball is confirmed held in the left VUK
+   barrel_ball_held: flippers_off
+   timer_barrel_outro_timer_complete: flippers_on
+   waiting_for_choice: flippers_off
+   akuma_chosen: flippers_on
+   chunli_chosen: flippers_on
+   mbison_chosen: flippers_on
    spinner_loop_spinner_active{current_player.skillshot_running!=0}: skillshot_hit_event
    lane_lights_complete: lane_lights_reset
    timer_field_stepper_intro_started: chunli_intro_start
@@ -350,8 +363,17 @@ random_event_player:
     events:
       car_mb_started{current_player.car_mb_played!=1}: 1
       car_mb2_started{current_player.car_mb2_played!=1}: 1
+      barrel_started{current_player.barrel_played!=1}: 1
 
 timers:
+  barrel_kickout_timer:
+    start_value: 1
+    end_value: 0
+    direction: down
+    tick_interval: 1s
+    control_events:
+      - action: restart
+        event: timer_barrel_outro_timer_complete
   right_ramp_fight_timer:
     start_value: 2
     end_value: 0
@@ -399,6 +421,10 @@ timers:
 
 
 queue_relay_player:
+  # Barrel stage: hold the ball until 1 second after field is back
+  balldevice_bd_left_vuk_ball_eject_attempt{mode.barrel.active}:
+    post: barrel_ball_held
+    wait_for: timer_barrel_kickout_timer_complete
   balldevice_bd_left_vuk_ball_eject_attempt{current_player.fighter_mode_qualified==1 and current_player.fighter_mode_vuk_queue==1}:
     post: waiting_for_choice
     wait_for: fighter_eject
@@ -448,6 +474,11 @@ variable_player:
       action: set
     bonus_stages_played: 1
   car_mb2_started:
+    ramp_mode_running:
+      int: 1
+      action: set
+    bonus_stages_played: 1
+  barrel_started:
     ramp_mode_running:
       int: 1
       action: set
@@ -612,15 +643,15 @@ counters:
     persist_state: true
   car_loop_spinner_hits:
     # Spins during a bonus stage don't count, so field comes back at 0/60
-    count_events: s_loop_spinner_active{not mode.car_mb.active and not mode.car_mb2.active}
+    count_events: s_loop_spinner_active{not mode.car_mb.active and not mode.car_mb2.active and not mode.barrel.active}
     starting_count: 0
     count_complete_value: 60
     direction: up
     persist_state: true
     disable_on_complete: true
     events_when_complete: car_mb_qualified_event
-    # 2 = total number of bonus stages. After the last one the counter stays at 60/60.
-    restart_events: mode_car_mb_started{current_player.bonus_stages_played<2}, mode_car_mb2_started{current_player.bonus_stages_played<2}
+    # 3 = total number of bonus stages. After the last one the counter stays at 60/60.
+    restart_events: mode_car_mb_started{current_player.bonus_stages_played<3}, mode_car_mb2_started{current_player.bonus_stages_played<3}, mode_barrel_started{current_player.bonus_stages_played<3}
     reset_on_complete: false
   super_meter_counter:
     count_events: s_pop_bumper_active{device.counters.super_meter_counter.value<20 and current_player.super_meter_running!=1}, s_pop_standup_3_active{device.counters.super_meter_counter.value<20 and current_player.super_meter_running!=1}, s_pop_standup_2_active{device.counters.super_meter_counter.value<20 and current_player.super_meter_running!=1}, s_pop_standup_1_active{device.counters.super_meter_counter.value<20 and current_player.super_meter_running!=1}

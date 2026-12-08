@@ -5,7 +5,9 @@ extends Node2D
 @export var barrel_scene: PackedScene
 
 @export_group("Spawn Timing")
-@export var spawn_cutoff: float = 28.0
+# A barrel needs about 3.6s from spawn to the end of its hittable fall, so
+# 18s lets the last one play out before the 22s timer (barrel.yaml) ends.
+@export var spawn_cutoff: float = 18.0
 @export var min_spawn_interval: float = 0.7
 @export var max_spawn_interval: float = 1.5
 @export var max_active_barrels: int = 3
@@ -65,12 +67,13 @@ func _spawn_barrel() -> void:
         left_spawn_x if spawn_from_left else right_spawn_x,
         spawn_y
     )
-    print("Spawner Spawn Y: ", spawn_y)
-    print("New barrel position: ", barrel.position)
 
     # Add it to Fight, not to the spawner, so its position
     # and movement use the main scene's coordinates.
     get_parent().add_child(barrel)
     active_barrels.append(barrel)
+
+    # MPF counts these so it knows whether every barrel was hit.
+    MPF.server.send_event("barrel_spawned")
 
     spawn_from_left = not spawn_from_left
