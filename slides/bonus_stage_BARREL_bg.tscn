@@ -2,11 +2,11 @@
 
 [ext_resource type="Script" uid="uid://dru3usokwlhd3" path="res://addons/mpf-gmc/classes/mpf_slide.gd" id="1_14ue3"]
 [ext_resource type="Texture2D" uid="uid://rakv5d23gcbc" path="res://assets/bonus2.png" id="2_gygbu"]
-[ext_resource type="SpriteFrames" uid="uid://fkbublsemcxs" path="res://slides_backup/ryu_left.tres" id="3_14ue3"]
+[ext_resource type="SpriteFrames" path="res://slides/ryu_left.tres" id="3_14ue3"]
 [ext_resource type="Script" uid="uid://bfvhmv2eirpua" path="res://addons/mpf-gmc/classes/mpf_variable.gd" id="3_iwgo6"]
-[ext_resource type="Script" uid="uid://bhuqmb1e5d87e" path="res://slides_backup/animated_sprite_2d.gd" id="4_xng6b"]
-[ext_resource type="PackedScene" uid="uid://dkhl7woepjnhp" path="res://slides_backup/barrel.tscn" id="5_r1vm0"]
-[ext_resource type="Script" uid="uid://xq2x4cnjfnht" path="res://slides_backup/barrel_spawner.gd" id="6_ynol0"]
+[ext_resource type="Script" path="res://slides/animated_sprite_2d.gd" id="4_xng6b"]
+[ext_resource type="PackedScene" path="res://slides/barrel.tscn" id="5_r1vm0"]
+[ext_resource type="Script" path="res://slides/barrel_spawner.gd" id="6_ynol0"]
 [ext_resource type="AudioStream" uid="uid://doqcn7lb3a8yf" path="res://sounds/barrel_kick.wav" id="7_gdfxb"]
 
 [node name="BonusStageBarrelBg" type="Control" unique_id=1718823309]
