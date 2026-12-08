@@ -2,10 +2,11 @@
 
 [ext_resource type="Script" uid="uid://dru3usokwlhd3" path="res://addons/mpf-gmc/classes/mpf_slide.gd" id="1_14ue3"]
 [ext_resource type="Texture2D" uid="uid://rakv5d23gcbc" path="res://assets/bonus2.png" id="2_gygbu"]
-[ext_resource type="SpriteFrames" uid="uid://fkbublsemcxs" path="res://slides/ryu_left.tres" id="3_14ue3"]
-[ext_resource type="Script" uid="uid://bhuqmb1e5d87e" path="res://slides/animated_sprite_2d.gd" id="4_xng6b"]
-[ext_resource type="PackedScene" uid="uid://dkhl7woepjnhp" path="res://slides/barrel.tscn" id="5_r1vm0"]
-[ext_resource type="Script" uid="uid://xq2x4cnjfnht" path="res://slides/barrel_spawner.gd" id="6_ynol0"]
+[ext_resource type="SpriteFrames" uid="uid://fkbublsemcxs" path="res://slides_backup/ryu_left.tres" id="3_14ue3"]
+[ext_resource type="Script" uid="uid://bfvhmv2eirpua" path="res://addons/mpf-gmc/classes/mpf_variable.gd" id="3_iwgo6"]
+[ext_resource type="Script" uid="uid://bhuqmb1e5d87e" path="res://slides_backup/animated_sprite_2d.gd" id="4_xng6b"]
+[ext_resource type="PackedScene" uid="uid://dkhl7woepjnhp" path="res://slides_backup/barrel.tscn" id="5_r1vm0"]
+[ext_resource type="Script" uid="uid://xq2x4cnjfnht" path="res://slides_backup/barrel_spawner.gd" id="6_ynol0"]
 [ext_resource type="AudioStream" uid="uid://doqcn7lb3a8yf" path="res://sounds/barrel_kick.wav" id="7_gdfxb"]
 
 [node name="BonusStageBarrelBg" type="Control" unique_id=1718823309]
@@ -20,6 +21,21 @@ metadata/_custom_type_script = "uid://dru3usokwlhd3"
 position = Vector2(959.49994, 544.5)
 scale = Vector2(4.986979, 4.8437495)
 texture = ExtResource("2_gygbu")
+
+[node name="MPFVariable2" type="Label" parent="." unique_id=726329243]
+layout_mode = 0
+offset_left = 873.0
+offset_top = 75.0
+offset_right = 1502.0
+offset_bottom = 307.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 50
+theme_override_font_sizes/font_size = 140
+text = "12"
+script = ExtResource("3_iwgo6")
+variable_name = "barrel_time_left"
+initialize_empty = false
+metadata/_custom_type_script = "uid://bfvhmv2eirpua"
 
 [node name="BarrelSpawner" type="Node2D" parent="." unique_id=1982852629]
 script = ExtResource("6_ynol0")
@@ -38,3 +54,18 @@ kick_hit_delay = 0.35
 
 [node name="KickSound" type="AudioStreamPlayer" parent="Ryu" unique_id=1689885519]
 stream = ExtResource("7_gdfxb")
+
+[node name="MPFVariable" type="Label" parent="." unique_id=815768189]
+layout_mode = 0
+offset_left = 180.0
+offset_top = 182.0
+offset_right = 809.0
+offset_bottom = 414.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 30
+theme_override_font_sizes/font_size = 140
+text = "0"
+script = ExtResource("3_iwgo6")
+variable_name = "barrels_hit"
+initialize_empty = false
+metadata/_custom_type_script = "uid://bfvhmv2eirpua"

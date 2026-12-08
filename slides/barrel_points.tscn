@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://c0weqvhkse05m"]
+
+[ext_resource type="Script" uid="uid://dru3usokwlhd3" path="res://addons/mpf-gmc/classes/mpf_slide.gd" id="1_3u7su"]
+[ext_resource type="Script" uid="uid://bfvhmv2eirpua" path="res://addons/mpf-gmc/classes/mpf_variable.gd" id="4_i55d7"]
+
+[node name="BarrelCashout" type="Control" unique_id=988220383]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+script = ExtResource("1_3u7su")
+metadata/_custom_type_script = "uid://dru3usokwlhd3"
+
+[node name="Label" type="Label" parent="." unique_id=1638261942]
+layout_mode = 0
+offset_left = 202.0
+offset_top = 443.0
+offset_right = 1765.0
+offset_bottom = 785.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 40
+theme_override_font_sizes/font_size = 150
+text = "BARREL AWARD"
+horizontal_alignment = 1
+
+[node name="MPFVariable" type="Label" parent="." unique_id=1802380430]
+layout_mode = 0
+offset_left = 486.0
+offset_top = 593.0
+offset_right = 2287.0
+offset_bottom = 825.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 35
+theme_override_font_sizes/font_size = 170
+text = "15,000,000"
+script = ExtResource("4_i55d7")
+variable_name = "barrel_points"
+comma_separate = true
+initialize_empty = false
+metadata/_custom_type_script = "uid://bfvhmv2eirpua"
