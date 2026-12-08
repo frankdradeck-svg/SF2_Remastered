@@ -200,7 +200,7 @@ show_player:
         color: red
     car_mb_idle:
       speed: 12
-  multiball_car_mb_timer_start:
+  multiball_car_mb_started:
     flash_color:
       key: ball_save2
       speed: 2

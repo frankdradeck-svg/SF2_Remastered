@@ -36,7 +36,7 @@ show_player:
         color: red
     akuma_multiball:
       loops: -1
-  multiball_akuma_mb_timer_start:
+  multiball_akuma_mb_started:
     flash_color:
       key: ball_save2
       speed: 2

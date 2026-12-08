@@ -99,14 +99,25 @@ show_player:
       speed: 6
       loops: -1
 
-  s_left_vuk_active:
+  s_left_vuk_active{not mode.mbison.active}:
     left_vuk_alert:
       speed: 12
       loops: 5
-  s_right_vuk_active:
+  s_right_vuk_active{not mode.mbison.active}:
     right_vuk_alert:
       speed: 12
       loops: 5
+  # M. Bison kickout warnings, posted by custom_code/mbison.py
+  mbison_left_vuk_alert:
+    left_vuk_alert:
+      speed: 12
+      loops: 5
+      priority: 200
+  mbison_right_vuk_alert:
+    right_vuk_alert:
+      speed: 12
+      loops: 5
+      priority: 200
   # Start individual power-shot flashes
   power_shot_selected_led_honda_double:
     flash_color:
@@ -438,7 +449,7 @@ queue_relay_player:
   balldevice_bd_left_vuk_ball_eject_attempt{current_player.fighter_mode_qualified==1 and current_player.fighter_mode_vuk_queue==1}:
     post: waiting_for_choice
     wait_for: fighter_eject
-  balldevice_bd_right_vuk_ball_eject_attempt{(current_player.blanka_frenzy_qualified==1 or current_player.cammy_combos_qualified==1) and not mode.chunli_fighter.active}:
+  balldevice_bd_right_vuk_ball_eject_attempt{(current_player.blanka_frenzy_qualified==1 or current_player.cammy_combos_qualified==1) and not mode.chunli_fighter.active and not mode.mbison.active}:
     post: cammy_blanka_intro
     wait_for: timer_cammy_blanka_intro_timer_complete
 

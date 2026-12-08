@@ -1,7 +1,158 @@
 #config_version=6
 
+# M. Bison fighter mode.
+# 0s: mode starts, ball held in the left VUK.
+# 1s: left VUK alert flashes.
+# 2s: ball kicks out, 2 ball multiball and 55 second ball save start.
+# Every completed set of lane lights adds 1x to the jackpot (50M each).
+# From the first set on both VUKs are lit. Hitting one holds the ball and
+# starts 10 seconds to hit the other one for the jackpot. Either way the
+# lanes start over and the held balls kick out after an alert.
+# Ends when only one ball is left.
+# The rules and ball holds are in custom_code/mbison.py, the lanes in
+# custom_code/lane_lights.py.
+#
+# For slides (all current_player):
+#   mbison_lane_completions  sets completed, the jackpot multiplier
+#   mbison_jackpot_value     what the jackpot is worth right now
+#   mbison_vuk_time_left     seconds left to hit the other VUK
+#   mbison_jackpot_awarded   what the last jackpot paid (use this on the jackpot slide)
+
 mode:
   start_events: mbison_chosen
-  stop_events: ball_will_end
+  stop_events: ball_will_end, multiball_mbison_mb_ended
   priority: 300
 
+event_player:
+  timer_mbison_intro_timer_complete: fighter_eject
+
+multiballs:
+  mbison_mb:
+    ball_count: 2
+    shoot_again: 55s
+    hurry_up_time: 10s
+    grace_period: 2s
+    start_events: timer_mbison_intro_timer_complete
+
+timers:
+  mbison_intro_timer:
+    start_value: 2
+    end_value: 0
+    direction: down
+    tick_interval: 1s
+    start_running: true
+  mbison_vuk_timer:
+    start_value: 10
+    end_value: 0
+    direction: down
+    tick_interval: 1s
+    control_events:
+      - action: restart
+        event: mbison_vuk_started
+      - action: stop
+        event: mbison_jackpot
+
+variable_player:
+  mode_mbison_started:
+    fighter_mode_qualified:
+      int: 0
+      action: set
+  mbison_vuk_started:
+    mbison_vuk_time_left:
+      int: 10
+      action: set
+  timer_mbison_vuk_timer_tick:
+    mbison_vuk_time_left:
+      int: device.timers.mbison_vuk_timer.ticks
+      action: set
+  mbison_jackpot:
+    score: current_player.mbison_jackpot_awarded
+
+sound_player:
+  mode_mbison_started:
+    mbison_sf5_theme:
+      bus: music
+      loops: -1
+  mbison_jackpot:
+    vo_jackpot:
+      action: replace
+      bus: voice_loud
+
+slide_player:
+  mode_mbison_started:
+    mbison_fighter_idle:
+      action: play
+      priority: 3
+    mbison_fighter_hud:
+      action: play
+      priority: 4
+  # These cover the idle videos and the base HUD
+  mbison_vuk_started:
+    mbison_fighter_vuk:
+      action: play
+      priority: 5
+    mbison_fighter_vuk_hud:
+      action: play
+      priority: 6
+  # Removes itself when the video ends, which also ends the jackpot
+  mbison_jackpot:
+    fighter_mode_mbison_jackpot:
+      action: play
+      priority: 102
+    mbison_fighter_vuk_hud:
+      action: remove
+    mbison_fighter_vuk:
+      action: remove
+  mbison_base_started:
+    mbison_fighter_vuk_hud:
+      action: remove
+    mbison_fighter_vuk:
+      action: remove
+    fighter_mode_mbison_jackpot:
+      action: remove
+
+show_player:
+  timer_mbison_intro_timer_tick{ticks_remaining==1}:
+    left_vuk_alert:
+      speed: 12
+      loops: 5
+      priority: 200
+  # Lit VUKs
+  mbison_lit:
+    chase_honda:
+      speed: 32
+      loops: -1
+    chase_balrog:
+      speed: 32
+      loops: -1
+  mbison_vuk_started_left:
+    chase_honda: stop
+  mbison_vuk_started_right:
+    chase_balrog: stop
+  mbison_failed:
+    chase_honda: stop
+    chase_balrog: stop
+  mbison_jackpot:
+    chase_honda: stop
+    chase_balrog: stop
+    jackpot_default:
+      speed: 6
+      priority: 10
+      loops: 2
+  # Ball save
+  multiball_mbison_mb_started:
+    flash_color:
+      key: ball_save_mbison
+      speed: 2
+      show_tokens:
+        lights: led_shoot_again
+        color: red
+  multiball_mbison_mb_hurry_up:
+    flash_color:
+      key: ball_save_mbison
+      speed: 4
+      show_tokens:
+        lights: led_shoot_again
+        color: red
+  multiball_mbison_mb_shoot_again_ended:
+    ball_save_mbison: stop

@@ -1,0 +1,64 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" uid="uid://dru3usokwlhd3" path="res://addons/mpf-gmc/classes/mpf_slide.gd" id="1_slide"]
+[ext_resource type="Script" path="res://slides/mbison_fighter_vuk.gd" id="2_seq"]
+[ext_resource type="VideoStream" uid="uid://cmnvjfoom0yu7" path="res://assets/fighter_mode_bison_VUK_INITIAL.ogv" id="3_vid"]
+[ext_resource type="VideoStream" uid="uid://cls7k41vfb0f7" path="res://assets/fighter_mode_bison_VUK_WAITING.ogv" id="4_vid"]
+[ext_resource type="VideoStream" uid="uid://cpwgrfsvi86yb" path="res://assets/fighter_mode_bison_WAITING_1.ogv" id="5_vid"]
+[ext_resource type="VideoStream" uid="uid://b8bvwtvobj324" path="res://assets/fighter_mode_bison_WAITING_2.ogv" id="6_vid"]
+
+[node name="MbisonFighterVuk" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+script = ExtResource("1_slide")
+metadata/_custom_type_script = "uid://dru3usokwlhd3"
+
+[node name="Black" type="ColorRect" parent="."]
+layout_mode = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+color = Color(0, 0, 0, 1)
+
+[node name="Videos" type="Control" parent="."]
+layout_mode = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+script = ExtResource("2_seq")
+
+[node name="VukInitial" type="VideoStreamPlayer" parent="Videos"]
+visible = false
+layout_mode = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+stream = ExtResource("3_vid")
+expand = true
+bus = &"effects"
+
+[node name="VukWaiting" type="VideoStreamPlayer" parent="Videos"]
+visible = false
+layout_mode = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+stream = ExtResource("4_vid")
+expand = true
+bus = &"effects"
+
+[node name="Waiting1" type="VideoStreamPlayer" parent="Videos"]
+visible = false
+layout_mode = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+stream = ExtResource("5_vid")
+expand = true
+bus = &"effects"
+
+[node name="Waiting2" type="VideoStreamPlayer" parent="Videos"]
+visible = false
+layout_mode = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+stream = ExtResource("6_vid")
+expand = true
+bus = &"effects"

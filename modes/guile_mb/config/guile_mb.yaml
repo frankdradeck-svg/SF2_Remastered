@@ -72,7 +72,7 @@ show_player:
       show_tokens:
         lights: led_double
         color: red
-  multiball_guile_mb_timer_start:
+  multiball_guile_mb_started:
     flash_color:
       key: ball_save2
       speed: 2

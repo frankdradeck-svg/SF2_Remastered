@@ -185,7 +185,7 @@ show_player:
   mode_car_mb2_started:
     car_mb_idle:
       speed: 12
-  multiball_car_mb2_timer_start:
+  multiball_car_mb2_started:
     flash_color:
       key: ball_save2
       speed: 2

@@ -56,6 +56,7 @@ custom_code:
   - custom_code.power_shots.PowerShots
   - custom_code.lane_lights.LaneLights
   - custom_code.junkyard_shots.JunkyardShots
+  - custom_code.mbison.MBison
 
 lights:
   led_left_middle_gi_1:
@@ -796,6 +797,14 @@ player_vars:
     initial_value: 0
   chunli_fighter_time_left:
     initial_value: 60
+  mbison_lane_completions:
+    initial_value: 0
+  mbison_jackpot_value:
+    initial_value: 0
+  mbison_jackpot_awarded:
+    initial_value: 0
+  mbison_vuk_time_left:
+    initial_value: 10
 
 event_player:
   ball_starting: ramp_skillshot_start
