@@ -1,10 +1,10 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://c7naujrpwjuga"]
 
 [ext_resource type="Script" uid="uid://dru3usokwlhd3" path="res://addons/mpf-gmc/classes/mpf_slide.gd" id="1_slide"]
 [ext_resource type="Script" uid="uid://bfvhmv2eirpua" path="res://addons/mpf-gmc/classes/mpf_variable.gd" id="2_var"]
 [ext_resource type="Texture2D" uid="uid://b88kdbp24eiwk" path="res://assets/hud1.png" id="3_hud"]
 
-[node name="MbisonFighterVukHud" type="Control"]
+[node name="MbisonFighterVukHud" type="Control" unique_id=1504912287]
 layout_mode = 3
 anchors_preset = 0
 offset_right = 1920.0
@@ -12,7 +12,7 @@ offset_bottom = 1080.0
 script = ExtResource("1_slide")
 metadata/_custom_type_script = "uid://dru3usokwlhd3"
 
-[node name="Instructions" type="Label" parent="."]
+[node name="Instructions" type="Label" parent="." unique_id=137778511]
 layout_mode = 0
 offset_left = -34.0
 offset_top = 664.0
@@ -20,26 +20,25 @@ offset_right = 1759.0
 offset_bottom = 941.0
 theme_override_constants/outline_size = 30
 theme_override_font_sizes/font_size = 60
-text = "Shoot the Other VUK
-for the Jackpot"
+text = "Shoot the Other Scoop!"
 horizontal_alignment = 1
 
-[node name="JackpotLabel" type="Label" parent="."]
+[node name="JackpotLabel" type="Label" parent="." unique_id=1089218619]
 layout_mode = 0
-offset_left = 567.0
-offset_top = 844.0
-offset_right = 2290.0
-offset_bottom = 954.0
+offset_left = 531.0
+offset_top = 744.0
+offset_right = 2254.0
+offset_bottom = 854.0
 theme_override_constants/outline_size = 30
 theme_override_font_sizes/font_size = 50
 text = "Jackpot Value: "
 
-[node name="JackpotValue" type="Label" parent="."]
+[node name="JackpotValue" type="Label" parent="." unique_id=2092195060]
 layout_mode = 0
-offset_left = 922.0
-offset_top = 835.0
-offset_right = 1551.0
-offset_bottom = 1067.0
+offset_left = 886.0
+offset_top = 735.0
+offset_right = 1515.0
+offset_bottom = 967.0
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 30
 theme_override_font_sizes/font_size = 60
@@ -50,12 +49,12 @@ comma_separate = true
 initialize_empty = false
 metadata/_custom_type_script = "uid://bfvhmv2eirpua"
 
-[node name="Panel" type="Sprite2D" parent="."]
+[node name="Panel" type="Sprite2D" parent="." unique_id=1390842089]
 position = Vector2(89, 70)
 scale = Vector2(0.3751627, 0.60717773)
 texture = ExtResource("3_hud")
 
-[node name="Value" type="Label" parent="Panel"]
+[node name="Value" type="Label" parent="Panel" unique_id=1904925449]
 offset_left = 205.57727
 offset_top = -117.140305
 offset_right = 976.068
@@ -69,7 +68,7 @@ variable_name = "mbison_vuk_time_left"
 initialize_empty = false
 metadata/_custom_type_script = "uid://bfvhmv2eirpua"
 
-[node name="Title" type="Label" parent="Panel"]
+[node name="Title" type="Label" parent="Panel" unique_id=2053048207]
 offset_left = -140.93903
 offset_top = -105.61157
 offset_right = 368.17346

@@ -1,10 +1,10 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://pmtuagrr3fmq"]
 
 [ext_resource type="Script" uid="uid://dru3usokwlhd3" path="res://addons/mpf-gmc/classes/mpf_slide.gd" id="1_slide"]
 [ext_resource type="Script" uid="uid://bfvhmv2eirpua" path="res://addons/mpf-gmc/classes/mpf_variable.gd" id="2_var"]
 [ext_resource type="Texture2D" uid="uid://b88kdbp24eiwk" path="res://assets/hud1.png" id="3_hud"]
 
-[node name="MbisonFighterHud" type="Control"]
+[node name="MbisonFighterHud" type="Control" unique_id=1995597635]
 layout_mode = 3
 anchors_preset = 0
 offset_right = 1920.0
@@ -12,7 +12,7 @@ offset_bottom = 1080.0
 script = ExtResource("1_slide")
 metadata/_custom_type_script = "uid://dru3usokwlhd3"
 
-[node name="Instructions" type="Label" parent="."]
+[node name="Instructions" type="Label" parent="." unique_id=1213226076]
 layout_mode = 0
 offset_left = -34.0
 offset_top = 664.0
@@ -20,11 +20,11 @@ offset_right = 1759.0
 offset_bottom = 941.0
 theme_override_constants/outline_size = 30
 theme_override_font_sizes/font_size = 60
-text = "Complete Lanes to Build Jackpot
-Then Shoot a Lit VUK"
+text = "Complete Lanes to Build/Light  Jackpot
+Then Shoot a Lit Scoop"
 horizontal_alignment = 1
 
-[node name="JackpotLabel" type="Label" parent="."]
+[node name="JackpotLabel" type="Label" parent="." unique_id=1590192560]
 layout_mode = 0
 offset_left = 567.0
 offset_top = 844.0
@@ -34,7 +34,7 @@ theme_override_constants/outline_size = 30
 theme_override_font_sizes/font_size = 50
 text = "Jackpot Value: "
 
-[node name="JackpotValue" type="Label" parent="."]
+[node name="JackpotValue" type="Label" parent="." unique_id=356111464]
 layout_mode = 0
 offset_left = 922.0
 offset_top = 835.0
@@ -50,16 +50,16 @@ comma_separate = true
 initialize_empty = false
 metadata/_custom_type_script = "uid://bfvhmv2eirpua"
 
-[node name="Panel" type="Sprite2D" parent="."]
+[node name="Panel" type="Sprite2D" parent="." unique_id=2002469856]
 position = Vector2(89, 70)
 scale = Vector2(0.3751627, 0.60717773)
 texture = ExtResource("3_hud")
 
-[node name="Value" type="Label" parent="Panel"]
-offset_left = 205.57727
-offset_top = -117.140305
-offset_right = 976.068
-offset_bottom = 74.859695
+[node name="Value" type="Label" parent="Panel" unique_id=468441304]
+offset_left = 226.56836
+offset_top = -116.934456
+offset_right = 997.0591
+offset_bottom = 75.065544
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 30
 theme_override_font_sizes/font_size = 140
@@ -69,11 +69,11 @@ variable_name = "mbison_lane_completions"
 initialize_empty = false
 metadata/_custom_type_script = "uid://bfvhmv2eirpua"
 
-[node name="Title" type="Label" parent="Panel"]
-offset_left = -140.93903
-offset_top = -105.61157
-offset_right = 368.17346
-offset_bottom = 59.388428
+[node name="Title" type="Label" parent="Panel" unique_id=554275856]
+offset_left = -173.25816
+offset_top = -103.75875
+offset_right = 335.8543
+offset_bottom = 61.24125
 theme_override_constants/outline_size = 30
 theme_override_font_sizes/font_size = 120
 text = "Lanes: "
