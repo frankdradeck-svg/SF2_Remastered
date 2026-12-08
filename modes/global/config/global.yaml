@@ -69,6 +69,10 @@ sound_player:
   skillshot_hit_event:
     vo_skillshot:
       bus: voice_loud
+  # Here so it isn't cut off when the select screen ends
+  bonus_stage_pick:
+    bonus_stage_selected:
+      bus: voice_boost
 
 show_player:
   power_shot_selected_led_ryu_double:
@@ -333,6 +337,14 @@ slide_player:
       priority: 801
 
 event_player:
+   # A ball held since the bonus stage select screen: start the stage's own hold
+   mode_car_mb_started{current_player.bonus_stage_ball_held==1}: car_intro_event
+   mode_car_mb2_started{current_player.bonus_stage_ball_held==1}: car_junkyard_intro_event
+   mode_barrel_started{current_player.bonus_stage_ball_held==1}: barrel_ball_held
+   # ...and let it go when that stage would
+   timer_car_intro_timer_complete: bonus_stage_ball_release
+   timer_car_junkyard_intro_timer_complete: bonus_stage_ball_release
+   timer_barrel_kickout_timer_complete: bonus_stage_ball_release
    # Dead flippers, only once a ball is confirmed held in the left VUK
    barrel_ball_held: flippers_off
    timer_barrel_outro_timer_complete: flippers_on
@@ -358,12 +370,6 @@ random_event_player:
       ehonda_started{current_player.ehonda_completed!=1}: 12
       sagat_started{current_player.sagat_completed!=1}: 12
       dhalsim_started{current_player.dhalsim_completed!=1}: 12
-  # Random bonus stage, each one once per game
-  choose_bonus_stage:
-    events:
-      car_mb_started{current_player.car_mb_played!=1}: 1
-      car_mb2_started{current_player.car_mb2_played!=1}: 1
-      barrel_started{current_player.barrel_played!=1}: 1
 
 timers:
   barrel_kickout_timer:
@@ -421,6 +427,10 @@ timers:
 
 
 queue_relay_player:
+  # Bonus stage select: hold the ball through the select screen and into the stage
+  balldevice_bd_left_vuk_ball_eject_attempt{mode.bonus_stage_select.active}:
+    post: bonus_stage_ball_held_event
+    wait_for: bonus_stage_ball_release
   # Barrel stage: hold the ball until 1 second after field is back
   balldevice_bd_left_vuk_ball_eject_attempt{mode.barrel.active}:
     post: barrel_ball_held
@@ -442,6 +452,24 @@ variable_player:
       int: 0
       action: set
     ramp_mode_running:
+      int: 0
+      action: set
+  choose_bonus_stage:
+    ramp_mode_running:
+      int: 1
+      action: set
+    bonus_stage_picked:
+      int: 0
+      action: set
+    bonus_stage_ball_held:
+      int: 0
+      action: set
+  bonus_stage_ball_held_event:
+    bonus_stage_ball_held:
+      int: 1
+      action: set
+  bonus_stage_ball_release:
+    bonus_stage_ball_held:
       int: 0
       action: set
   choose_fight:

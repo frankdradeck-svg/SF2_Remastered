@@ -19,8 +19,6 @@ sound_player:
   mode_car_mb2_started:
     car_mb3:
       bus: music
-    bonus_stage_start:
-      bus: voice_boost
   car_junkyard_shot_hit:
     good_shot_randomizer:
       bus: voice_loud
@@ -178,6 +176,12 @@ slide_player:
       priority: 2
 
 show_player:
+  # Kickout warning
+  timer_car_junkyard_intro_timer_tick{ticks_remaining==1}:
+    left_vuk_alert:
+      speed: 12
+      loops: 5
+      priority: 1
   mode_car_mb2_started:
     car_mb_idle:
       speed: 12
@@ -240,7 +244,7 @@ counters:
 
 timers:
   car_junkyard_intro_timer:
-    start_value: 2
+    start_value: 3
     end_value: 0
     direction: down
     tick_interval: 1s

@@ -1,0 +1,33 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" uid="uid://dru3usokwlhd3" path="res://addons/mpf-gmc/classes/mpf_slide.gd" id="1_slide"]
+[ext_resource type="Texture2D" path="res://assets/bonus_stage_select_bg.png" id="2_bg"]
+[ext_resource type="Script" path="res://slides/bonus_stage_select.gd" id="3_cycle"]
+[ext_resource type="Texture2D" path="res://assets/bonus_stage_thumb_car_mb.png" id="4_car"]
+[ext_resource type="Texture2D" path="res://assets/bonus_stage_thumb_car_mb2.png" id="5_junk"]
+[ext_resource type="Texture2D" path="res://assets/bonus_stage_thumb_barrel.png" id="6_barrel"]
+
+[node name="BonusStageSelect" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+script = ExtResource("1_slide")
+metadata/_custom_type_script = "uid://dru3usokwlhd3"
+
+[node name="Bg" type="Sprite2D" parent="."]
+position = Vector2(960, 540)
+texture = ExtResource("2_bg")
+
+[node name="Thumbnail" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 1349.0
+offset_top = 117.0
+offset_right = 1849.0
+offset_bottom = 617.0
+texture = ExtResource("4_car")
+expand_mode = 1
+script = ExtResource("3_cycle")
+car_mb = ExtResource("4_car")
+car_mb2 = ExtResource("5_junk")
+barrel = ExtResource("6_barrel")
