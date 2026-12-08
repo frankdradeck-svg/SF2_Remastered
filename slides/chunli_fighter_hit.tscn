@@ -5,6 +5,7 @@
 [ext_resource type="VideoStream" uid="uid://dcehx0htnje27" path="res://assets/fighter_mode_chunli_hit_1.ogv" id="3_60hpr"]
 [ext_resource type="Script" uid="uid://bov7mrgxslshq" path="res://addons/mpf-gmc/classes/mpf_video_player.gd" id="4_p2yic"]
 [ext_resource type="VideoStream" uid="uid://dvbjamcbkn2xm" path="res://assets/fighter_mode_chunli_hit_2.ogv" id="5_g2b2g"]
+[ext_resource type="Script" uid="uid://bfvhmv2eirpua" path="res://addons/mpf-gmc/classes/mpf_variable.gd" id="6_g2b2g"]
 
 [node name="ChunliFighterHit" type="Control" unique_id=2085516752]
 layout_mode = 3
@@ -43,3 +44,43 @@ bus = &"effects"
 script = ExtResource("4_p2yic")
 end_behavior = 1
 metadata/_custom_type_script = "uid://bov7mrgxslshq"
+
+[node name="Label" type="Label" parent="." unique_id=616198756]
+layout_mode = 0
+offset_left = 178.0
+offset_top = 443.0
+offset_right = 1741.0
+offset_bottom = 785.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 40
+theme_override_font_sizes/font_size = 150
+text = "CHUN LI HIT"
+horizontal_alignment = 1
+
+[node name="MPFVariable" type="Label" parent="." unique_id=299129466]
+layout_mode = 0
+offset_left = 522.0
+offset_top = 588.0
+offset_right = 2323.0
+offset_bottom = 820.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 35
+theme_override_font_sizes/font_size = 170
+text = "15,000,000"
+script = ExtResource("6_g2b2g")
+variable_name = "chunli_jackpot_value"
+comma_separate = true
+initialize_empty = false
+metadata/_custom_type_script = "uid://bfvhmv2eirpua"
+
+[node name="Label2" type="Label" parent="." unique_id=1652428578]
+layout_mode = 0
+offset_left = -343.0
+offset_top = 175.0
+offset_right = 1220.0
+offset_bottom = 517.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 40
+theme_override_font_sizes/font_size = 90
+text = "+15 seconds"
+horizontal_alignment = 1
