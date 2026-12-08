@@ -17,7 +17,6 @@ anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 script = ExtResource("2_o5op6")
-playback_method = 2
 child_method = "play"
 metadata/_custom_type_script = "uid://bh3xoo03q0ii0"
 

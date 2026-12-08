@@ -2,7 +2,7 @@
 
 mode:
   start_events: choose_fighter_mode
-  stop_events: ball_will_end, akuma_chosen
+  stop_events: ball_will_end, akuma_chosen, chunli_chosen
   priority: 400
   code: mpf.modes.carousel.code.carousel.Carousel
 

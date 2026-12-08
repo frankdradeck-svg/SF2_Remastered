@@ -1,8 +1,149 @@
 #config_version=6
 
+# Chun-Li fighter mode.
+# 0s: she spins at full speed, ball held in the left VUK.
+# 1s: left VUK alert flashes.
+# 2s: ball kicks out, 60 second timer starts.
+# Spinners slow her down, she speeds back up by 1 every second.
+# Ramp exit: jackpot (chun_speed x 1M), +15 seconds (max 60), full speed again.
+# The speed rules and the motor are in custom_code/chunli.py. It posts
+# chunli_fighter_slow and chunli_fighter_jackpot.
+#
+# For slides (all current_player):
+#   chunli_fighter_time_left  seconds left
+#   chun_speed                0-100, for the progress bar
+#   chunli_jackpot_value      what the ramp is worth right now
+#   chunli_jackpot_awarded    what the last ramp paid (use this on the hit slide)
+
 mode:
   start_events: chunli_chosen
-  stop_events: ball_will_end
+  stop_events: ball_will_end, timer_chunli_fighter_timer_complete
   priority: 300
 
-#current_player.chun_speed is the velocity, call chunli_intro_start when the mode is done, maybe even "animation"
+event_player:
+  timer_chunli_fighter_intro_timer_complete: fighter_eject
+
+# 50 seconds from the kickout, any number of balls
+ball_saves:
+  chunli_fighter:
+    active_time: 50s
+    hurry_up_time: 8s
+    grace_period: 2s
+    enable_events: mode_chunli_fighter_started
+    timer_start_events: timer_chunli_fighter_intro_timer_complete
+    auto_launch: true
+    balls_to_save: 10
+
+timers:
+  chunli_fighter_intro_timer:
+    start_value: 2
+    end_value: 0
+    direction: down
+    tick_interval: 1s
+    start_running: true
+  chunli_fighter_timer:
+    start_value: 60
+    max_value: 60
+    end_value: 0
+    direction: down
+    tick_interval: 1s
+    control_events:
+      - action: start
+        event: timer_chunli_fighter_intro_timer_complete
+      - action: add
+        event: chunli_fighter_jackpot
+        value: 15
+
+variable_player:
+  mode_chunli_fighter_started:
+    fighter_mode_qualified:
+      int: 0
+      action: set
+    chunli_fighter_time_left:
+      int: 60
+      action: set
+  timer_chunli_fighter_timer_tick:
+    chunli_fighter_time_left:
+      int: device.timers.chunli_fighter_timer.ticks
+      action: set
+  timer_chunli_fighter_timer_time_added:
+    chunli_fighter_time_left:
+      int: device.timers.chunli_fighter_timer.ticks
+      action: set
+  chunli_fighter_slow:
+    score: 5000000
+  chunli_fighter_jackpot:
+    score: current_player.chunli_jackpot_awarded
+
+sound_player:
+  mode_chunli_fighter_started:
+    chunli_sf5_theme:
+      bus: music
+      loops: -1
+  s_chunli_entrance_active:
+    chun_vfx:
+      bus: voice
+      action: replace
+  # Her animation when the speed hits 0
+  chunli_animation_started:
+    chun_vfx:
+      bus: voice
+      action: replace
+
+slide_player:
+  mode_chunli_fighter_started:
+    chunli_fighter_idle:
+      action: play
+      priority: 3
+#    chunli_fighter_hud:
+#      action: play
+#      priority: 4
+  chunli_fighter_slow:
+    chunli_fighter_slow:
+      action: play
+      expire: 3s
+      priority: 101
+  chunli_fighter_jackpot:
+    chunli_fighter_hit:
+      action: play
+      expire: 3s
+      priority: 102
+
+show_player:
+  timer_chunli_fighter_intro_timer_tick{ticks_remaining==1}:
+    left_vuk_alert:
+      speed: 12
+      loops: 5
+      priority: 200
+  # Lit shots: Chun-Li ramp and both spinners
+  mode_chunli_fighter_started:
+    chase_chun:
+      speed: 32
+      loops: -1
+    flash_color:
+      key: chunli_fighter_spinners
+      speed: 4
+      show_tokens:
+        lights: led_dhalsim_flame, led_ryu_millions
+        color: white
+  ball_save_chunli_fighter_timer_start:
+    flash_color:
+      key: ball_save_chunli_fighter
+      speed: 2
+      show_tokens:
+        lights: led_shoot_again
+        color: red
+  ball_save_chunli_fighter_hurry_up:
+    flash_color:
+      key: ball_save_chunli_fighter
+      speed: 4
+      show_tokens:
+        lights: led_shoot_again
+        color: red
+  ball_save_chunli_fighter_disabled:
+    ball_save_chunli_fighter: stop
+  chunli_fighter_jackpot:
+    jackpot_default:
+      speed: 6
+      priority: 10
+      loops: 2

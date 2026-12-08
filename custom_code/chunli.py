@@ -34,7 +34,26 @@ class ChunLi(CustomCode):
     ANIMATION_REVERSE_STEPS = 20
     ANIMATION_FORWARD_AGAIN_STEPS = 20
 
-    # Map current_player.chun_speed (0-100) to Tic velocity.
+    # ---------------------------------------------------------------
+    # CHUN-LI FIGHTER MODE RULES
+    # ---------------------------------------------------------------
+
+    # Speed lost per spinner spin, and gained back per second.
+    SPIN_SPEED_LOSS = 1
+    SPEED_REGEN = 1
+
+    # Jackpot = chun_speed x this.
+    JACKPOT_PER_SPEED = 1000000
+
+    # She only changes speed at these levels. Going down, she drops to a
+    # level when chun_speed reaches it. Going back up, she stays at her
+    # current level until chun_speed reaches the next one.
+    SPEED_LEVELS = (100, 75, 50, 25, 0)
+
+    # A second ramp exit inside this window is ignored (switch bounce).
+    EXIT_LOCKOUT = 1.0
+
+    # Map the current speed level (25-100) to Tic velocity. Level 0 is a stop.
     MIN_DYNAMIC_VELOCITY = 1250000
     MAX_DYNAMIC_VELOCITY = 5000000
     DYNAMIC_SPEED_MIN = 0
@@ -60,16 +79,19 @@ class ChunLi(CustomCode):
         #   moving_back_20
         #   moving_forward_20
         #   returning_home
+        #   spinning          (fighter mode, motor speed = speed level)
+        #   fighter_homing    (fighter mode, speed hit 0: find home,
+        #                      then run the animation)
         #
         self.state = "idle"
 
         # Tracks whether the mechanism is physically known to be home.
         self.at_home = True
 
-        # Dynamic velocity updates are enabled only during
-        # the chunli_fighter mode.
-        self.velocity_updates_enabled = False
+        # True only during the chunli_fighter mode.
+        self.fighter_active = False
         self.last_velocity = None
+        self.last_exit_time = None
 
         # -----------------------------------------------------------
         # MPF EVENTS
@@ -90,16 +112,24 @@ class ChunLi(CustomCode):
             self.move_90
         )
 
-        # Enable dynamic velocity updates only during chunli_fighter.
+        # global.yaml only passes the home switch on while a ball is in
+        # play. Listen to it directly too, so she can still stop at home
+        # after a drain. home() ignores the second call.
         self.machine.events.add_handler(
-            "mode_chunli_fighter_started",
-            self._enable_velocity_updates
+            "s_stepper_home_active",
+            self.home
         )
 
-        self.machine.events.add_handler(
-            "mode_chunli_fighter_stopped",
-            self._disable_velocity_updates
-        )
+        # Chun-Li fighter mode.
+        for event, handler in (
+            ("mode_chunli_fighter_started", self._fighter_start),
+            ("mode_chunli_fighter_stopped", self._fighter_stop),
+            ("s_loop_spinner_active", self._fighter_spin),
+            ("s_center_spinner_active", self._fighter_spin),
+            ("timer_chunli_fighter_timer_tick", self._fighter_tick),
+            ("s_chunli_exit_active", self._fighter_exit),
+        ):
+            self.machine.events.add_handler(event, handler)
 
         # -----------------------------------------------------------
         # HEARTBEAT
@@ -153,39 +183,165 @@ class ChunLi(CustomCode):
     # ---------------------------------------------------------------
 
     def _heartbeat(self):
-        """Keep the Tic alive and update velocity during chunli_fighter."""
+        """Keep the Tic alive and retry a failed fighter mode velocity."""
 
         # Preserve the existing Tic heartbeat.
         self._ticcmd("--reset-command-timeout")
 
-        # Do not read the player variable outside chunli_fighter mode.
-        if not self.velocity_updates_enabled:
+        if self.fighter_active and self.state == "spinning":
+            self._update_velocity()
+
+    # ---------------------------------------------------------------
+    # CHUN-LI FIGHTER MODE
+    # ---------------------------------------------------------------
+    #
+    # Player variables (for slides):
+    #
+    #   chun_speed              0-100
+    #   chun_speed_level        100 / 75 / 50 / 25 / 0 (what the motor does)
+    #   chunli_jackpot_value    chun_speed x 1,000,000
+    #   chunli_jackpot_awarded  what the last ramp exit paid
+    #
+    # Events posted (scoring, slides and sounds are in chunli_fighter.yaml):
+    #
+    #   chunli_fighter_slow     dropped a speed level
+    #   chunli_fighter_jackpot  ramp exit hit
+
+    def _fighter_start(self, **kwargs):
+        """Full speed."""
+
+        self.fighter_active = True
+        self.last_velocity = None
+        self.last_exit_time = None
+
+        # Clear any Tic error or safe start left over from before.
+        self._ticcmd("--resume")
+
+        self._full_speed()
+
+        self.log.info("ChunLi fighter started.")
+
+    def _fighter_stop(self, **kwargs):
+        """Slow down and stop at home."""
+
+        if not self.fighter_active:
             return
+
+        self.fighter_active = False
+
+        # Already home and stopped, or field has already started homing her.
+        if self.state in ("idle", "homing"):
+            return
+
+        self.state = "homing"
+        self.at_home = False
+        self._ticcmd("--velocity", str(self.HOME_SPEED))
+
+        self.log.info("ChunLi fighter stopped. Homing.")
+
+    def _fighter_spin(self, **kwargs):
+        """One spin of either spinner slows her down."""
+
+        if self.fighter_active:
+            self._change_speed(-self.SPIN_SPEED_LOSS)
+
+    def _fighter_tick(self, **kwargs):
+        """She speeds back up every second."""
+
+        if self.fighter_active:
+            self._change_speed(self.SPEED_REGEN)
+
+    def _fighter_exit(self, **kwargs):
+        """Ramp exit: pay the jackpot and go back to full speed."""
+
+        if not self.fighter_active:
+            return
+
+        now = self.machine.clock.get_time()
+
+        if (self.last_exit_time is not None
+                and now - self.last_exit_time < self.EXIT_LOCKOUT):
+            return
+
+        self.last_exit_time = now
 
         player = self.machine.game.player
+        player.chunli_jackpot_awarded = player.chunli_jackpot_value
+        self.machine.events.post("chunli_fighter_jackpot")
 
-        if player is None:
+        self._full_speed()
+
+    def _full_speed(self):
+        """Set chun_speed to 100 and spin at maximum."""
+
+        self._set_speed(100)
+        self.machine.game.player.chun_speed_level = 100
+        self.state = "spinning"
+        self.at_home = False
+        self._update_velocity()
+
+    def _set_speed(self, speed):
+        """Set chun_speed and the jackpot value that goes with it."""
+
+        player = self.machine.game.player
+        player.chun_speed = max(0, min(100, speed))
+        player.chunli_jackpot_value = (
+            player.chun_speed * self.JACKPOT_PER_SPEED
+        )
+
+    def _change_speed(self, change):
+        """Change chun_speed and move her between speed levels."""
+
+        player = self.machine.game.player
+        self._set_speed(player.chun_speed + change)
+
+        old_level = player.chun_speed_level
+        index = self.SPEED_LEVELS.index(old_level)
+
+        # Down: one award for every level reached.
+        while (index + 1 < len(self.SPEED_LEVELS)
+                and player.chun_speed <= self.SPEED_LEVELS[index + 1]):
+            index += 1
+            self.machine.events.post("chunli_fighter_slow")
+
+        # Up: only when chun_speed is all the way back to the next level.
+        while index > 0 and player.chun_speed >= self.SPEED_LEVELS[index - 1]:
+            index -= 1
+
+        level = self.SPEED_LEVELS[index]
+
+        if level == old_level:
             return
 
-        # Keep the MPF gameplay value within its intended 0-100 range.
-        chun_speed = int(player.chun_speed)
-        chun_speed = max(
-            self.DYNAMIC_SPEED_MIN,
-            min(self.DYNAMIC_SPEED_MAX, chun_speed)
-        )
+        player.chun_speed_level = level
+        self.log.info("ChunLi speed level: %d -> %d.", old_level, level)
+
+        if level == 0:
+            # She can be facing anywhere, so find home first.
+            # home() then starts the animation.
+            self.state = "fighter_homing"
+            self.last_velocity = None
+            self._ticcmd("--velocity", str(self.HOME_SPEED))
+            return
+
+        self.state = "spinning"
+        self.at_home = False
+        self._update_velocity()
+
+    def _update_velocity(self):
+        """Send the velocity for the current speed level, if it changed."""
+
+        level = self.machine.game.player.chun_speed_level
 
         # Linear mapping:
-        # 0   -> 1,250,000
+        #  25 -> 2,187,500
+        #  50 -> 3,125,000
+        #  75 -> 4,062,500
         # 100 -> 5,000,000
-        velocity_range = (
-            self.MAX_DYNAMIC_VELOCITY - self.MIN_DYNAMIC_VELOCITY
-        )
-        speed_range = self.DYNAMIC_SPEED_MAX - self.DYNAMIC_SPEED_MIN
-
         velocity = self.MIN_DYNAMIC_VELOCITY + int(
-            (chun_speed - self.DYNAMIC_SPEED_MIN)
-            * velocity_range
-            / speed_range
+            (level - self.DYNAMIC_SPEED_MIN)
+            * (self.MAX_DYNAMIC_VELOCITY - self.MIN_DYNAMIC_VELOCITY)
+            / (self.DYNAMIC_SPEED_MAX - self.DYNAMIC_SPEED_MIN)
         )
 
         # Avoid sending the same velocity repeatedly.
@@ -194,27 +350,6 @@ class ChunLi(CustomCode):
 
         if self._ticcmd("--velocity", str(velocity)):
             self.last_velocity = velocity
-            self.log.debug(
-                "ChunLi dynamic velocity: chun_speed=%d, velocity=%d.",
-                chun_speed,
-                velocity
-            )
-
-    def _enable_velocity_updates(self, **kwargs):
-        """Enable dynamic velocity updates when chunli_fighter starts."""
-
-        self.velocity_updates_enabled = True
-        self.last_velocity = None
-
-        self.log.info("ChunLi fighter velocity updates enabled.")
-
-    def _disable_velocity_updates(self, **kwargs):
-        """Disable dynamic velocity updates when chunli_fighter stops."""
-
-        self.velocity_updates_enabled = False
-        self.last_velocity = None
-
-        self.log.info("ChunLi fighter velocity updates disabled.")
 
     # ---------------------------------------------------------------
     # MODE START
@@ -301,6 +436,23 @@ class ChunLi(CustomCode):
         """
 
         # -----------------------------------------------------------
+        # FIGHTER MODE: SPEED HIT 0
+        # -----------------------------------------------------------
+
+        if self.state == "fighter_homing":
+
+            self._ticcmd(
+                "--halt-and-set-position",
+                "0"
+            )
+
+            self.state = "idle"
+            self.at_home = True
+            self.start_animation()
+
+            return
+
+        # -----------------------------------------------------------
         # INITIAL HOMING
         # -----------------------------------------------------------
 
@@ -365,6 +517,10 @@ class ChunLi(CustomCode):
             +20 steps
             continuous reverse until home switch
         """
+
+        # The fighter mode controls the motor itself.
+        if self.fighter_active:
+            return
 
         # -----------------------------------------------------------
         # IGNORE DURING HOMING
