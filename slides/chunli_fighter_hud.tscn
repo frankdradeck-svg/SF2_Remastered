@@ -55,6 +55,8 @@ theme_override_font_sizes/font_size = 60
 text = "100,000"
 script = ExtResource("2_mq4q2")
 variable_name = "chunli_jackpot_value"
+comma_separate = true
+initialize_empty = false
 metadata/_custom_type_script = "uid://bfvhmv2eirpua"
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=684709676]

@@ -95,9 +95,9 @@ slide_player:
     chunli_fighter_idle:
       action: play
       priority: 3
-#    chunli_fighter_hud:
-#      action: play
-#      priority: 4
+    chunli_fighter_hud:
+      action: play
+      priority: 4
   chunli_fighter_slow:
     chunli_fighter_slow:
       action: play

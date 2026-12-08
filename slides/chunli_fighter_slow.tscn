@@ -44,7 +44,7 @@ script = ExtResource("4_p2yic")
 end_behavior = 1
 metadata/_custom_type_script = "uid://bov7mrgxslshq"
 
-[node name="Label" type="Label" parent="MPFChildPool" unique_id=1266388604]
+[node name="Label" type="Label" parent="." unique_id=1266388604]
 layout_mode = 0
 offset_left = 202.0
 offset_top = 443.0
