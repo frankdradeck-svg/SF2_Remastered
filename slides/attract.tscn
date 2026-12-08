@@ -1,55 +1,402 @@
 [gd_scene format=3 uid="uid://g0dh1xkw6086"]
 
-[ext_resource type="Script" uid="uid://dru3usokwlhd3" path="res://addons/mpf-gmc/classes/mpf_slide.gd" id="1_o4v0r"]
-[ext_resource type="Texture2D" uid="uid://c43o8o6vjgp8y" path="res://assets/attract.jpg" id="2_gensg"]
-[ext_resource type="Script" uid="uid://dpe3dq8axt3g7" path="res://addons/mpf-gmc/classes/mpf_carousel.gd" id="3_hhxni"]
+[ext_resource type="Script" uid="uid://dru3usokwlhd3" path="res://addons/mpf-gmc/classes/mpf_slide.gd" id="slide"]
+[ext_resource type="Script" uid="uid://dpe3dq8axt3g7" path="res://addons/mpf-gmc/classes/mpf_carousel.gd" id="carousel"]
+[ext_resource type="Script" uid="uid://bov7mrgxslshq" path="res://addons/mpf-gmc/classes/mpf_video_player.gd" id="video"]
+[ext_resource type="Script" uid="uid://d0bfd1shv36co" path="res://slides/attract_flash.gd" id="flash"]
+[ext_resource type="Script" uid="uid://dfq8lxqnfkuac" path="res://slides/attract_last_score.gd" id="score"]
+[ext_resource type="VideoStream" uid="uid://cpj36lajx7r62" path="res://assets/attract_intro.ogv" id="intro"]
+[ext_resource type="Texture2D" uid="uid://bvndqdywr7pu" path="res://assets/attract_logo.png" id="logo"]
+[ext_resource type="Texture2D" uid="uid://c1pcfd553kuxg" path="res://assets/attract_mission.png" id="mission"]
+[ext_resource type="Texture2D" uid="uid://yejw4nni6rul" path="res://assets/attract_fast.png" id="fast"]
+[ext_resource type="FontFile" uid="uid://bl3ko3gi6mxw0" path="res://assets/fonts/Outfit-Medium.ttf" id="med"]
+[ext_resource type="FontFile" uid="uid://d0ggq6jkatgal" path="res://assets/fonts/Outfit-SemiBold.ttf" id="semi"]
 
-[node name="Attract" type="Control" unique_id=242744057]
+[sub_resource type="FontVariation" id="med_10"]
+base_font = ExtResource("med")
+spacing_glyph = 10
+
+[sub_resource type="FontVariation" id="semi_7"]
+base_font = ExtResource("semi")
+spacing_glyph = 7
+
+[sub_resource type="FontVariation" id="med_11"]
+base_font = ExtResource("med")
+spacing_glyph = 11
+
+[sub_resource type="FontVariation" id="semi_2"]
+base_font = ExtResource("semi")
+spacing_glyph = 2
+
+[sub_resource type="FontVariation" id="med_7"]
+base_font = ExtResource("med")
+spacing_glyph = 7
+
+[sub_resource type="FontVariation" id="semi_1"]
+base_font = ExtResource("semi")
+spacing_glyph = 1
+
+[sub_resource type="FontVariation" id="semi_11"]
+base_font = ExtResource("semi")
+spacing_glyph = 11
+
+[sub_resource type="FontVariation" id="med_9"]
+base_font = ExtResource("med")
+spacing_glyph = 9
+
+[node name="Attract" type="Control"]
 layout_mode = 3
 anchors_preset = 0
-script = ExtResource("1_o4v0r")
+offset_right = 1920.0
+offset_bottom = 1080.0
+script = ExtResource("slide")
 metadata/_custom_type_script = "uid://dru3usokwlhd3"
 
-[node name="ColorRect" type="ColorRect" parent="." unique_id=415424786]
+[node name="Black" type="ColorRect" parent="."]
+layout_mode = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+color = Color(0, 0, 0, 1)
+
+[node name="Brand" type="Control" parent="."]
 layout_mode = 0
 offset_right = 1920.0
 offset_bottom = 1080.0
 
-[node name="Attract" type="Sprite2D" parent="." unique_id=195101096]
-position = Vector2(956, 540)
-scale = Vector2(0.75, 0.75)
-texture = ExtResource("2_gensg")
+[node name="Logo" type="TextureRect" parent="Brand"]
+layout_mode = 0
+offset_left = 400.0
+offset_top = 86.0
+offset_right = 1520.0
+offset_bottom = 646.0
+texture = ExtResource("logo")
+expand_mode = 1
+stretch_mode = 5
 
-[node name="MPFCarousel" type="Control" parent="." unique_id=358002829]
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
-script = ExtResource("3_hhxni")
+[node name="FreePlay" type="Label" parent="Brand"]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 967.0
+offset_right = 1930.0
+offset_bottom = 1035.0
+theme_override_colors/font_color = Color(0.72, 0.72, 0.72, 1)
+theme_override_fonts/font = SubResource("med_10")
+theme_override_font_sizes/font_size = 34
+text = "FREE PLAY"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MPFCarousel" type="Control" parent="."]
+layout_mode = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+script = ExtResource("carousel")
 carousel_name = "attract"
 metadata/_custom_type_script = "uid://dpe3dq8axt3g7"
 
-[node name="gameover" type="Node2D" parent="MPFCarousel" unique_id=1530883169]
+[node name="gameover" type="Control" parent="MPFCarousel"]
+layout_mode = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+visible = false
 
-[node name="Label" type="Label" parent="MPFCarousel/gameover" unique_id=1342922172]
-offset_left = 455.0
-offset_top = 711.0
-offset_right = 1431.0
-offset_bottom = 957.0
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 34
-theme_override_font_sizes/font_size = 180
-text = "Game Over"
+[node name="Label" type="Label" parent="MPFCarousel/gameover"]
+layout_mode = 0
+offset_left = 7.0
+offset_top = 706.0
+offset_right = 1927.0
+offset_bottom = 946.0
+theme_override_fonts/font = SubResource("semi_7")
+theme_override_font_sizes/font_size = 120
+text = "GAME OVER"
 horizontal_alignment = 1
+vertical_alignment = 1
 
-[node name="title" type="Node2D" parent="MPFCarousel" unique_id=2027966841]
+[node name="pressstart" type="Control" parent="MPFCarousel"]
+layout_mode = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+visible = false
 
-[node name="Label" type="Label" parent="MPFCarousel/title" unique_id=2103027440]
-offset_left = 446.0
-offset_top = 711.0
-offset_right = 1422.0
-offset_bottom = 957.0
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 34
-theme_override_font_sizes/font_size = 180
-text = "Press Start"
+[node name="Label" type="Label" parent="MPFCarousel/pressstart"]
+layout_mode = 0
+offset_left = 7.0
+offset_top = 706.0
+offset_right = 1927.0
+offset_bottom = 946.0
+theme_override_fonts/font = SubResource("semi_7")
+theme_override_font_sizes/font_size = 120
+text = "PRESS START"
 horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("flash")
+
+[node name="lastscore" type="Control" parent="MPFCarousel"]
+layout_mode = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+visible = false
+script = ExtResource("score")
+
+[node name="Single" type="Control" parent="MPFCarousel/lastscore"]
+layout_mode = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+
+[node name="Title" type="Label" parent="MPFCarousel/lastscore/Single"]
+layout_mode = 0
+offset_left = 11.0
+offset_top = 714.0
+offset_right = 1931.0
+offset_bottom = 786.0
+theme_override_colors/font_color = Color(0.72, 0.72, 0.72, 1)
+theme_override_fonts/font = SubResource("med_11")
+theme_override_font_sizes/font_size = 36
+text = "LAST SCORE"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Score" type="Label" parent="MPFCarousel/lastscore/Single"]
+layout_mode = 0
+offset_left = 2.0
+offset_top = 732.0
+offset_right = 1922.0
+offset_bottom = 972.0
+theme_override_fonts/font = SubResource("semi_2")
+theme_override_font_sizes/font_size = 120
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Multi" type="Control" parent="MPFCarousel/lastscore"]
+layout_mode = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+visible = false
+
+[node name="Title" type="Label" parent="MPFCarousel/lastscore/Multi"]
+layout_mode = 0
+offset_left = 11.0
+offset_top = 702.0
+offset_right = 1931.0
+offset_bottom = 774.0
+theme_override_colors/font_color = Color(0.72, 0.72, 0.72, 1)
+theme_override_fonts/font = SubResource("med_11")
+theme_override_font_sizes/font_size = 36
+text = "LAST SCORES"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Row" type="HBoxContainer" parent="MPFCarousel/lastscore/Multi"]
+layout_mode = 0
+offset_top = 790.0
+offset_right = 1920.0
+offset_bottom = 920.0
+theme_override_constants/separation = 40
+alignment = 1
+
+[node name="Player1" type="VBoxContainer" parent="MPFCarousel/lastscore/Multi/Row"]
+custom_minimum_size = Vector2(400, 0)
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Name" type="Label" parent="MPFCarousel/lastscore/Multi/Row/Player1"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.72, 0.72, 0.72, 1)
+theme_override_fonts/font = SubResource("med_7")
+theme_override_font_sizes/font_size = 30
+text = "PLAYER 1"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Score" type="Label" parent="MPFCarousel/lastscore/Multi/Row/Player1"]
+layout_mode = 2
+theme_override_fonts/font = SubResource("semi_1")
+theme_override_font_sizes/font_size = 56
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Player2" type="VBoxContainer" parent="MPFCarousel/lastscore/Multi/Row"]
+custom_minimum_size = Vector2(400, 0)
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Name" type="Label" parent="MPFCarousel/lastscore/Multi/Row/Player2"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.72, 0.72, 0.72, 1)
+theme_override_fonts/font = SubResource("med_7")
+theme_override_font_sizes/font_size = 30
+text = "PLAYER 2"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Score" type="Label" parent="MPFCarousel/lastscore/Multi/Row/Player2"]
+layout_mode = 2
+theme_override_fonts/font = SubResource("semi_1")
+theme_override_font_sizes/font_size = 56
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Player3" type="VBoxContainer" parent="MPFCarousel/lastscore/Multi/Row"]
+custom_minimum_size = Vector2(400, 0)
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Name" type="Label" parent="MPFCarousel/lastscore/Multi/Row/Player3"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.72, 0.72, 0.72, 1)
+theme_override_fonts/font = SubResource("med_7")
+theme_override_font_sizes/font_size = 30
+text = "PLAYER 3"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Score" type="Label" parent="MPFCarousel/lastscore/Multi/Row/Player3"]
+layout_mode = 2
+theme_override_fonts/font = SubResource("semi_1")
+theme_override_font_sizes/font_size = 56
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Player4" type="VBoxContainer" parent="MPFCarousel/lastscore/Multi/Row"]
+custom_minimum_size = Vector2(400, 0)
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Name" type="Label" parent="MPFCarousel/lastscore/Multi/Row/Player4"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.72, 0.72, 0.72, 1)
+theme_override_fonts/font = SubResource("med_7")
+theme_override_font_sizes/font_size = 30
+text = "PLAYER 4"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Score" type="Label" parent="MPFCarousel/lastscore/Multi/Row/Player4"]
+layout_mode = 2
+theme_override_fonts/font = SubResource("semi_1")
+theme_override_font_sizes/font_size = 56
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="credits" type="Control" parent="MPFCarousel"]
+layout_mode = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+visible = false
+
+[node name="Black" type="ColorRect" parent="MPFCarousel/credits"]
+layout_mode = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+color = Color(0, 0, 0, 1)
+
+[node name="CreatedBy" type="Label" parent="MPFCarousel/credits"]
+layout_mode = 0
+offset_left = 11.0
+offset_top = 132.0
+offset_right = 1931.0
+offset_bottom = 204.0
+theme_override_colors/font_color = Color(0.72, 0.72, 0.72, 1)
+theme_override_fonts/font = SubResource("med_11")
+theme_override_font_sizes/font_size = 36
+text = "CREATED BY"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Name" type="Label" parent="MPFCarousel/credits"]
+layout_mode = 0
+offset_left = 11.0
+offset_top = 158.0
+offset_right = 1931.0
+offset_bottom = 382.0
+theme_override_fonts/font = SubResource("semi_11")
+theme_override_font_sizes/font_size = 112
+text = "FRANK RADECK"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Version" type="Label" parent="MPFCarousel/credits"]
+layout_mode = 0
+offset_left = 9.0
+offset_top = 344.0
+offset_right = 1929.0
+offset_bottom = 432.0
+theme_override_fonts/font = SubResource("med_9")
+theme_override_font_sizes/font_size = 44
+text = "VERSION 1.0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PoweredBy" type="Label" parent="MPFCarousel/credits"]
+layout_mode = 0
+offset_left = 11.0
+offset_top = 556.0
+offset_right = 1931.0
+offset_bottom = 628.0
+theme_override_colors/font_color = Color(0.72, 0.72, 0.72, 1)
+theme_override_fonts/font = SubResource("med_11")
+theme_override_font_sizes/font_size = 36
+text = "POWERED BY"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Mission" type="TextureRect" parent="MPFCarousel/credits"]
+layout_mode = 0
+offset_left = 435.0
+offset_top = 660.0
+offset_right = 835.0
+offset_bottom = 906.0
+texture = ExtResource("mission")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Fast" type="TextureRect" parent="MPFCarousel/credits"]
+layout_mode = 0
+offset_left = 985.0
+offset_top = 673.0
+offset_right = 1485.0
+offset_bottom = 893.0
+texture = ExtResource("fast")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="intro" type="Control" parent="MPFCarousel"]
+layout_mode = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+visible = false
+
+[node name="Black" type="ColorRect" parent="MPFCarousel/intro"]
+layout_mode = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+color = Color(0, 0, 0, 1)
+
+[node name="Video" type="VideoStreamPlayer" parent="MPFCarousel/intro"]
+layout_mode = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+stream = ExtResource("intro")
+autoplay = true
+expand = true
+script = ExtResource("video")
+events_when_stopped = "attract_intro_done"
+
+[node name="EndLogo" type="TextureRect" parent="MPFCarousel/intro"]
+visible = false
+layout_mode = 0
+offset_left = 400.0
+offset_top = 86.0
+offset_right = 1520.0
+offset_bottom = 646.0
+texture = ExtResource("logo")
+expand_mode = 1
+stretch_mode = 5
+
+[connection signal="hidden" from="MPFCarousel/intro" to="MPFCarousel/intro/EndLogo" method="hide"]
+[connection signal="finished" from="MPFCarousel/intro/Video" to="MPFCarousel/intro/EndLogo" method="show"]

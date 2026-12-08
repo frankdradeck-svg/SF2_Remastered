@@ -19,19 +19,23 @@ show_player:
       show_tokens:
         lights: led_action, led_start
         color: red
-    
+
+# Slide order, timing and video rules are run by custom_code/attract_carousel.py
+mode:
+  code: custom_code.attract_carousel.AttractCarousel
 
 mode_settings:
+  # Names match the nodes under MPFCarousel in slides/attract.tscn.
+  # intro (the video) has to stay first.
   selectable_items:
+    - intro
     - gameover
-    - title
-  next_item_events: s_right_flipper_active, timer_carousel_timer_complete
+    - pressstart
+    - lastscore
+    - credits
+  next_item_events: s_right_flipper_active
   previous_item_events: s_left_flipper_active
-
-timers:
-  carousel_timer:
-    start_value: 0
-    end_value: 3
-    direction: up
-    restart_on_complete: true
-    start_running: true
+  slide_seconds: 5
+  # Play the video again after this many trips through the slides (0 = only
+  # when attract starts)
+  intro_every_loops: 3
