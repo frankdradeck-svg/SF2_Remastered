@@ -10,11 +10,11 @@ class PowerShots(CustomCode):
         ("s_left_vuk_active", "led_honda_double"),
         ("s_right_vuk_active", "led_balrog_double"),
         ("s_chunli_exit_active", "led_chunli_double"),
-        ("s_left_orbit_rollover_active", "led_blanka_double"),
+        ("shot_left_orbit", "led_blanka_double"),
         ("spinner_center_spinner_active", "led_dhalsim_double"),
         ("s_zangief_active", "led_zangief_double"),
         ("s_guile_opto_active", "led_guile_double"),
-        ("spinner_loop_spinner_active", "led_ryu_double"),
+        ("shot_loop", "led_ryu_double"),
     ]
 
     FIGHTS = (

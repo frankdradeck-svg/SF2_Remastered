@@ -57,6 +57,7 @@ custom_code:
   - custom_code.lane_lights.LaneLights
   - custom_code.junkyard_shots.JunkyardShots
   - custom_code.mbison.MBison
+  - custom_code.orbit_shots.OrbitShots
 
 lights:
   led_left_middle_gi_1:
@@ -761,8 +762,6 @@ player_vars:
     initial_value: 30
   loop_counter_running:
     initial_value: 0
-  loop_counter_millions_running:
-    initial_value: 0
   cammy_combo_3_running:
     initial_value: 0
   cammy_combo_2_running:
@@ -792,7 +791,7 @@ player_vars:
   chun_speed_level:
     initial_value: 100
   chunli_jackpot_value:
-    initial_value: 100000000
+    initial_value: 150000000
   chunli_jackpot_awarded:
     initial_value: 0
   chunli_fighter_time_left:

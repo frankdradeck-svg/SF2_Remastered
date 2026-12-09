@@ -62,7 +62,7 @@ slide_player:
     cammy_qualified:
       expire: 3s
       priority: 501
-  s_left_orbit_rollover_active{device.counters.loop_counter.value==2}:
+  shot_loop{device.counters.loop_counter.value==2}:
     loop_counter:
       action: play
       priority: 501
@@ -421,7 +421,7 @@ counters:
     reset_on_complete: false
     disable_on_complete: true
   loop_counter:
-    count_events: s_left_orbit_rollover_active{current_player.loop_counter_running==1}
+    count_events: shot_loop{current_player.loop_counter_running==1}
     starting_count: 1
     direction: up
     restart_events: timer_loops_timer_stopped
@@ -468,7 +468,7 @@ timers:
     direction: down
     tick_interval: 1s
     control_events:
-      - event: loop_hit
+      - event: shot_loop
         action: start
       - event: logicblock_loop_counter_hit
         action: add

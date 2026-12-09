@@ -19,18 +19,11 @@ class JunkyardShots(CustomCode):
     SHOTS = {
         "s_left_vuk_active": "led_honda_double",
         "s_right_vuk_active": "led_balrog_double",
-        "s_left_orbit_rollover_active": "led_blanka_double",
+        "shot_left_orbit": "led_blanka_double",
         "spinner_center_spinner_active": "led_dhalsim_double",
         "s_zangief_active": "led_zangief_double",
         "s_guile_opto_active": "led_guile_double",
-        "spinner_loop_spinner_active": "led_ryu_double",
-    }
-
-    # One ball rolls through both of these on a loop, so never light one
-    # straight after the other (it would collect itself).
-    SAME_PATH = {
-        "spinner_loop_spinner_active": "s_left_orbit_rollover_active",
-        "s_left_orbit_rollover_active": "spinner_loop_spinner_active",
+        "shot_loop": "led_ryu_double",
     }
 
     def on_load(self):
@@ -70,10 +63,9 @@ class JunkyardShots(CustomCode):
     def light_new_shot(self):
         self.unlight_shot()
 
-        # Never repeat the last shot, or one on the same ball path.
-        blocked = (self.last_shot, self.SAME_PATH.get(self.last_shot))
+        # Never repeat the last shot.
         self.lit_shot = random.choice(
-            [shot for shot in self.SHOTS if shot not in blocked]
+            [shot for shot in self.SHOTS if shot != self.last_shot]
         )
 
         light = self.SHOTS[self.lit_shot]

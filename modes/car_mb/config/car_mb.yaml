@@ -32,19 +32,22 @@ sound_player:
   spinner_center_spinner_active{current_player.jackpot_time==1}:
     car_mb_jackpot:
       bus: voice_boost
-  s_right_orbit_rollover_active{current_player.jackpot_time==1}:
+  shot_left_orbit{current_player.jackpot_time==1}:
+    car_mb_jackpot:
+      bus: voice_boost
+  shot_right_orbit{current_player.jackpot_time==1}:
     car_mb_jackpot:
       bus: voice_boost
   s_zangief_active{current_player.jackpot_time==1}:
     car_mb_jackpot:
       bus: voice_boost
-  s_left_vuk_active{current_player.jackpot_time==1}:
+  logicblock_car_left_vuk_hits_hit{current_player.jackpot_time==1}:
     car_mb_jackpot:
       bus: voice_boost
-  s_right_vuk_active{current_player.jackpot_time==1}:
+  logicblock_car_right_vuk_hits_hit{current_player.jackpot_time==1}:
     car_mb_jackpot:
       bus: voice_boost
-  spinner_loop_spinner_active{current_player.jackpot_time==1}:
+  shot_loop{current_player.jackpot_time==1}:
     car_mb_jackpot:
       bus: voice_boost
     hurry:
@@ -249,7 +252,12 @@ show_player:
       speed: 6
       priority: 1
       loops: 2
-  s_right_orbit_rollover_active{current_player.jackpot_time==1}:
+  shot_left_orbit{current_player.jackpot_time==1}:
+    car_mb_hit_single:
+      speed: 6
+      priority: 1
+      loops: 2
+  shot_right_orbit{current_player.jackpot_time==1}:
     car_mb_hit_single:
       speed: 6
       priority: 1
@@ -259,17 +267,17 @@ show_player:
       speed: 6
       priority: 1
       loops: 2
-  s_left_vuk_active{current_player.jackpot_time==1}:
+  logicblock_car_left_vuk_hits_hit{current_player.jackpot_time==1}:
     car_mb_hit_single:
       speed: 6
       priority: 1
       loops: 2
-  s_right_vuk_active{current_player.jackpot_time==1}:
+  logicblock_car_right_vuk_hits_hit{current_player.jackpot_time==1}:
     car_mb_hit_single:
       speed: 6
       priority: 1
       loops: 2
-  spinner_loop_spinner_active{current_player.jackpot_time==1}:
+  shot_loop{current_player.jackpot_time==1}:
     car_mb_hit_single:
       speed: 6
       priority: 1
@@ -291,6 +299,15 @@ counters:
     direction: up
     persist_state: true
     start_enabled: true
+  # One jackpot per VUK hit, even if the switch bounces.
+  car_left_vuk_hits:
+    count_events: s_left_vuk_active
+    multiple_hit_window: 500ms
+    direction: up
+  car_right_vuk_hits:
+    count_events: s_right_vuk_active
+    multiple_hit_window: 500ms
+    direction: up
 
 
 timers:
@@ -355,22 +372,26 @@ variable_player:
       int: 1
       action: set
     jackpot_value:
-      int: 100000 * current_player.smash_rounds * current_player.car_hits
+      int: 2000000 * current_player.smash_rounds * current_player.car_hits
       action: set
   s_guile_opto_active{current_player.jackpot_time==1}:
     score: current_player.jackpot_value
   spinner_center_spinner_active{current_player.jackpot_time==1}:
     score: current_player.jackpot_value
-  s_right_orbit_rollover_active{current_player.jackpot_time==1}:
+  shot_left_orbit{current_player.jackpot_time==1}:
+    score: current_player.jackpot_value
+  shot_right_orbit{current_player.jackpot_time==1}:
     score: current_player.jackpot_value
   s_zangief_active{current_player.jackpot_time==1}:
     score: current_player.jackpot_value
-  s_left_vuk_active{current_player.jackpot_time==1}:
+  logicblock_car_left_vuk_hits_hit{current_player.jackpot_time==1}:
     score: current_player.jackpot_value
-  s_right_vuk_active{current_player.jackpot_time==1}:
+  logicblock_car_right_vuk_hits_hit{current_player.jackpot_time==1}:
     score: current_player.jackpot_value
-  spinner_loop_spinner_active{current_player.jackpot_time==1}:
+  shot_loop{current_player.jackpot_time==1}:
     score: current_player.jackpot_value
+  logicblock_center_standups_hits_hit:
+    score: 4000000
   logicblock_center_standups_hits_updated:
     car_hits:
       int: value

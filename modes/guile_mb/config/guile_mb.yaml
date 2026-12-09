@@ -130,13 +130,13 @@ variable_player:
   s_center_spinner_active:
     score: 5000
   guile_mb_base_jackpot_event{device.counters.guile_mb_base_jackpot_hits.value<=1}:
-    score: 2000000
+    score: 5000000
   guile_mb_base_jackpot_event{device.counters.guile_mb_base_jackpot_hits.value==2}:
-    score: 4000000
+    score: 10000000
   guile_mb_base_jackpot_event{device.counters.guile_mb_base_jackpot_hits.value==3}:
-    score: 6000000
-  guile_mb_super_jackpot_event:
     score: 15000000
+  guile_mb_super_jackpot_event:
+    score: 25000000
   mode_guile_mb_started:
     guile_mb_qualified:
       int: 0
@@ -237,7 +237,7 @@ counters:
     reset_events: guile_mb_super_jackpot_event
     disable_on_complete: false
   guile_mb_blanka_double_hits:
-    count_events: s_left_orbit_rollover_active{device.counters.guile_mb_base_jackpot_hits.value!=4}
+    count_events: shot_left_orbit{device.counters.guile_mb_base_jackpot_hits.value!=4}
     starting_count: 0
     count_complete_value: 1
     direction: up
@@ -246,7 +246,7 @@ counters:
     reset_events: guile_mb_super_jackpot_event
     disable_on_complete: false
   guile_mb_ryu_double_hits:
-    count_events: s_loop_spinner_active{device.counters.guile_mb_base_jackpot_hits.value!=4}
+    count_events: shot_loop{device.counters.guile_mb_base_jackpot_hits.value!=4}
     starting_count: 0
     count_complete_value: 1
     direction: up

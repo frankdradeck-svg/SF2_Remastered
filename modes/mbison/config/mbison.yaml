@@ -4,7 +4,7 @@
 # 0s: mode starts, ball held in the left VUK.
 # 1s: left VUK alert flashes.
 # 2s: ball kicks out, 2 ball multiball and 55 second ball save start.
-# Every completed set of lane lights adds 1x to the jackpot (50M each).
+# Every completed set of lane lights adds 1x to the jackpot (80M each).
 # From the first set on both VUKs are lit. Hitting one holds the ball and
 # starts 10 seconds to hit the other one for the jackpot. Either way the
 # lanes start over and the held balls kick out after an alert.

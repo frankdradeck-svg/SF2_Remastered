@@ -90,28 +90,8 @@ timers:
     direction: down
     tick_interval: 1s
     start_running: true
-  loops_millions_timer:
-    start_value: 3
-    max_value: 3
-    end_value: 0
-    direction: down
-    tick_interval: 1s
-    control_events:
-      - event: loop_hit
-        action: start
-      - event: logicblock_loop_counter_millions_hit
-        action: add
-        value: 3
 
 variable_player:
-  timer_loops_millions_timer_started:
-    loop_counter_millions_running:
-      action: set
-      int: 1
-  timer_loops_millions_timer_stopped:
-    loop_counter_millions_running:
-      action: set
-      int: 0
   mode_millions_started:
     millions_played:
       int: 1
@@ -131,11 +111,6 @@ counters:
     starting_count: 1
     direction: up
     persist_state: true
-  loop_counter_millions:
-    count_events: s_left_orbit_rollover_active{current_player.loop_counter_millions_running==1}
-    starting_count: 0
-    direction: up
-    restart_events: timer_loops_millions_timer_stopped
 
 event_player:
   millions_event{device.counters.millions_hits.value<11}:
@@ -148,8 +123,7 @@ event_player:
       current_millions:
         type: int
         value: 60_000_000
-  loop_hit{current_player.loop_counter_millions_running!=1}: millions_event
-  s_left_orbit_rollover_active{current_player.loop_counter_millions_running==1}: millions_event
+  shot_loop: millions_event
   
 
 

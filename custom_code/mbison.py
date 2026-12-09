@@ -19,7 +19,7 @@ class MBison(CustomCode):
     """
 
     # Jackpot = completed lane sets x this.
-    JACKPOT_BASE = 50000000
+    JACKPOT_BASE = 80000000
 
     # Alert flashes this long before a held ball kicks out.
     ALERT_MS = 1000

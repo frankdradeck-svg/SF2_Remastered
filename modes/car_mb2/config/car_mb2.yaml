@@ -2,7 +2,7 @@
 
 # Car Multiball 2 (junkyard bonus stage). The right ramp stays up throughout.
 # Build phase:   hit the one lit random shot (custom_code/junkyard_shots.py).
-#                Each adds 5M to a 5M jackpot.
+#                Each adds 7.5M to a 10M jackpot.
 # Jackpot phase: every center standup hit scores the jackpot and damages the car.
 
 mode:
@@ -276,7 +276,7 @@ variable_player:
       int: 0
       action: set
     jackpot_value:
-      int: 5000000
+      int: 10000000
       action: set
     car_hits:
       int: 0
@@ -295,7 +295,7 @@ variable_player:
       int: 1
       action: set
   car_junkyard_shot_hit:
-    jackpot_value: 5000000
+    jackpot_value: 7500000
   timer_car_junkyard_build_timer_complete:
     jackpot_time:
       int: 1
@@ -304,9 +304,9 @@ variable_player:
     jackpot_time:
       int: 0
       action: set
-    # Back to the 5M base each round. Delete these 3 lines to keep building instead.
+    # Back to the 10M base each round. Delete these 3 lines to keep building instead.
     jackpot_value:
-      int: 5000000
+      int: 10000000
       action: set
   car_junkyard_jackpot:
     score: current_player.jackpot_value

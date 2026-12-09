@@ -71,12 +71,23 @@ variable_player:
     score: current_player.akuma_cashout_value
 
 
+# One jackpot per VUK hit, even if the switch bounces.
+counters:
+  akuma_left_vuk_hits:
+    count_events: s_left_vuk_active
+    multiple_hit_window: 500ms
+    direction: up
+  akuma_right_vuk_hits:
+    count_events: s_right_vuk_active
+    multiple_hit_window: 500ms
+    direction: up
+
 event_player:
   s_zangief_active: akuma_jackpot_event
-  spinner_loop_spinner_active: akuma_jackpot_event
+  shot_loop: akuma_jackpot_event
   spinner_center_spinner_active: akuma_jackpot_event
-  s_left_orbit_rollover_active: akuma_jackpot_event
-  s_right_vuk_active: akuma_jackpot_event
-  s_left_vuk_active: akuma_jackpot_event
+  shot_left_orbit: akuma_jackpot_event
+  logicblock_akuma_right_vuk_hits_hit: akuma_jackpot_event
+  logicblock_akuma_left_vuk_hits_hit: akuma_jackpot_event
   s_guile_opto_active: akuma_jackpot_event
-  s_right_orbit_rollover_active: akuma_jackpot_event
+  shot_right_orbit: akuma_jackpot_event

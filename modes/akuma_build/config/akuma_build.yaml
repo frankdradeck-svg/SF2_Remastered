@@ -60,7 +60,7 @@ event_player:
     akuma_value:
       current_akuma:
         type: int
-        value: 10_000 + device.counters.akuma_build_hits.value * 750_000
+        value: 16_000_000 + device.counters.akuma_build_hits.value * 250_000
   timer_akuma_intro_timer_stopped: fighter_eject
 
 ball_saves:
@@ -90,13 +90,16 @@ timers:
 variable_player:
   logicblock_akuma_build_hits_updated:
     akuma_cashout_value:
-      int: 10_000 + device.counters.akuma_build_hits.value * 750_000
+      int: 16_000_000 + device.counters.akuma_build_hits.value * 250_000
       action: set
   timer_akuma_timer_tick:
     akuma_build_time_left:
       int: device.timers.akuma_timer.ticks
       action: set
   mode_akuma_build_started:
+    akuma_cashout_value:
+      int: 16_000_000
+      action: set
     fighter_mode_qualified:
       int: 0
       action: set

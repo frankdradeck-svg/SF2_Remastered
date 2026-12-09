@@ -43,7 +43,7 @@ class ChunLi(CustomCode):
     SPEED_REGEN = 1
 
     # Jackpot = chun_speed x this.
-    JACKPOT_PER_SPEED = 1000000
+    JACKPOT_PER_SPEED = 1500000
 
     # She only changes speed at these levels. Going down, she drops to a
     # level when chun_speed reaches it. Going back up, she stays at her
@@ -199,7 +199,7 @@ class ChunLi(CustomCode):
     #
     #   chun_speed              0-100
     #   chun_speed_level        100 / 75 / 50 / 25 / 0 (what the motor does)
-    #   chunli_jackpot_value    chun_speed x 1,000,000
+    #   chunli_jackpot_value    chun_speed x 1,500,000
     #   chunli_jackpot_awarded  what the last ramp exit paid
     #
     # Events posted (scoring, slides and sounds are in chunli_fighter.yaml):
