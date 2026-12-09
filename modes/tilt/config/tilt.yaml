@@ -1,0 +1,60 @@
+#config_version=6
+
+# Tilt. The mode itself (code, priority 1000000, always running) is MPF's built-in
+# tilt mode; this file is merged on top of mpf/modes/tilt/config/tilt.yaml.
+#
+# s_tilt (plumb bob) is tagged tilt_warning in config.yaml:
+#   hit 1 -> tilt_warning_1 slide (one WARNING)
+#   hit 2 -> tilt_warning_2 slide (WARNING / WARNING)
+#   hit 3 -> TILT: flippers and slings/pops off (ball_will_end), no bonus,
+#            TILT slide stays up until every ball has drained and the bob has
+#            settled 5s (tilt_clear), then the next ball starts.
+# Hits less than 300ms apart count as one. Warnings reset every ball.
+
+tilt:
+  warnings_to_tilt: 3
+  multiple_hit_window: 300ms
+  settle_time: 5s
+  reset_warnings_events: ball_will_end
+
+slide_player:
+  # MPF's defaults put its own "tilt" slide up for warnings 1 and 2 (WARNING / DANGER).
+  # Those entries get merged with these, so they are switched to "remove" here.
+  tilt_warning_1:
+    tilt:
+      action: remove
+    tilt_warning_1:
+      action: play
+  tilt_warning_2:
+    tilt:
+      action: remove
+    tilt_warning_1:
+      action: remove
+    tilt_warning_2:
+      action: play
+  # slides/tilt.tscn replaces GMC's default tilt slide (bonus video + bonus frame + TILT).
+  # The MPF default already plays it on "tilt" and removes it on "tilt_clear".
+  tilt:
+    tilt_warning_1:
+      action: remove
+    tilt_warning_2:
+      action: remove
+
+# The warning slides remove themselves when tilt_1.ogv finishes (video end behavior).
+
+# Sounds
+#   warning 1: random warning voice (warning_vfx pool: warning_1..7) + warning_sfx
+#   warning 2: warning_sfx only
+#   tilt:      random tilt voice (tilt_vfx pool: tilt_vfx_1..4)
+sound_player:
+  tilt_warning_1:
+    warning_vfx:
+      bus: voice_loud
+    warning_sfx:
+      bus: effects_loud
+  tilt_warning_2:
+    warning_sfx:
+      bus: effects_loud
+  tilt:
+    tilt_vfx:
+      bus: voice_loud

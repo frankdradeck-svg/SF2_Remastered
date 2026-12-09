@@ -2,6 +2,7 @@
 
 modes:
  - attract
+ - tilt
  - base
  - global
  - field
@@ -434,6 +435,7 @@ lights:
 switches:
   s_tilt:
     number: front-5
+    tags: tilt_warning
   s_left_flipper:
     number: front-2
     tags: left_flipper

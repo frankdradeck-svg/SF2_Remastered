@@ -7,7 +7,6 @@
 [ext_resource type="VideoStream" uid="uid://bg7wi2p8jipr4" path="res://assets/chunli_2.ogv" id="5_qivia"]
 [ext_resource type="VideoStream" uid="uid://br761a0ima7i7" path="res://assets/chunli_3.ogv" id="6_6egig"]
 [ext_resource type="VideoStream" uid="uid://bywa0fty67jv4" path="res://assets/chunli_4.ogv" id="7_ilntw"]
-[ext_resource type="VideoStream" uid="uid://cjyc6qxwv0635" path="res://assets/chunli_5.ogv" id="8_vfeff"]
 [ext_resource type="VideoStream" uid="uid://bf8sqop5ev3co" path="res://assets/chunli_6.ogv" id="9_ddlxx"]
 [ext_resource type="VideoStream" uid="uid://bje8vtxlejbu6" path="res://assets/new_chunli_1.ogv" id="10_8ucve"]
 [ext_resource type="VideoStream" uid="uid://caaj0dhijuj4p" path="res://assets/new_chunli_2.ogv" id="11_wxg2n"]
@@ -70,18 +69,6 @@ layout_mode = 0
 offset_right = 1920.0
 offset_bottom = 1080.0
 stream = ExtResource("7_ilntw")
-expand = true
-loop = true
-bus = &"effects"
-script = ExtResource("4_uedgc")
-end_behavior = 1
-metadata/_custom_type_script = "uid://bov7mrgxslshq"
-
-[node name="MPFVideoPlayer5" type="VideoStreamPlayer" parent="MPFChildPool" unique_id=1461694506]
-layout_mode = 0
-offset_right = 1920.0
-offset_bottom = 1080.0
-stream = ExtResource("8_vfeff")
 expand = true
 loop = true
 bus = &"effects"

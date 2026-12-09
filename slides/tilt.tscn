@@ -1,0 +1,44 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" uid="uid://dru3usokwlhd3" path="res://addons/mpf-gmc/classes/mpf_slide.gd" id="1_slide"]
+[ext_resource type="VideoStream" uid="uid://dks8y61qiq5r8" path="res://assets/money.ogv" id="2_video"]
+[ext_resource type="Script" uid="uid://bov7mrgxslshq" path="res://addons/mpf-gmc/classes/mpf_video_player.gd" id="3_vplayer"]
+[ext_resource type="Texture2D" uid="uid://cjgyf8ilkqrjs" path="res://assets/bonus_frame.PNG" id="4_frame"]
+
+[node name="Tilt" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+script = ExtResource("1_slide")
+metadata/_custom_type_script = "uid://dru3usokwlhd3"
+
+[node name="MPFVideoPlayer" type="VideoStreamPlayer" parent="."]
+layout_mode = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+stream = ExtResource("2_video")
+volume_db = -80.0
+autoplay = true
+expand = true
+loop = true
+bus = &"effects"
+script = ExtResource("3_vplayer")
+metadata/_custom_type_script = "uid://bov7mrgxslshq"
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(959.5, 538.25)
+scale = Vector2(1.2135614, 1.2021277)
+texture = ExtResource("4_frame")
+
+[node name="Label" type="Label" parent="Sprite2D"]
+offset_left = -300.0
+offset_top = -140.0
+offset_right = 330.0
+offset_bottom = 80.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 30
+theme_override_font_sizes/font_size = 150
+text = "TILT"
+horizontal_alignment = 1
+vertical_alignment = 1

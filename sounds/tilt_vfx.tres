@@ -1,0 +1,13 @@
+[gd_resource type="AudioStreamRandomizer" format=3]
+
+[ext_resource type="AudioStream" path="res://sounds/tilt_vfx_1.ogg" id="1_s"]
+[ext_resource type="AudioStream" path="res://sounds/tilt_vfx_2.ogg" id="2_s"]
+[ext_resource type="AudioStream" path="res://sounds/tilt_vfx_3.ogg" id="3_s"]
+[ext_resource type="AudioStream" path="res://sounds/tilt_vfx_4.ogg" id="4_s"]
+
+[resource]
+streams_count = 4
+stream_0/stream = ExtResource("1_s")
+stream_1/stream = ExtResource("2_s")
+stream_2/stream = ExtResource("3_s")
+stream_3/stream = ExtResource("4_s")

@@ -1,0 +1,19 @@
+[gd_resource type="AudioStreamRandomizer" format=3]
+
+[ext_resource type="AudioStream" path="res://sounds/warning_1.ogg" id="1_s"]
+[ext_resource type="AudioStream" path="res://sounds/warning_2.ogg" id="2_s"]
+[ext_resource type="AudioStream" path="res://sounds/warning_3.ogg" id="3_s"]
+[ext_resource type="AudioStream" path="res://sounds/warning_4.ogg" id="4_s"]
+[ext_resource type="AudioStream" path="res://sounds/warning_5.ogg" id="5_s"]
+[ext_resource type="AudioStream" path="res://sounds/warning_6.ogg" id="6_s"]
+[ext_resource type="AudioStream" path="res://sounds/warning_7.ogg" id="7_s"]
+
+[resource]
+streams_count = 7
+stream_0/stream = ExtResource("1_s")
+stream_1/stream = ExtResource("2_s")
+stream_2/stream = ExtResource("3_s")
+stream_3/stream = ExtResource("4_s")
+stream_4/stream = ExtResource("5_s")
+stream_5/stream = ExtResource("6_s")
+stream_6/stream = ExtResource("7_s")
