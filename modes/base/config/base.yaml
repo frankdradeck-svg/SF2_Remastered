@@ -269,11 +269,17 @@ shots:
     switch: s_loop_spinner
 
 variable_player:
-  ramp_skillshot_start:
+  # ramp_skillshot_start is posted before this mode is running, so set the
+  # flag when the mode starts instead.
+  mode_base_started:
     ramp_skillshot_running:
       int: 1
       action: set
   ramp_skillshot_hit:
+    ramp_skillshot_running:
+      int: 0
+      action: set
+  timer_skillshot_timer_complete:
     ramp_skillshot_running:
       int: 0
       action: set

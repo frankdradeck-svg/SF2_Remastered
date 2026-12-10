@@ -216,7 +216,7 @@ show_player:
       speed: 32
       loops: 3
     chase_chun: stop
-  sw_skillshot_ramp_trigger:
+  ramp_skillshot_hit:
     chase_chun: stop
   timer_right_ramp_field_timer_started:
     chase_chun:
@@ -398,8 +398,6 @@ timers:
     tick_interval: 1s
     control_events:
       - action: restart
-        event: left_orbit_hit{current_player.fight_running==1}
-      - action: restart
         event: shot_left_orbit{current_player.fight_running==1}
   right_ramp_field_timer:
     start_value: 5
@@ -407,8 +405,6 @@ timers:
     direction: down
     tick_interval: 1s
     control_events:
-      - action: restart
-        event: left_orbit_hit{current_player.fight_running!=1 and not mode.car_mb2.active}
       - action: restart
         event: shot_left_orbit{current_player.fight_running!=1 and not mode.car_mb2.active}
       - action: restart
@@ -429,8 +425,10 @@ timers:
     control_events:
       - action: stop
         event: skillshot_hit_event
+      # Only the launch at ball start. Ball saves and multiball launches don't
+      # get a skill shot.
       - action: start
-        event: s_shooter_inactive
+        event: s_shooter_inactive{current_player.skillshot_running==1}
   cammy_blanka_intro_timer:
     start_value: 5
     end_value: 0
