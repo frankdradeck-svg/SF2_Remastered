@@ -1,0 +1,14 @@
+#show_version=6
+# Random shot: standups ready. led_fighter_1 and led_fighter_2 flash in turn.
+# Played from custom_code/random_shot.py with token color.
+- time: 0
+  lights:
+    led_fighter_1: (color)
+    led_fighter_2: off
+
+- time: 250ms
+  lights:
+    led_fighter_1: off
+    led_fighter_2: (color)
+
+- time: 500ms

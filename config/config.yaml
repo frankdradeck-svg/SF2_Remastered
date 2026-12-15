@@ -31,6 +31,7 @@ modes:
  - chunli_fighter
  - mbison
  - world
+ - random_shot
 
 hardware:
  platform: fast
@@ -59,6 +60,7 @@ custom_code:
   - custom_code.junkyard_shots.JunkyardShots
   - custom_code.mbison.MBison
   - custom_code.orbit_shots.OrbitShots
+  - custom_code.random_shot.RandomShot
 
 lights:
   led_left_middle_gi_1:
@@ -806,6 +808,18 @@ player_vars:
     initial_value: 0
   mbison_vuk_time_left:
     initial_value: 10
+  fighter_modes_played:
+    initial_value: 0
+  random_shots_hit:
+    initial_value: 0
+  random_shot_value:
+    initial_value: 0
+  random_shot_bank:
+    initial_value: 0
+  random_shot_bank_awarded:
+    initial_value: 0
+  random_shot_standups_lit:
+    initial_value: 0
 
 event_player:
   ball_starting: ramp_skillshot_start

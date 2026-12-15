@@ -1,0 +1,42 @@
+#config_version=6
+
+# Random shot. Rules and lights are in custom_code/random_shot.py.
+#
+# Runs whenever field runs or any mode that field hands off to (fights,
+# multiballs, bonus stages), and is off from fighter mode select until
+# field comes back after the fighter mode.
+#
+# Player vars:
+#   random_shots_hit            shots made toward the standups (0-7, HUD tracker)
+#   random_shot_value           what the last shot paid (award slide)
+#   random_shot_bank            running total of shots made since the last collect
+#   random_shot_bank_awarded    what the last standup collect paid (bank slide)
+#   random_shot_standups_lit    1 while led_fighter_1/2 are flashing
+#   fighter_modes_played        counted in base.yaml (akuma/chunli/mbison chosen)
+
+mode:
+  start_events: mode_field_started
+  stop_events: ball_will_end, choose_fighter_mode
+  priority: 500
+
+variable_player:
+  random_shot_hit:
+    score: current_player.random_shot_value
+  random_shot_bank_collected:
+    score: current_player.random_shot_bank_awarded
+
+event_player:
+  random_shot_bank_collected: get_fighter_letter
+
+# The video will remove the slide when it ends; expire is the fallback
+# until the videos are in. Bank slide is above the fighter letter slide
+# (global, 200 + 801).
+slide_player:
+  random_shot_hit:
+    random_shot_award:
+      expire: 3s
+      priority: 400
+  random_shot_bank_collected:
+    random_shot_bank:
+      expire: 3s
+      priority: 600

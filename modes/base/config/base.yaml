@@ -305,6 +305,13 @@ variable_player:
     fights_completed: 1
   get_fighter_letter:
     fighter_letters: 1
+  # Random shot value is 2M x (fighter modes played + 1)
+  akuma_chosen:
+    fighter_modes_played: 1
+  chunli_chosen:
+    fighter_modes_played: 1
+  mbison_chosen:
+    fighter_modes_played: 1
 
 event_player:
   timer_finishing_vega_timer_started: get_fighter_letter
