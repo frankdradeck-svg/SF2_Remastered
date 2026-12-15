@@ -62,7 +62,7 @@ animations = [{
 "duration": 80.0,
 "texture": SubResource("AtlasTexture_f5u5i")
 }],
-"loop": true,
+"loop": 1,
 "name": &"default",
 "speed": 15.0
 }]

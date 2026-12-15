@@ -1,16 +1,16 @@
 [gd_scene format=3 uid="uid://g0dh1xkw6086"]
 
-[ext_resource type="Script" uid="uid://dru3usokwlhd3" path="res://addons/mpf-gmc/classes/mpf_slide.gd" id="slide"]
 [ext_resource type="Script" uid="uid://dpe3dq8axt3g7" path="res://addons/mpf-gmc/classes/mpf_carousel.gd" id="carousel"]
-[ext_resource type="Script" uid="uid://bov7mrgxslshq" path="res://addons/mpf-gmc/classes/mpf_video_player.gd" id="video"]
+[ext_resource type="Texture2D" uid="uid://yejw4nni6rul" path="res://assets/attract_fast.png" id="fast"]
 [ext_resource type="Script" uid="uid://d0bfd1shv36co" path="res://slides/attract_flash.gd" id="flash"]
-[ext_resource type="Script" uid="uid://dfq8lxqnfkuac" path="res://slides/attract_last_score.gd" id="score"]
 [ext_resource type="VideoStream" uid="uid://cpj36lajx7r62" path="res://assets/attract_intro.ogv" id="intro"]
 [ext_resource type="Texture2D" uid="uid://bvndqdywr7pu" path="res://assets/attract_logo.png" id="logo"]
-[ext_resource type="Texture2D" uid="uid://c1pcfd553kuxg" path="res://assets/attract_mission.png" id="mission"]
-[ext_resource type="Texture2D" uid="uid://yejw4nni6rul" path="res://assets/attract_fast.png" id="fast"]
 [ext_resource type="FontFile" uid="uid://bl3ko3gi6mxw0" path="res://assets/fonts/Outfit-Medium.ttf" id="med"]
+[ext_resource type="Texture2D" uid="uid://c1pcfd553kuxg" path="res://assets/attract_mission.png" id="mission"]
+[ext_resource type="Script" uid="uid://dfq8lxqnfkuac" path="res://slides/attract_last_score.gd" id="score"]
 [ext_resource type="FontFile" uid="uid://d0ggq6jkatgal" path="res://assets/fonts/Outfit-SemiBold.ttf" id="semi"]
+[ext_resource type="Script" uid="uid://dru3usokwlhd3" path="res://addons/mpf-gmc/classes/mpf_slide.gd" id="slide"]
+[ext_resource type="Script" uid="uid://bov7mrgxslshq" path="res://addons/mpf-gmc/classes/mpf_video_player.gd" id="video"]
 
 [sub_resource type="FontVariation" id="med_10"]
 base_font = ExtResource("med")
@@ -44,7 +44,7 @@ spacing_glyph = 11
 base_font = ExtResource("med")
 spacing_glyph = 9
 
-[node name="Attract" type="Control"]
+[node name="Attract" type="Control" unique_id=1344508450]
 layout_mode = 3
 anchors_preset = 0
 offset_right = 1920.0
@@ -52,18 +52,18 @@ offset_bottom = 1080.0
 script = ExtResource("slide")
 metadata/_custom_type_script = "uid://dru3usokwlhd3"
 
-[node name="Black" type="ColorRect" parent="."]
+[node name="Black" type="ColorRect" parent="." unique_id=1881126457]
 layout_mode = 0
 offset_right = 1920.0
 offset_bottom = 1080.0
 color = Color(0, 0, 0, 1)
 
-[node name="Brand" type="Control" parent="."]
-layout_mode = 0
+[node name="Brand" type="Control" parent="." unique_id=1592139101]
+anchors_preset = 0
 offset_right = 1920.0
 offset_bottom = 1080.0
 
-[node name="Logo" type="TextureRect" parent="Brand"]
+[node name="Logo" type="TextureRect" parent="Brand" unique_id=77932300]
 layout_mode = 0
 offset_left = 400.0
 offset_top = 86.0
@@ -73,7 +73,7 @@ texture = ExtResource("logo")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="FreePlay" type="Label" parent="Brand"]
+[node name="FreePlay" type="Label" parent="Brand" unique_id=49789759]
 layout_mode = 0
 offset_left = 10.0
 offset_top = 967.0
@@ -86,21 +86,21 @@ text = "FREE PLAY"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="MPFCarousel" type="Control" parent="."]
-layout_mode = 0
+[node name="MPFCarousel" type="Control" parent="." unique_id=840239279]
+anchors_preset = 0
 offset_right = 1920.0
 offset_bottom = 1080.0
 script = ExtResource("carousel")
 carousel_name = "attract"
 metadata/_custom_type_script = "uid://dpe3dq8axt3g7"
 
-[node name="gameover" type="Control" parent="MPFCarousel"]
-layout_mode = 0
+[node name="gameover" type="Control" parent="MPFCarousel" unique_id=1897294600]
+visible = false
+anchors_preset = 0
 offset_right = 1920.0
 offset_bottom = 1080.0
-visible = false
 
-[node name="Label" type="Label" parent="MPFCarousel/gameover"]
+[node name="Label" type="Label" parent="MPFCarousel/gameover" unique_id=2080724453]
 layout_mode = 0
 offset_left = 7.0
 offset_top = 706.0
@@ -112,13 +112,13 @@ text = "GAME OVER"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="pressstart" type="Control" parent="MPFCarousel"]
-layout_mode = 0
+[node name="pressstart" type="Control" parent="MPFCarousel" unique_id=1376220554]
+visible = false
+anchors_preset = 0
 offset_right = 1920.0
 offset_bottom = 1080.0
-visible = false
 
-[node name="Label" type="Label" parent="MPFCarousel/pressstart"]
+[node name="Label" type="Label" parent="MPFCarousel/pressstart" unique_id=741006657]
 layout_mode = 0
 offset_left = 7.0
 offset_top = 706.0
@@ -131,19 +131,19 @@ horizontal_alignment = 1
 vertical_alignment = 1
 script = ExtResource("flash")
 
-[node name="lastscore" type="Control" parent="MPFCarousel"]
-layout_mode = 0
+[node name="lastscore" type="Control" parent="MPFCarousel" unique_id=869257754]
+visible = false
+anchors_preset = 0
 offset_right = 1920.0
 offset_bottom = 1080.0
-visible = false
 script = ExtResource("score")
 
-[node name="Single" type="Control" parent="MPFCarousel/lastscore"]
-layout_mode = 0
+[node name="Single" type="Control" parent="MPFCarousel/lastscore" unique_id=155055469]
+anchors_preset = 0
 offset_right = 1920.0
 offset_bottom = 1080.0
 
-[node name="Title" type="Label" parent="MPFCarousel/lastscore/Single"]
+[node name="Title" type="Label" parent="MPFCarousel/lastscore/Single" unique_id=1587093758]
 layout_mode = 0
 offset_left = 11.0
 offset_top = 714.0
@@ -156,7 +156,7 @@ text = "LAST SCORE"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Score" type="Label" parent="MPFCarousel/lastscore/Single"]
+[node name="Score" type="Label" parent="MPFCarousel/lastscore/Single" unique_id=733484612]
 layout_mode = 0
 offset_left = 2.0
 offset_top = 732.0
@@ -168,13 +168,13 @@ text = "0"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Multi" type="Control" parent="MPFCarousel/lastscore"]
-layout_mode = 0
+[node name="Multi" type="Control" parent="MPFCarousel/lastscore" unique_id=955176045]
+visible = false
+anchors_preset = 0
 offset_right = 1920.0
 offset_bottom = 1080.0
-visible = false
 
-[node name="Title" type="Label" parent="MPFCarousel/lastscore/Multi"]
+[node name="Title" type="Label" parent="MPFCarousel/lastscore/Multi" unique_id=1824301501]
 layout_mode = 0
 offset_left = 11.0
 offset_top = 702.0
@@ -187,7 +187,7 @@ text = "LAST SCORES"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Row" type="HBoxContainer" parent="MPFCarousel/lastscore/Multi"]
+[node name="Row" type="HBoxContainer" parent="MPFCarousel/lastscore/Multi" unique_id=1956689739]
 layout_mode = 0
 offset_top = 790.0
 offset_right = 1920.0
@@ -195,12 +195,12 @@ offset_bottom = 920.0
 theme_override_constants/separation = 40
 alignment = 1
 
-[node name="Player1" type="VBoxContainer" parent="MPFCarousel/lastscore/Multi/Row"]
+[node name="Player1" type="VBoxContainer" parent="MPFCarousel/lastscore/Multi/Row" unique_id=1102497891]
 custom_minimum_size = Vector2(400, 0)
 layout_mode = 2
 theme_override_constants/separation = 4
 
-[node name="Name" type="Label" parent="MPFCarousel/lastscore/Multi/Row/Player1"]
+[node name="Name" type="Label" parent="MPFCarousel/lastscore/Multi/Row/Player1" unique_id=384009550]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.72, 0.72, 0.72, 1)
 theme_override_fonts/font = SubResource("med_7")
@@ -209,7 +209,7 @@ text = "PLAYER 1"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Score" type="Label" parent="MPFCarousel/lastscore/Multi/Row/Player1"]
+[node name="Score" type="Label" parent="MPFCarousel/lastscore/Multi/Row/Player1" unique_id=338765257]
 layout_mode = 2
 theme_override_fonts/font = SubResource("semi_1")
 theme_override_font_sizes/font_size = 56
@@ -217,12 +217,12 @@ text = "0"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Player2" type="VBoxContainer" parent="MPFCarousel/lastscore/Multi/Row"]
+[node name="Player2" type="VBoxContainer" parent="MPFCarousel/lastscore/Multi/Row" unique_id=679023241]
 custom_minimum_size = Vector2(400, 0)
 layout_mode = 2
 theme_override_constants/separation = 4
 
-[node name="Name" type="Label" parent="MPFCarousel/lastscore/Multi/Row/Player2"]
+[node name="Name" type="Label" parent="MPFCarousel/lastscore/Multi/Row/Player2" unique_id=593596161]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.72, 0.72, 0.72, 1)
 theme_override_fonts/font = SubResource("med_7")
@@ -231,7 +231,7 @@ text = "PLAYER 2"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Score" type="Label" parent="MPFCarousel/lastscore/Multi/Row/Player2"]
+[node name="Score" type="Label" parent="MPFCarousel/lastscore/Multi/Row/Player2" unique_id=1773799119]
 layout_mode = 2
 theme_override_fonts/font = SubResource("semi_1")
 theme_override_font_sizes/font_size = 56
@@ -239,12 +239,12 @@ text = "0"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Player3" type="VBoxContainer" parent="MPFCarousel/lastscore/Multi/Row"]
+[node name="Player3" type="VBoxContainer" parent="MPFCarousel/lastscore/Multi/Row" unique_id=1450875043]
 custom_minimum_size = Vector2(400, 0)
 layout_mode = 2
 theme_override_constants/separation = 4
 
-[node name="Name" type="Label" parent="MPFCarousel/lastscore/Multi/Row/Player3"]
+[node name="Name" type="Label" parent="MPFCarousel/lastscore/Multi/Row/Player3" unique_id=1587286258]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.72, 0.72, 0.72, 1)
 theme_override_fonts/font = SubResource("med_7")
@@ -253,7 +253,7 @@ text = "PLAYER 3"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Score" type="Label" parent="MPFCarousel/lastscore/Multi/Row/Player3"]
+[node name="Score" type="Label" parent="MPFCarousel/lastscore/Multi/Row/Player3" unique_id=1775911148]
 layout_mode = 2
 theme_override_fonts/font = SubResource("semi_1")
 theme_override_font_sizes/font_size = 56
@@ -261,12 +261,12 @@ text = "0"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Player4" type="VBoxContainer" parent="MPFCarousel/lastscore/Multi/Row"]
+[node name="Player4" type="VBoxContainer" parent="MPFCarousel/lastscore/Multi/Row" unique_id=1492663081]
 custom_minimum_size = Vector2(400, 0)
 layout_mode = 2
 theme_override_constants/separation = 4
 
-[node name="Name" type="Label" parent="MPFCarousel/lastscore/Multi/Row/Player4"]
+[node name="Name" type="Label" parent="MPFCarousel/lastscore/Multi/Row/Player4" unique_id=392436187]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.72, 0.72, 0.72, 1)
 theme_override_fonts/font = SubResource("med_7")
@@ -275,7 +275,7 @@ text = "PLAYER 4"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Score" type="Label" parent="MPFCarousel/lastscore/Multi/Row/Player4"]
+[node name="Score" type="Label" parent="MPFCarousel/lastscore/Multi/Row/Player4" unique_id=1321536689]
 layout_mode = 2
 theme_override_fonts/font = SubResource("semi_1")
 theme_override_font_sizes/font_size = 56
@@ -283,19 +283,19 @@ text = "0"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="credits" type="Control" parent="MPFCarousel"]
-layout_mode = 0
+[node name="credits" type="Control" parent="MPFCarousel" unique_id=36316553]
+visible = false
+anchors_preset = 0
 offset_right = 1920.0
 offset_bottom = 1080.0
-visible = false
 
-[node name="Black" type="ColorRect" parent="MPFCarousel/credits"]
+[node name="Black" type="ColorRect" parent="MPFCarousel/credits" unique_id=1684421320]
 layout_mode = 0
 offset_right = 1920.0
 offset_bottom = 1080.0
 color = Color(0, 0, 0, 1)
 
-[node name="CreatedBy" type="Label" parent="MPFCarousel/credits"]
+[node name="CreatedBy" type="Label" parent="MPFCarousel/credits" unique_id=1593400910]
 layout_mode = 0
 offset_left = 11.0
 offset_top = 132.0
@@ -308,7 +308,7 @@ text = "CREATED BY"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Name" type="Label" parent="MPFCarousel/credits"]
+[node name="Name" type="Label" parent="MPFCarousel/credits" unique_id=662908025]
 layout_mode = 0
 offset_left = 11.0
 offset_top = 158.0
@@ -320,7 +320,7 @@ text = "FRANK RADECK"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Version" type="Label" parent="MPFCarousel/credits"]
+[node name="Version" type="Label" parent="MPFCarousel/credits" unique_id=2055722140]
 layout_mode = 0
 offset_left = 9.0
 offset_top = 344.0
@@ -332,7 +332,7 @@ text = "VERSION 1.0"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="PoweredBy" type="Label" parent="MPFCarousel/credits"]
+[node name="PoweredBy" type="Label" parent="MPFCarousel/credits" unique_id=172637830]
 layout_mode = 0
 offset_left = 11.0
 offset_top = 556.0
@@ -345,7 +345,7 @@ text = "POWERED BY"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Mission" type="TextureRect" parent="MPFCarousel/credits"]
+[node name="Mission" type="TextureRect" parent="MPFCarousel/credits" unique_id=1489640856]
 layout_mode = 0
 offset_left = 435.0
 offset_top = 660.0
@@ -355,7 +355,7 @@ texture = ExtResource("mission")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="Fast" type="TextureRect" parent="MPFCarousel/credits"]
+[node name="Fast" type="TextureRect" parent="MPFCarousel/credits" unique_id=1296741182]
 layout_mode = 0
 offset_left = 985.0
 offset_top = 673.0
@@ -365,19 +365,19 @@ texture = ExtResource("fast")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="intro" type="Control" parent="MPFCarousel"]
-layout_mode = 0
+[node name="intro" type="Control" parent="MPFCarousel" unique_id=610487059]
+visible = false
+anchors_preset = 0
 offset_right = 1920.0
 offset_bottom = 1080.0
-visible = false
 
-[node name="Black" type="ColorRect" parent="MPFCarousel/intro"]
+[node name="Black" type="ColorRect" parent="MPFCarousel/intro" unique_id=1428623102]
 layout_mode = 0
 offset_right = 1920.0
 offset_bottom = 1080.0
 color = Color(0, 0, 0, 1)
 
-[node name="Video" type="VideoStreamPlayer" parent="MPFCarousel/intro"]
+[node name="Video" type="VideoStreamPlayer" parent="MPFCarousel/intro" unique_id=1234329444]
 layout_mode = 0
 offset_right = 1920.0
 offset_bottom = 1080.0
@@ -387,7 +387,7 @@ expand = true
 script = ExtResource("video")
 events_when_stopped = "attract_intro_done"
 
-[node name="EndLogo" type="TextureRect" parent="MPFCarousel/intro"]
+[node name="EndLogo" type="TextureRect" parent="MPFCarousel/intro" unique_id=436508269]
 visible = false
 layout_mode = 0
 offset_left = 400.0

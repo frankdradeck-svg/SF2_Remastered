@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://0patviaev5yb"]
 
 [ext_resource type="Script" uid="uid://dru3usokwlhd3" path="res://addons/mpf-gmc/classes/mpf_slide.gd" id="1_a5m0n"]
-[ext_resource type="VideoStream" uid="uid://bvtpnlpvrlsb1" path="res://assets/challenger1.ogv" id="2_j1jot"]
+[ext_resource type="VideoStream" uid="uid://ctoum8un50it8" path="res://assets/challenger1.ogv" id="2_j1jot"]
 [ext_resource type="Script" uid="uid://bov7mrgxslshq" path="res://addons/mpf-gmc/classes/mpf_video_player.gd" id="3_8nsmr"]
 
 [node name="ChallengerVideo" type="Control" unique_id=1634057368]

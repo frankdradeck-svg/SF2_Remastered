@@ -1,12 +1,12 @@
-[gd_resource type="AudioStreamRandomizer" format=3]
+[gd_resource type="AudioStreamRandomizer" format=3 uid="uid://b25ypquhygkai"]
 
-[ext_resource type="AudioStream" path="res://sounds/warning_1.ogg" id="1_s"]
-[ext_resource type="AudioStream" path="res://sounds/warning_2.ogg" id="2_s"]
-[ext_resource type="AudioStream" path="res://sounds/warning_3.ogg" id="3_s"]
-[ext_resource type="AudioStream" path="res://sounds/warning_4.ogg" id="4_s"]
-[ext_resource type="AudioStream" path="res://sounds/warning_5.ogg" id="5_s"]
-[ext_resource type="AudioStream" path="res://sounds/warning_6.ogg" id="6_s"]
-[ext_resource type="AudioStream" path="res://sounds/warning_7.ogg" id="7_s"]
+[ext_resource type="AudioStream" uid="uid://datkmh5eh8rtv" path="res://sounds/warning_1.ogg" id="1_s"]
+[ext_resource type="AudioStream" uid="uid://cyo1crjnkxj4s" path="res://sounds/warning_2.ogg" id="2_s"]
+[ext_resource type="AudioStream" uid="uid://ccqrx3cx3a5hs" path="res://sounds/warning_3.ogg" id="3_s"]
+[ext_resource type="AudioStream" uid="uid://c8xauyqg401l2" path="res://sounds/warning_4.ogg" id="4_s"]
+[ext_resource type="AudioStream" uid="uid://bifgljqtvilq1" path="res://sounds/warning_5.ogg" id="5_s"]
+[ext_resource type="AudioStream" uid="uid://b57jvbfj1fpbc" path="res://sounds/warning_6.ogg" id="6_s"]
+[ext_resource type="AudioStream" uid="uid://byxx030g17d5" path="res://sounds/warning_7.ogg" id="7_s"]
 
 [resource]
 streams_count = 7

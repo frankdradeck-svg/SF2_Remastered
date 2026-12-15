@@ -1,9 +1,9 @@
-[gd_scene load_steps=3 format=3 uid="uid://belkug6sa4arr"]
+[gd_scene format=3 uid="uid://belkug6sa4arr"]
 
-[ext_resource type="Script" path="res://addons/mpf-gmc/slides/startup.gd" id="1_cfjlx"]
+[ext_resource type="Script" uid="uid://ujpd25534tqk" path="res://addons/mpf-gmc/slides/startup.gd" id="1_cfjlx"]
 [ext_resource type="Texture2D" uid="uid://dounln3l35d26" path="res://addons/mpf-gmc/images/logo_mpf.png" id="2_v374h"]
 
-[node name="MPFSlide" type="Control"]
+[node name="MPFSlide" type="Control" unique_id=2092668747]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -12,7 +12,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_cfjlx")
 
-[node name="ColorRect" type="ColorRect" parent="."]
+[node name="ColorRect" type="ColorRect" parent="." unique_id=125223603]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -21,7 +21,7 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 1)
 
-[node name="CenterContainer" type="CenterContainer" parent="."]
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=2041880738]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -35,30 +35,30 @@ offset_bottom = 137.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer"]
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer" unique_id=367028833]
 layout_mode = 2
 
-[node name="TextureRect" type="TextureRect" parent="CenterContainer/VBoxContainer"]
+[node name="TextureRect" type="TextureRect" parent="CenterContainer/VBoxContainer" unique_id=466408942]
 custom_minimum_size = Vector2(2.08165e-12, 300)
 layout_mode = 2
 texture = ExtResource("2_v374h")
 stretch_mode = 3
 
-[node name="status_main" type="Label" parent="CenterContainer/VBoxContainer"]
+[node name="status_main" type="Label" parent="CenterContainer/VBoxContainer" unique_id=100006385]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/font_size = 32
 text = "Loading Stuff"
 horizontal_alignment = 1
 
-[node name="status_sub" type="Label" parent="CenterContainer/VBoxContainer"]
+[node name="status_sub" type="Label" parent="CenterContainer/VBoxContainer" unique_id=1915953251]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/font_size = 24
 text = "Loading Stuff"
 horizontal_alignment = 1
 
-[node name="error_main" type="Label" parent="CenterContainer/VBoxContainer"]
+[node name="error_main" type="Label" parent="CenterContainer/VBoxContainer" unique_id=1963486747]
 visible = false
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
@@ -66,7 +66,7 @@ theme_override_font_sizes/font_size = 32
 text = "Loading Stuff"
 horizontal_alignment = 1
 
-[node name="error_sub" type="Label" parent="CenterContainer/VBoxContainer"]
+[node name="error_sub" type="Label" parent="CenterContainer/VBoxContainer" unique_id=611213825]
 visible = false
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
@@ -74,7 +74,7 @@ theme_override_font_sizes/font_size = 24
 text = "Loading Stuff"
 horizontal_alignment = 1
 
-[node name="version" type="Label" parent="CenterContainer/VBoxContainer"]
+[node name="version" type="Label" parent="CenterContainer/VBoxContainer" unique_id=1059814089]
 custom_minimum_size = Vector2(2.08165e-12, 100)
 layout_mode = 2
 horizontal_alignment = 1

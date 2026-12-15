@@ -1,7 +1,7 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://brethold2peat"]
 
 [ext_resource type="Script" uid="uid://dru3usokwlhd3" path="res://addons/mpf-gmc/classes/mpf_slide.gd" id="1_073mf"]
-[ext_resource type="VideoStream" path="res://assets/car_junkyard_video_hit_dmg8.ogv" id="2_tkrfw"]
+[ext_resource type="VideoStream" uid="uid://xcwgbwfpfdsm" path="res://assets/car_junkyard_video_hit_dmg8.ogv" id="2_tkrfw"]
 [ext_resource type="Script" uid="uid://bov7mrgxslshq" path="res://addons/mpf-gmc/classes/mpf_video_player.gd" id="3_sclo0"]
 
 [node name="CarJunkyardHitDmg8ToDmg8" type="Control" unique_id=2085516752]

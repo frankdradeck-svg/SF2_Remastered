@@ -1,10 +1,10 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://s8w2270m7wou"]
 
 [ext_resource type="Script" uid="uid://dru3usokwlhd3" path="res://addons/mpf-gmc/classes/mpf_slide.gd" id="1_slide"]
-[ext_resource type="VideoStream" path="res://assets/tilt_1.ogv" id="2_video"]
+[ext_resource type="VideoStream" uid="uid://burg6br0wl4fs" path="res://assets/tilt_1.ogv" id="2_video"]
 [ext_resource type="Script" uid="uid://bov7mrgxslshq" path="res://addons/mpf-gmc/classes/mpf_video_player.gd" id="3_vplayer"]
 
-[node name="TiltWarning1" type="Control"]
+[node name="TiltWarning1" type="Control" unique_id=2032816123]
 layout_mode = 3
 anchors_preset = 0
 offset_right = 1920.0
@@ -12,7 +12,7 @@ offset_bottom = 1080.0
 script = ExtResource("1_slide")
 metadata/_custom_type_script = "uid://dru3usokwlhd3"
 
-[node name="MPFVideoPlayer" type="VideoStreamPlayer" parent="."]
+[node name="MPFVideoPlayer" type="VideoStreamPlayer" parent="." unique_id=1336460723]
 layout_mode = 0
 offset_right = 1920.0
 offset_bottom = 1080.0
@@ -24,7 +24,7 @@ script = ExtResource("3_vplayer")
 end_behavior = 1
 metadata/_custom_type_script = "uid://bov7mrgxslshq"
 
-[node name="Label" type="Label" parent="."]
+[node name="Label" type="Label" parent="." unique_id=2060009213]
 layout_mode = 0
 offset_right = 1920.0
 offset_bottom = 1080.0

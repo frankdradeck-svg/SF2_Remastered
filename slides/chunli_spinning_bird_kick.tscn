@@ -81,7 +81,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_11")
 }],
-"loop": true,
+"loop": 1,
 "name": &"spin_only",
 "speed": 15.0
 }, {
@@ -134,7 +134,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_16")
 }],
-"loop": true,
+"loop": 1,
 "name": &"spinning_bird_kick",
 "speed": 10.0
 }]

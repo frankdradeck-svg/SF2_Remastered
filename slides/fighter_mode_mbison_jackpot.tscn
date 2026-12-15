@@ -38,7 +38,7 @@ theme_override_font_sizes/font_size = 150
 text = "M. BISON JACKPOT"
 horizontal_alignment = 1
 
-[node name="JackpotAwarded" type="Label" parent="."]
+[node name="JackpotAwarded" type="Label" parent="." unique_id=1075644164]
 layout_mode = 0
 offset_left = 202.0
 offset_top = 620.0

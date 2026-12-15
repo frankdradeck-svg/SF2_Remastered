@@ -1,8 +1,8 @@
-[gd_scene load_steps=2 format=3 uid="uid://csppfia2avlxp"]
+[gd_scene format=3 uid="uid://csppfia2avlxp"]
 
-[ext_resource type="Script" path="res://addons/mpf-gmc/editor/gmc_panel.gd" id="1_7ovm7"]
+[ext_resource type="Script" uid="uid://dqdrdcuab6r3i" path="res://addons/mpf-gmc/editor/gmc_panel.gd" id="1_7ovm7"]
 
-[node name="GMC" type="Control"]
+[node name="GMC" type="Control" unique_id=1056711335]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -11,41 +11,41 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_7ovm7")
 
-[node name="main" type="VBoxContainer" parent="."]
+[node name="main" type="VBoxContainer" parent="." unique_id=982145470]
 layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0
 offset_bottom = 58.0
 grow_horizontal = 2
 
-[node name="flags_top" type="GridContainer" parent="main"]
+[node name="flags_top" type="GridContainer" parent="main" unique_id=1402044571]
 layout_mode = 2
 columns = 2
 
-[node name="fullscreen-label" type="Label" parent="main/flags_top"]
+[node name="fullscreen-label" type="Label" parent="main/flags_top" unique_id=1070860267]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "Fullscreen Mode"
 
-[node name="fullscreen" type="CheckButton" parent="main/flags_top"]
+[node name="fullscreen" type="CheckButton" parent="main/flags_top" unique_id=526525635]
 layout_mode = 2
 
-[node name="HSeparator" type="HSeparator" parent="main"]
+[node name="HSeparator" type="HSeparator" parent="main" unique_id=1439651052]
 layout_mode = 2
 
-[node name="global_logger" type="HBoxContainer" parent="main"]
+[node name="global_logger" type="HBoxContainer" parent="main" unique_id=862654704]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="LogLevelLabel" type="Label" parent="main/global_logger"]
+[node name="LogLevelLabel" type="Label" parent="main/global_logger" unique_id=1070636786]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "Global Logging Level"
 
-[node name="logging_global" type="OptionButton" parent="main/global_logger"]
+[node name="logging_global" type="OptionButton" parent="main/global_logger" unique_id=901821915]
 layout_mode = 2
 alignment = 2
-selected = 2
+selected = 0
 item_count = 5
 popup/item_0/text = "Verbose"
 popup/item_0/id = 1
@@ -58,40 +58,41 @@ popup/item_3/id = 30
 popup/item_4/text = "Error"
 popup/item_4/id = 40
 
-[node name="show_all_toggle" type="CheckButton" parent="main"]
+[node name="show_all_toggle" type="CheckButton" parent="main" unique_id=991022012]
 layout_mode = 2
 size_flags_horizontal = 0
 text = "Show All Loggers"
 
-[node name="loggers" type="VBoxContainer" parent="main"]
+[node name="loggers" type="VBoxContainer" parent="main" unique_id=769165704]
 visible = false
 layout_mode = 2
 
-[node name="HSeparator" type="HSeparator" parent="main/loggers"]
+[node name="HSeparator" type="HSeparator" parent="main/loggers" unique_id=645615638]
 layout_mode = 2
 
-[node name="loggers_margin" type="MarginContainer" parent="main/loggers"]
+[node name="loggers_margin" type="MarginContainer" parent="main/loggers" unique_id=638935042]
 layout_mode = 2
 theme_override_constants/margin_left = 28
 
-[node name="loggers_list" type="VBoxContainer" parent="main/loggers/loggers_margin"]
+[node name="loggers_list" type="VBoxContainer" parent="main/loggers/loggers_margin" unique_id=724405831]
 layout_mode = 2
 
-[node name="server_logger" type="HBoxContainer" parent="main/loggers/loggers_margin/loggers_list"]
+[node name="server_logger" type="HBoxContainer" parent="main/loggers/loggers_margin/loggers_list" unique_id=1224936724]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="LogLevelLabel" type="Label" parent="main/loggers/loggers_margin/loggers_list/server_logger"]
+[node name="LogLevelLabel" type="Label" parent="main/loggers/loggers_margin/loggers_list/server_logger" unique_id=769890643]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "BCP Server"
 
-[node name="logging_server" type="OptionButton" parent="main/loggers/loggers_margin/loggers_list/server_logger"]
+[node name="logging_server" type="OptionButton" parent="main/loggers/loggers_margin/loggers_list/server_logger" unique_id=615171668]
 layout_mode = 2
 alignment = 2
 selected = 0
 item_count = 6
 popup/item_0/text = "Use Global"
+popup/item_0/id = 0
 popup/item_1/text = "Verbose"
 popup/item_1/id = 1
 popup/item_2/text = "Debug"
@@ -103,21 +104,22 @@ popup/item_4/id = 30
 popup/item_5/text = "Error"
 popup/item_5/id = 40
 
-[node name="game_logger" type="HBoxContainer" parent="main/loggers/loggers_margin/loggers_list"]
+[node name="game_logger" type="HBoxContainer" parent="main/loggers/loggers_margin/loggers_list" unique_id=1679562239]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="LogLevelLabel" type="Label" parent="main/loggers/loggers_margin/loggers_list/game_logger"]
+[node name="LogLevelLabel" type="Label" parent="main/loggers/loggers_margin/loggers_list/game_logger" unique_id=813210081]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "Game Data"
 
-[node name="logging_game" type="OptionButton" parent="main/loggers/loggers_margin/loggers_list/game_logger"]
+[node name="logging_game" type="OptionButton" parent="main/loggers/loggers_margin/loggers_list/game_logger" unique_id=184946203]
 layout_mode = 2
 alignment = 2
 selected = 0
 item_count = 6
 popup/item_0/text = "Use Global"
+popup/item_0/id = 0
 popup/item_1/text = "Verbose"
 popup/item_1/id = 1
 popup/item_2/text = "Debug"
@@ -129,21 +131,22 @@ popup/item_4/id = 30
 popup/item_5/text = "Error"
 popup/item_5/id = 40
 
-[node name="media_logger" type="HBoxContainer" parent="main/loggers/loggers_margin/loggers_list"]
+[node name="media_logger" type="HBoxContainer" parent="main/loggers/loggers_margin/loggers_list" unique_id=892737582]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="LogLevelLabel" type="Label" parent="main/loggers/loggers_margin/loggers_list/media_logger"]
+[node name="LogLevelLabel" type="Label" parent="main/loggers/loggers_margin/loggers_list/media_logger" unique_id=1078036721]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "Media Loader"
 
-[node name="logging_media" type="OptionButton" parent="main/loggers/loggers_margin/loggers_list/media_logger"]
+[node name="logging_media" type="OptionButton" parent="main/loggers/loggers_margin/loggers_list/media_logger" unique_id=1027927110]
 layout_mode = 2
 alignment = 2
 selected = 0
 item_count = 6
 popup/item_0/text = "Use Global"
+popup/item_0/id = 0
 popup/item_1/text = "Verbose"
 popup/item_1/id = 1
 popup/item_2/text = "Debug"
@@ -155,21 +158,22 @@ popup/item_4/id = 30
 popup/item_5/text = "Error"
 popup/item_5/id = 40
 
-[node name="process_logger" type="HBoxContainer" parent="main/loggers/loggers_margin/loggers_list"]
+[node name="process_logger" type="HBoxContainer" parent="main/loggers/loggers_margin/loggers_list" unique_id=1360032732]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="LogLevelLabel" type="Label" parent="main/loggers/loggers_margin/loggers_list/process_logger"]
+[node name="LogLevelLabel" type="Label" parent="main/loggers/loggers_margin/loggers_list/process_logger" unique_id=554374142]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "Processes"
 
-[node name="logging_process" type="OptionButton" parent="main/loggers/loggers_margin/loggers_list/process_logger"]
+[node name="logging_process" type="OptionButton" parent="main/loggers/loggers_margin/loggers_list/process_logger" unique_id=894059865]
 layout_mode = 2
 alignment = 2
 selected = 0
 item_count = 6
 popup/item_0/text = "Use Global"
+popup/item_0/id = 0
 popup/item_1/text = "Verbose"
 popup/item_1/id = 1
 popup/item_2/text = "Debug"
@@ -181,21 +185,22 @@ popup/item_4/id = 30
 popup/item_5/text = "Error"
 popup/item_5/id = 40
 
-[node name="sound_logger" type="HBoxContainer" parent="main/loggers/loggers_margin/loggers_list"]
+[node name="sound_logger" type="HBoxContainer" parent="main/loggers/loggers_margin/loggers_list" unique_id=771365241]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="LogLevelLabel" type="Label" parent="main/loggers/loggers_margin/loggers_list/sound_logger"]
+[node name="LogLevelLabel" type="Label" parent="main/loggers/loggers_margin/loggers_list/sound_logger" unique_id=980403879]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "Sound Player"
 
-[node name="logging_sound_player" type="OptionButton" parent="main/loggers/loggers_margin/loggers_list/sound_logger"]
+[node name="logging_sound_player" type="OptionButton" parent="main/loggers/loggers_margin/loggers_list/sound_logger" unique_id=49183168]
 layout_mode = 2
 alignment = 2
 selected = 0
 item_count = 6
 popup/item_0/text = "Use Global"
+popup/item_0/id = 0
 popup/item_1/text = "Verbose"
 popup/item_1/id = 1
 popup/item_2/text = "Debug"
@@ -207,27 +212,28 @@ popup/item_4/id = 30
 popup/item_5/text = "Error"
 popup/item_5/id = 40
 
-[node name="HSeparator2" type="HSeparator" parent="main/loggers"]
+[node name="HSeparator2" type="HSeparator" parent="main/loggers" unique_id=1098596310]
 layout_mode = 2
 
-[node name="flags_bottom" type="GridContainer" parent="main"]
+[node name="flags_bottom" type="GridContainer" parent="main" unique_id=851030632]
 layout_mode = 2
 columns = 2
 
-[node name="escape-label" type="Label" parent="main/flags_bottom"]
+[node name="escape-label" type="Label" parent="main/flags_bottom" unique_id=1892680305]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "Exit Game on ESC"
 
-[node name="exit_on_esc" type="CheckButton" parent="main/flags_bottom"]
+[node name="exit_on_esc" type="CheckButton" parent="main/flags_bottom" unique_id=1173168553]
 layout_mode = 2
+button_pressed = true
 
-[node name="fullscreen-label" type="Label" parent="main/flags_bottom"]
+[node name="fullscreen-label" type="Label" parent="main/flags_bottom" unique_id=1449808294]
 visible = false
 layout_mode = 2
 size_flags_horizontal = 3
 text = "Fullscreen Mode"
 
-[node name="fullscreen" type="CheckButton" parent="main/flags_bottom"]
+[node name="fullscreen" type="CheckButton" parent="main/flags_bottom" unique_id=1048842990]
 visible = false
 layout_mode = 2

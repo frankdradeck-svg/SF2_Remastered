@@ -1,7 +1,7 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://bqqythqoysyfs"]
 
 [ext_resource type="Script" uid="uid://dru3usokwlhd3" path="res://addons/mpf-gmc/classes/mpf_slide.gd" id="1_77fvm"]
-[ext_resource type="VideoStream" path="res://assets/car_junkyard_video_hit_to_dmg4.ogv" id="2_ef2q2"]
+[ext_resource type="VideoStream" uid="uid://b6rnc3dt8ujoe" path="res://assets/car_junkyard_video_hit_to_dmg4.ogv" id="2_ef2q2"]
 [ext_resource type="Script" uid="uid://bov7mrgxslshq" path="res://addons/mpf-gmc/classes/mpf_video_player.gd" id="3_l06qa"]
 
 [node name="CarJunkyardHitDmg3ToDmg4" type="Control" unique_id=2085516752]

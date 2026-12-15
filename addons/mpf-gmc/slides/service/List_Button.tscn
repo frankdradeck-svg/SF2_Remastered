@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://b0exigwv3clut"]
 
-[node name="List_Button" type="Button"]
+[node name="List_Button" type="Button" unique_id=892630226]
 size_flags_horizontal = 3
 size_flags_vertical = 3
 size_flags_stretch_ratio = 3.0

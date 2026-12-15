@@ -62,7 +62,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_wk3tr")
 }],
-"loop": false,
+"loop": 0,
 "name": &"ryu_celebrate",
 "speed": 1.0
 }, {
@@ -82,7 +82,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_meb4f")
 }],
-"loop": false,
+"loop": 0,
 "name": &"ryu_kick",
 "speed": 8.0
 }, {
@@ -99,7 +99,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_rqlm8")
 }],
-"loop": true,
+"loop": 1,
 "name": &"ryu_left",
 "speed": 8.0
 }]

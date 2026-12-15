@@ -1,9 +1,9 @@
-[gd_resource type="AudioStreamRandomizer" format=3]
+[gd_resource type="AudioStreamRandomizer" format=3 uid="uid://cvoliqdlsciyl"]
 
-[ext_resource type="AudioStream" path="res://sounds/tilt_vfx_1.ogg" id="1_s"]
-[ext_resource type="AudioStream" path="res://sounds/tilt_vfx_2.ogg" id="2_s"]
-[ext_resource type="AudioStream" path="res://sounds/tilt_vfx_3.ogg" id="3_s"]
-[ext_resource type="AudioStream" path="res://sounds/tilt_vfx_4.ogg" id="4_s"]
+[ext_resource type="AudioStream" uid="uid://dr4bqmmldjm7" path="res://sounds/tilt_vfx_1.ogg" id="1_s"]
+[ext_resource type="AudioStream" uid="uid://d1x7schjh0fsi" path="res://sounds/tilt_vfx_2.ogg" id="2_s"]
+[ext_resource type="AudioStream" uid="uid://ckiycth2kp4lm" path="res://sounds/tilt_vfx_3.ogg" id="3_s"]
+[ext_resource type="AudioStream" uid="uid://jabmwi088bnm" path="res://sounds/tilt_vfx_4.ogg" id="4_s"]
 
 [resource]
 streams_count = 4
