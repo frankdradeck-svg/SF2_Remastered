@@ -720,6 +720,8 @@ player_vars:
     initial_value: 0
   car_loop_spinner_hits_count:
     initial_value: 0
+  ken_hurry_lit:
+    initial_value: 0
   center_spinner_hits_count:
     initial_value: 0
   super_meter:

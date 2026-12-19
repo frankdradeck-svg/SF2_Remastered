@@ -9,18 +9,24 @@ sound_player:
   mode_ken_hurry_started:
     hurry:
       bus: voice_boost
-  spinner_loop_spinner_active{current_player.ken_outro_timer_started!=1}:
+  ken_hurry_collected:
     good_shot_randomizer:
       bus: voice
 
 show_player:
+  # The hurry-up shot (left orbit) chases. Priority 100 + mode 200 = 300,
+  # above field (299) and below the random shot insert (5000).
   mode_ken_hurry_started:
-    flash_color:
-      key: hurry_flash
-      speed: 4
-      show_tokens:
-        lights: led_ryu_defeat, led_ryu_double, led_ryu_millions
-        color: white
+    chase_blanka:
+      speed: 32
+      loops: -1
+      priority: 100
+  ken_hurry_collected:
+    chase_blanka:
+      action: stop
+  timer_ken_hurry_timer_complete:
+    chase_blanka:
+      action: stop
   finishing_ken:
     jackpot_default:
       speed: 6
@@ -33,7 +39,9 @@ event_player:
       current_hurryup:
         type: int
         value: 30_000_000 - ticks * 200_050
-  spinner_loop_spinner_active{current_player.ken_outro_timer_started!=1}: finishing_ken
+  # Left orbit collects, once (ken_hurry_lit goes to 0 on collect or fail).
+  shot_left_orbit{current_player.ken_hurry_lit==1 and current_player.ken_outro_timer_started!=1}: ken_hurry_collected
+  ken_hurry_collected: finishing_ken
 
 slide_player:
   mode_ken_hurry_started:
@@ -52,7 +60,7 @@ slide_player:
       priority: 101
     ken_hurry_main:
       action: remove
-  spinner_loop_spinner_active{current_player.ken_outro_timer_started!=1}:
+  ken_hurry_collected:
     hurry_up_complete:
       expire: 5s
       priority: 101
@@ -94,8 +102,18 @@ variable_player:
     ken_hurry_active:
       int: 1
       action: set
-  spinner_loop_spinner_active:
+    ken_hurry_lit:
+      int: 1
+      action: set
+  ken_hurry_collected:
     score: 30_000_000 - device.timers.ken_hurry_timer.ticks * 200_050
+    ken_hurry_lit:
+      int: 0
+      action: set
+  timer_ken_hurry_timer_complete:
+    ken_hurry_lit:
+      int: 0
+      action: set
   timer_ken_hurry_outro_timer_started:
     ken_outro_timer_started:
       int: 1
