@@ -1,0 +1,67 @@
+[gd_scene format=3 uid="uid://qb6tval7a809s"]
+
+[ext_resource type="Script" uid="uid://dru3usokwlhd3" path="res://addons/mpf-gmc/classes/mpf_slide.gd" id="1_wx5im"]
+[ext_resource type="Script" uid="uid://bfvhmv2eirpua" path="res://addons/mpf-gmc/classes/mpf_variable.gd" id="2_lsyin"]
+
+[node name="MillionsAdvanced" type="Control" unique_id=181842775]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+script = ExtResource("1_wx5im")
+metadata/_custom_type_script = "uid://dru3usokwlhd3"
+
+[node name="Title" type="RichTextLabel" parent="." unique_id=344628343]
+layout_mode = 0
+offset_left = 160.0
+offset_top = 200.0
+offset_right = 1760.0
+offset_bottom = 420.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 20
+theme_override_font_sizes/normal_font_size = 150
+bbcode_enabled = true
+text = "[center][wave]MILLIONS ADVANCED[/wave][/center]"
+
+[node name="XLabel" type="Label" parent="." unique_id=919725679]
+layout_mode = 0
+offset_left = 560.0
+offset_top = 470.0
+offset_right = 1060.0
+offset_bottom = 640.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 20
+theme_override_font_sizes/font_size = 130
+text = "JACKPOT x"
+
+[node name="MillionsX" type="Label" parent="." unique_id=306914752]
+layout_mode = 0
+offset_left = 1100.0
+offset_top = 440.0
+offset_right = 1400.0
+offset_bottom = 660.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 30
+theme_override_font_sizes/font_size = 170
+text = "2"
+script = ExtResource("2_lsyin")
+variable_name = "millions_x"
+initialize_empty = false
+metadata/_custom_type_script = "uid://bfvhmv2eirpua"
+
+[node name="MillionsJackpot" type="Label" parent="." unique_id=2081062609]
+layout_mode = 0
+offset_left = 160.0
+offset_top = 700.0
+offset_right = 1760.0
+offset_bottom = 880.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 25
+theme_override_font_sizes/font_size = 140
+text = "10,000,000"
+horizontal_alignment = 1
+script = ExtResource("2_lsyin")
+variable_name = "millions_jackpot"
+comma_separate = true
+initialize_empty = false
+metadata/_custom_type_script = "uid://bfvhmv2eirpua"

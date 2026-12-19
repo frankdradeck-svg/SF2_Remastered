@@ -1,52 +1,78 @@
 #config_version=6
 
+# Millions: 2-ball multiball after the Ken hurry-up, no timer. Ends when the
+# multiball ends.
+#   Lit shots (both VUKs, Guile, Zangief, center spinner, left orbit) each
+#   add 1 to millions_x, up to 12, and play millions_advanced.
+#   The loop collects 5M x millions_x, then millions_x goes back to 1.
+#
+# Player vars for slides:
+#   millions_x          jackpot multiplier, 1-12
+#   millions_jackpot    what the loop is worth now (5M x millions_x)
+#   millions_collected  the jackpot just collected
+# millions_value (kwarg current_millions) is still posted for the old HUD.
+
 mode:
   start_events: timer_finishing_ken_timer_complete{current_player.millions_played!=1}
-  stop_events: ball_will_end, chunli_started, vega_started, guile_mb_started, car_mb_started, car_mb2_started, barrel_started, blanka_started, zangief_started, dhalsim_started, balrog_started, sagat_started, ehonda_started, timer_millions_timer_complete
+  stop_events: ball_will_end, multiball_millions_mb_ended, chunli_started, vega_started, guile_mb_started, car_mb_started, car_mb2_started, barrel_started, blanka_started, zangief_started, dhalsim_started, balrog_started, sagat_started, ehonda_started
   priority: 200
 
+multiballs:
+  millions_mb:
+    ball_count: 2
+    shoot_again: 25s
+    hurry_up_time: 5s
+    grace_period: 3s
+    start_events: mode_millions_started
+
 sound_player:
-  millions_event{device.counters.millions_hits.value==1}:
+  # Callout for the jackpot collected. There's no 55 million clip, so x11
+  # uses 50_mill for now.
+  millions_event{current_player.millions_x==1}:
     5_mill:
       bus: voice_boost
       action: replace
-  millions_event{device.counters.millions_hits.value==2}:
+  millions_event{current_player.millions_x==2}:
     10_mill:
       bus: voice_boost
       action: replace
-  millions_event{device.counters.millions_hits.value==3}:
+  millions_event{current_player.millions_x==3}:
     15_mill:
       bus: voice_boost
       action: replace
-  millions_event{device.counters.millions_hits.value==4}:
+  millions_event{current_player.millions_x==4}:
     20_mill:
       bus: voice_boost
       action: replace
-  millions_event{device.counters.millions_hits.value==5}:
+  millions_event{current_player.millions_x==5}:
     25_mill:
       bus: voice_boost
       action: replace
-  millions_event{device.counters.millions_hits.value==6}:
+  millions_event{current_player.millions_x==6}:
     30_mill:
       bus: voice_boost
       action: replace
-  millions_event{device.counters.millions_hits.value==7}:
+  millions_event{current_player.millions_x==7}:
     35_mill:
       bus: voice_boost
       action: replace
-  millions_event{device.counters.millions_hits.value==8}:
+  millions_event{current_player.millions_x==8}:
     40_mill:
       bus: voice_boost
       action: replace
-  millions_event{device.counters.millions_hits.value==9}:
+  millions_event{current_player.millions_x==9}:
     45_mill:
       bus: voice_boost
       action: replace
-  millions_event{device.counters.millions_hits.value==10}:
+  millions_event{current_player.millions_x==10}:
     50_mill:
       bus: voice_boost
       action: replace
-  millions_event{device.counters.millions_hits.value>10}:
+  millions_event{current_player.millions_x==11}:
+    50_mill:
+      bus: voice_boost
+      action: replace
+  millions_event{current_player.millions_x==12}:
     60_mill:
       bus: voice_boost
       action: replace
@@ -75,57 +101,121 @@ slide_player:
     millions_main:
       action: play
       priority: 6
-    ken_millions_timer:
-      action: play
-      priority: 7
+  millions_shot_hit:
+    millions_advanced:
+      expire: 3s
+      priority: 8
   millions_event:
     ken_millions_videos:
       expire: 3s
-      priority: 7
-
-timers:
-  millions_timer:
-    start_value: 50
-    end_value: 0
-    direction: down
-    tick_interval: 1s
-    start_running: true
+      priority: 9
 
 variable_player:
   mode_millions_started:
     millions_played:
       int: 1
       action: set
-  millions_event{device.counters.millions_hits.value<11}:
-    score: device.counters.millions_hits.value * 5_000_000
-  millions_event{device.counters.millions_hits.value>10}:
-    score: 60_000_000
-  timer_millions_timer_tick:
-    ken_millions_time_left:
-      int: device.timers.millions_timer.ticks
+    millions_x:
+      int: 1
+      action: set
+    millions_jackpot:
+      int: 5_000_000
+      action: set
+  millions_shot_hit{current_player.millions_x<12}:
+    millions_x:
+      int: 1
+    millions_jackpot:
+      int: 5_000_000
+  millions_event:
+    score: 5_000_000 * current_player.millions_x
+    millions_collected:
+      int: 5_000_000 * current_player.millions_x
+      action: set
+  # Posted after millions_event, so the score above uses the built-up value.
+  millions_reset:
+    millions_x:
+      int: 1
+      action: set
+    millions_jackpot:
+      int: 5_000_000
       action: set
 
-counters:
-  millions_hits:
-    count_events: millions_event
-    starting_count: 1
-    direction: up
-    persist_state: true
-
 event_player:
-  millions_event{device.counters.millions_hits.value<11}:
-    millions_value:
-      current_millions:
-        type: int
-        value: 5_000_000 + device.counters.millions_hits.value * 5_000_000
-  millions_event{device.counters.millions_hits.value>10}:
-    millions_value:
-      current_millions:
-        type: int
-        value: 60_000_000
   shot_loop: millions_event
-  
+  millions_event: millions_reset
+  s_left_vuk_active: millions_shot_hit
+  s_right_vuk_active: millions_shot_hit
+  s_guile_opto_active: millions_shot_hit
+  s_zangief_active: millions_shot_hit
+  spinner_center_spinner_active: millions_shot_hit
+  shot_left_orbit: millions_shot_hit
+  mode_millions_started: millions_value_update
+  millions_shot_hit: millions_value_update
+  millions_reset: millions_value_update
+  millions_value_update:
+    millions_value:
+      current_millions:
+        type: int
+        value: current_player.millions_jackpot
+  logicblock_millions_doubles_rounds_hit{count==1}: millions_doubles_reset
 
+# Double inserts: flashing until that shot is hit, then solid. When all 6
+# are solid the first time they reset to flashing; the second time they
+# stay solid for the rest of the mode. Every hit still adds to millions_x
+# (event_player above), solid or not.
+shot_profiles:
+  millions_double:
+    states:
+      - name: flashing
+        show: flash_color
+        speed: 2
+        show_tokens:
+          color: white
+      - name: solid
+        show: "on"
+    loop: false
 
+shots:
+  millions_left_vuk:
+    hit_events: s_left_vuk_active
+    profile: millions_double
+    show_tokens:
+      lights: led_honda_double
+  millions_right_vuk:
+    hit_events: s_right_vuk_active
+    profile: millions_double
+    show_tokens:
+      lights: led_balrog_double
+  millions_guile:
+    hit_events: s_guile_opto_active
+    profile: millions_double
+    show_tokens:
+      lights: led_guile_double
+  millions_zangief:
+    hit_events: s_zangief_active
+    profile: millions_double
+    show_tokens:
+      lights: led_zangief_double
+  millions_center_spinner:
+    hit_events: spinner_center_spinner_active
+    profile: millions_double
+    show_tokens:
+      lights: led_dhalsim_double
+  millions_left_orbit:
+    hit_events: shot_left_orbit
+    profile: millions_double
+    show_tokens:
+      lights: led_blanka_double
 
-    
+shot_groups:
+  millions_doubles:
+    shots: millions_left_vuk, millions_right_vuk, millions_guile, millions_zangief, millions_center_spinner, millions_left_orbit
+    reset_events: millions_doubles_reset
+
+counters:
+  millions_doubles_rounds:
+    count_events: millions_doubles_solid_complete
+    starting_count: 0
+    direction: up
+    count_complete_value: 2
+

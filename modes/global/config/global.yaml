@@ -406,7 +406,7 @@ timers:
     tick_interval: 1s
     control_events:
       - action: restart
-        event: shot_left_orbit{current_player.fight_running!=1 and not mode.car_mb2.active}
+        event: shot_left_orbit{current_player.fight_running!=1 and not mode.car_mb2.active and not mode.millions.active}
       - action: restart
         event: valid_action_button
   super_meter_timer:
