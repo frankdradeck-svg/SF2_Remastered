@@ -26,7 +26,7 @@ event_player:
 # 50 seconds from the kickout, any number of balls
 ball_saves:
   chunli_fighter:
-    active_time: 50s
+    active_time: machine.diff_save_chunli_fighter
     hurry_up_time: 8s
     grace_period: 2s
     enable_events: mode_chunli_fighter_started

@@ -648,7 +648,7 @@ sequence_shots:
 counters:
   guile_hits:
     count_events: s_guile_opto_active
-    starting_count: 2
+    starting_count: machine.diff_start_guile
     count_complete_value: 5
     direction: up
     events_when_complete: guile_mb_qualified_event
@@ -657,7 +657,7 @@ counters:
     disable_on_complete: true
   center_spinner_hits:
     count_events: s_center_spinner_active{current_player.playing_fighter_mode!=1}
-    starting_count: 0
+    starting_count: machine.diff_start_center_spinner
     count_complete_value: 30
     direction: up
     events_when_complete: fight_qualified_event
@@ -677,7 +677,7 @@ counters:
   car_loop_spinner_hits:
     # Spins during a bonus stage don't count, so field comes back at 0/60
     count_events: s_loop_spinner_active{not mode.car_mb.active and not mode.car_mb2.active and not mode.barrel.active}
-    starting_count: 0
+    starting_count: machine.diff_start_car_loop
     count_complete_value: 60
     direction: up
     persist_state: true

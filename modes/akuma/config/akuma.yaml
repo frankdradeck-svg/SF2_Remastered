@@ -61,7 +61,7 @@ show_player:
 multiballs:
   akuma_mb:
     ball_count: 3
-    shoot_again: 35s
+    shoot_again: machine.diff_save_akuma_mb_ms
     hurry_up_time: 10s
     grace_period: 5s
     start_events: mode_akuma_started

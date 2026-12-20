@@ -32,6 +32,7 @@ modes:
  - mbison
  - world
  - random_shot
+ - service
 
 hardware:
  platform: fast
@@ -61,6 +62,21 @@ custom_code:
   - custom_code.mbison.MBison
   - custom_code.orbit_shots.OrbitShots
   - custom_code.random_shot.RandomShot
+  - custom_code.difficulty.Difficulty
+  - custom_code.service_buttons.ServiceButtons
+
+# Operator settings. Each one shows in the service menu on the tab that
+# matches its settingType (standard, feature, game, coin).
+settings:
+  difficulty:
+    label: Difficulty
+    values:
+      0: Easy
+      1: Normal
+    default: 1
+    key_type: int
+    sort: 100
+    settingType: game
 
 lights:
   led_left_middle_gi_1:

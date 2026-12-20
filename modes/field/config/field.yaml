@@ -413,7 +413,7 @@ counters:
     reset_on_complete: true
   torpedo_hits:
     count_events: s_left_vuk_active
-    starting_count: 0
+    starting_count: machine.diff_start_torpedo
     count_complete_value: 7
     direction: up
     events_when_complete: torpedo_complete
@@ -427,7 +427,7 @@ counters:
     restart_events: timer_loops_timer_stopped
   combos_hits:
     count_events: combo_1_hit, combo_2_hit, combo_3_hit
-    starting_count: 0
+    starting_count: machine.diff_start_combos
     count_complete_value: 5
     direction: up
     events_when_complete: cammy_combos_start
@@ -436,7 +436,7 @@ counters:
     disable_on_complete: true
   blanka_count:
     count_events: s_center_spinner_active, s_loop_spinner_active, s_pop_bumper_active, s_pop_standup_1_active, s_pop_standup_2_active, s_pop_standup_3_active
-    starting_count: 0
+    starting_count: machine.diff_start_blanka
     count_complete_value: 200
     direction: up
     events_when_complete: blanka_frenzy_start

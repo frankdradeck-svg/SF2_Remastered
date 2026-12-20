@@ -29,7 +29,7 @@ event_player:
 multiballs:
   mbison_mb:
     ball_count: 2
-    shoot_again: 55s
+    shoot_again: machine.diff_save_mbison_ms
     hurry_up_time: 10s
     grace_period: 2s
     start_events: timer_mbison_intro_timer_complete

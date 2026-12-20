@@ -65,7 +65,7 @@ event_player:
 
 ball_saves:
   akuma:
-    active_time: 36s
+    active_time: machine.diff_save_akuma_build
     hurry_up_time: 8s
     grace_period: 2s
     enable_events: mode_akuma_build_started

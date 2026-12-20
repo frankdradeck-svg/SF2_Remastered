@@ -31,11 +31,29 @@ class PowerShots(CustomCode):
     # Ignore power-shot hits during the fight's opening seconds.
     HIT_PROTECTION_SECONDS = 3
 
+    # Easy difficulty: during a fight the extra ball LED is lit and any center
+    # standup spots (collects) one of the lit power shots. Once per fight, and
+    # not once both power shots are made (left ramp up for the final shot).
+    # Turned on by machine var diff_fight_spot (custom_code/difficulty.py).
+    SPOT_SWITCHES = (
+        "s_center_standup_1_active",
+        "s_center_standup_2_active",
+        "s_center_standup_3_active",
+    )
+    SPOT_LIGHT = "led_extra_ball"
+    SPOT_COLOR = "red"
+    SPOT_KEY = "power_shot_spot"
+    SPOT_PRIORITY = 400  # above the fight modes (300)
+
     def on_load(self):
         self.active_fight = None
         self.active_targets = {}
         self.power_hits = 0
         self.fight_started_at = 0
+        self.spot_available = False
+
+        for switch in self.SPOT_SWITCHES:
+            self.machine.events.add_handler(switch, self.spot_hit)
 
         # Register handlers for fight start and stop events.
         for fight in self.FIGHTS:
@@ -64,6 +82,10 @@ class PowerShots(CustomCode):
         self.active_fight = fight
         self.fight_started_at = time.monotonic()
         self.power_hits = 0
+        self.spot_available = bool(
+            self.machine.variables.get_machine_var("diff_fight_spot"))
+        if self.spot_available:
+            self._spot_light(True)
 
         # Randomly select three unique shot/light pairs.
         selected = random.sample(self.POWER_SHOTS, 3)
@@ -119,6 +141,38 @@ class PowerShots(CustomCode):
         if switch not in self.active_targets:
             return
 
+        self._collect(switch)
+
+    def spot_hit(self, **kwargs):
+        # Center standup: collect one of the lit power shots at random.
+        if not self.active_fight or not self.spot_available:
+            return
+
+        if time.monotonic() - self.fight_started_at < self.HIT_PROTECTION_SECONDS:
+            return
+
+        if self.power_hits >= 2 or not self.active_targets:
+            return
+
+        switch = random.choice(list(self.active_targets))
+        self.spot_available = False
+        self._spot_light(False)
+
+        self.machine.log.info(
+            "Power shot spotted by center standup: %s", switch)
+        self.machine.events.post(
+            "power_shot_spotted", switch=switch, fight=self.active_fight)
+
+        self._collect(switch)
+
+    def _spot_light(self, on):
+        light = self.machine.lights[self.SPOT_LIGHT]
+        if on:
+            light.color(self.SPOT_COLOR, priority=self.SPOT_PRIORITY, key=self.SPOT_KEY)
+        else:
+            light.remove_from_stack_by_key(self.SPOT_KEY)
+
+    def _collect(self, switch):
         # Remove the target immediately to prevent duplicate hits.
         light = self.active_targets.pop(switch)
 
@@ -160,6 +214,11 @@ class PowerShots(CustomCode):
             # No further randomized shots count in this fight.
             self.active_targets.clear()
 
+            # Final shot is lit: no more spotting.
+            if self.spot_available:
+                self.spot_available = False
+                self._spot_light(False)
+
     def fight_stopped(self, fight, **kwargs):
         # Clear state only when the active fight stops.
         if self.active_fight == fight:
@@ -170,6 +229,8 @@ class PowerShots(CustomCode):
                 )
 
             self.active_fight = None
+            self.spot_available = False
+            self._spot_light(False)
             self.active_targets.clear()
             self.power_hits = 0
             self.fight_started_at = 0
