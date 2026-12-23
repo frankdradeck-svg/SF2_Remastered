@@ -19,9 +19,9 @@ texture = ExtResource("2_6tar4")
 [node name="Label" type="Label" parent="." unique_id=277748713]
 layout_mode = 1
 anchors_preset = -1
-anchor_left = -0.03388513
+anchor_left = -0.034926794
 anchor_top = 0.015740741
-anchor_right = -0.6068581
+anchor_right = -0.034926858
 anchor_bottom = 0.015740741
 offset_left = 1614.0594
 offset_top = 294.0
