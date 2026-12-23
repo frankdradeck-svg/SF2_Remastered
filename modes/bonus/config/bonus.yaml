@@ -30,3 +30,13 @@ slide_player:
     bonus:
       action: update
 
+# Random voice when the ball drains (ball_drain_vfx pool: bonus_1..4).
+# bonus_start fires as soon as the last ball in play drains: not on a ball save,
+# not while other multiball balls are still in play, and not on a tilt (tilt has
+# its own voice). The clips are 2 dB louder than the other voices, so -2 db evens it out.
+sound_player:
+  bonus_start:
+    ball_drain_vfx:
+      bus: voice_loud
+      volume: -2 db
+      max_queue_time: 1s
