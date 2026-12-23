@@ -12,25 +12,22 @@ script = ExtResource("1_iys8f")
 metadata/_custom_type_script = "uid://dru3usokwlhd3"
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=323136025]
-position = Vector2(1746, 350)
-scale = Vector2(0.3011068, 0.5151367)
+position = Vector2(1727.125, 350)
+scale = Vector2(0.35302734, 0.5151367)
 texture = ExtResource("2_6tar4")
 
-[node name="Label" type="Label" parent="Sprite2D" unique_id=277748713]
-offset_left = -501.48346
-offset_top = -112.59147
-offset_right = 1428.0645
-offset_bottom = 110.40853
-theme_override_constants/outline_size = 14
-theme_override_font_sizes/font_size = 100
-text = "Bonus Multiball is Lit!"
+[node name="Label" type="Label" parent="." unique_id=277748713]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -0.03388513
+anchor_top = 0.015740741
+anchor_right = -0.6068581
+anchor_bottom = 0.015740741
+offset_left = 1614.0594
+offset_top = 294.0
+offset_right = 3789.1675
+offset_bottom = 517.0
+theme_override_constants/outline_size = 20
+theme_override_font_sizes/font_size = 40
+text = "Bonus stage ready"
 metadata/_edit_use_anchors_ = true
-
-[node name="Label2" type="Label" parent="Sprite2D" unique_id=2142363869]
-offset_left = -272.329
-offset_top = -9.7061615
-offset_right = 337.671
-offset_bottom = 59.29384
-theme_override_constants/outline_size = 12
-theme_override_font_sizes/font_size = 50
-text = "Shoot right orbit to start"

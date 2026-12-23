@@ -7,9 +7,7 @@
 [ext_resource type="VideoStream" uid="uid://br4g7u3dgndnl" path="res://assets/fei_1.ogv" id="5_ilr7i"]
 [ext_resource type="Script" uid="uid://bov7mrgxslshq" path="res://addons/mpf-gmc/classes/mpf_video_player.gd" id="6_h25n1"]
 [ext_resource type="VideoStream" uid="uid://y6f8757fmpom" path="res://assets/fei_2.ogv" id="7_i161w"]
-[ext_resource type="VideoStream" uid="uid://bb5gew5rsq3rs" path="res://assets/fei_3.ogv" id="8_xgvv3"]
 [ext_resource type="VideoStream" uid="uid://d0wrbsrh22ncv" path="res://assets/fei_4.ogv" id="9_586le"]
-[ext_resource type="VideoStream" uid="uid://bkgyyaye6uuuo" path="res://assets/fei_5.ogv" id="10_ld38v"]
 [ext_resource type="VideoStream" uid="uid://dqev677uvwwww" path="res://assets/fei_6.ogv" id="11_koaoh"]
 
 [node name="RandomShotAward" type="Control" unique_id=532019647]
@@ -80,21 +78,6 @@ script = ExtResource("6_h25n1")
 end_behavior = 1
 metadata/_custom_type_script = "uid://bov7mrgxslshq"
 
-[node name="MPFVideoPlayer3" type="VideoStreamPlayer" parent="MPFChildPool" unique_id=395903409]
-layout_mode = 0
-offset_left = 100.0
-offset_top = 100.0
-offset_right = 2020.0
-offset_bottom = 1180.0
-scale = Vector2(0.25, 0.25)
-stream = ExtResource("8_xgvv3")
-expand = true
-loop = true
-bus = &"effects"
-script = ExtResource("6_h25n1")
-end_behavior = 1
-metadata/_custom_type_script = "uid://bov7mrgxslshq"
-
 [node name="MPFVideoPlayer4" type="VideoStreamPlayer" parent="MPFChildPool" unique_id=669759376]
 layout_mode = 0
 offset_left = 100.0
@@ -103,21 +86,6 @@ offset_right = 2020.0
 offset_bottom = 1180.0
 scale = Vector2(0.25, 0.25)
 stream = ExtResource("9_586le")
-expand = true
-loop = true
-bus = &"effects"
-script = ExtResource("6_h25n1")
-end_behavior = 1
-metadata/_custom_type_script = "uid://bov7mrgxslshq"
-
-[node name="MPFVideoPlayer5" type="VideoStreamPlayer" parent="MPFChildPool" unique_id=820918980]
-layout_mode = 0
-offset_left = 100.0
-offset_top = 100.0
-offset_right = 2020.0
-offset_bottom = 1180.0
-scale = Vector2(0.25, 0.25)
-stream = ExtResource("10_ld38v")
 expand = true
 loop = true
 bus = &"effects"

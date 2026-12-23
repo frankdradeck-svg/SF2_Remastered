@@ -37,10 +37,10 @@ text = "CAR"
 
 [node name="Label3" type="Label" parent="." unique_id=730284880]
 layout_mode = 0
-offset_left = 195.0
-offset_top = 784.0
-offset_right = 1742.0
-offset_bottom = 894.0
+offset_left = 422.0
+offset_top = 790.0
+offset_right = 1541.0
+offset_bottom = 900.0
 theme_override_constants/outline_size = 14
 theme_override_font_sizes/font_size = 80
-text = "Bonus stage multiball is lit at right orbit!"
+text = "Bonus stage is qualified"

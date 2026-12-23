@@ -11,6 +11,16 @@ offset_bottom = 1080.0
 script = ExtResource("1_wx5im")
 metadata/_custom_type_script = "uid://dru3usokwlhd3"
 
+[node name="Label4" type="Label" parent="." unique_id=1818395584]
+layout_mode = 0
+offset_left = 528.0
+offset_top = 608.0
+offset_right = 2100.0
+offset_bottom = 718.0
+theme_override_constants/outline_size = 14
+theme_override_font_sizes/font_size = 40
+text = "Shoot lit shots to build jackpot multiplier"
+
 [node name="Label3" type="Label" parent="." unique_id=730284880]
 layout_mode = 0
 offset_left = 502.0
@@ -33,7 +43,7 @@ theme_override_font_sizes/font_size = 170
 text = "5,000,000"
 script = ExtResource("2_lsyin")
 variable_type = 1
-variable_name = "current_millions"
+variable_name = "millions_jackpot"
 initialize_empty = false
 update_event = "millions_value"
 metadata/_custom_type_script = "uid://bfvhmv2eirpua"

@@ -1,8 +1,22 @@
 [gd_scene format=3 uid="uid://oha04g8416er"]
 
 [ext_resource type="Script" uid="uid://dru3usokwlhd3" path="res://addons/mpf-gmc/classes/mpf_slide.gd" id="1_ahf2r"]
-[ext_resource type="VideoStream" uid="uid://bbrc66nxwqg1g" path="res://assets/ken_sunglasses.ogv" id="2_ahf2r"]
+[ext_resource type="Script" uid="uid://bh3xoo03q0ii0" path="res://addons/mpf-gmc/classes/mpf_child_pool.gd" id="3_aeqfv"]
 [ext_resource type="Script" uid="uid://bov7mrgxslshq" path="res://addons/mpf-gmc/classes/mpf_video_player.gd" id="3_vwhy7"]
+[ext_resource type="Script" uid="uid://bfvhmv2eirpua" path="res://addons/mpf-gmc/classes/mpf_variable.gd" id="4_1w85m"]
+[ext_resource type="VideoStream" uid="uid://cjiq3kaekimo" path="res://assets/ken_1.ogv" id="14_nkqw7"]
+[ext_resource type="VideoStream" uid="uid://de7k6hxiiu7qw" path="res://assets/ken_2.ogv" id="15_e0oqs"]
+[ext_resource type="VideoStream" uid="uid://bauw7u5o78gpe" path="res://assets/ken_3.ogv" id="16_500wi"]
+[ext_resource type="VideoStream" uid="uid://bqf0282ud7fvd" path="res://assets/ken_4.ogv" id="17_78kyi"]
+[ext_resource type="VideoStream" uid="uid://c1x0koq8o54as" path="res://assets/ken_5.ogv" id="18_hixh0"]
+[ext_resource type="VideoStream" uid="uid://dpsqeglry6ib5" path="res://assets/ken_6.ogv" id="19_r4rag"]
+[ext_resource type="VideoStream" uid="uid://do5wmvcwgg7rd" path="res://assets/ken_7.ogv" id="20_eitte"]
+[ext_resource type="VideoStream" uid="uid://cypa37ccimkbb" path="res://assets/ken_8.ogv" id="21_smbj4"]
+[ext_resource type="VideoStream" uid="uid://dpkco3fj7v3r5" path="res://assets/ken_9.ogv" id="22_6uo5p"]
+[ext_resource type="VideoStream" uid="uid://dnvr7oy0g84u8" path="res://assets/ken_10.ogv" id="23_t8y6b"]
+[ext_resource type="VideoStream" uid="uid://df0ch5ncqo7e4" path="res://assets/ken_11.ogv" id="24_a6b18"]
+[ext_resource type="VideoStream" uid="uid://c8h7r007rrw1" path="res://assets/ken_12.ogv" id="25_hd1nj"]
+[ext_resource type="VideoStream" uid="uid://coyposqd5do0u" path="res://assets/ken_13.ogv" id="26_7u2bi"]
 
 [node name="KenMillionsVideos" type="Control" unique_id=2085516752]
 layout_mode = 3
@@ -10,12 +24,191 @@ anchors_preset = 0
 script = ExtResource("1_ahf2r")
 metadata/_custom_type_script = "uid://dru3usokwlhd3"
 
-[node name="MPFVideoPlayer" type="VideoStreamPlayer" parent="." unique_id=1378299526]
+[node name="Title" type="RichTextLabel" parent="." unique_id=2087203742]
+layout_mode = 0
+offset_left = 153.0
+offset_top = 219.0
+offset_right = 1753.0
+offset_bottom = 439.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 32
+theme_override_font_sizes/normal_font_size = 150
+bbcode_enabled = true
+text = "[center]JACKPOT[/center]"
+
+[node name="MillionsX" type="Label" parent="." unique_id=1721885254]
+layout_mode = 0
+offset_left = 575.0
+offset_top = 410.0
+offset_right = 1348.0
+offset_bottom = 642.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 30
+theme_override_font_sizes/font_size = 170
+text = "2,000,000"
+script = ExtResource("4_1w85m")
+variable_name = "millions_jackpot"
+initialize_empty = false
+metadata/_custom_type_script = "uid://bfvhmv2eirpua"
+
+[node name="MPFChildPool" type="Control" parent="." unique_id=307845975]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("3_aeqfv")
+playback_method = 2
+child_method = "play"
+metadata/_custom_type_script = "uid://bh3xoo03q0ii0"
+
+[node name="MPFVideoPlayer10" type="VideoStreamPlayer" parent="MPFChildPool" unique_id=1636380130]
 layout_mode = 0
 offset_right = 1920.0
 offset_bottom = 1080.0
-stream = ExtResource("2_ahf2r")
-autoplay = true
+stream = ExtResource("14_nkqw7")
+expand = true
+loop = true
+bus = &"effects"
+script = ExtResource("3_vwhy7")
+end_behavior = 1
+metadata/_custom_type_script = "uid://bov7mrgxslshq"
+
+[node name="MPFVideoPlayer11" type="VideoStreamPlayer" parent="MPFChildPool" unique_id=354280345]
+layout_mode = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+stream = ExtResource("15_e0oqs")
+expand = true
+loop = true
+bus = &"effects"
+script = ExtResource("3_vwhy7")
+end_behavior = 1
+metadata/_custom_type_script = "uid://bov7mrgxslshq"
+
+[node name="MPFVideoPlayer12" type="VideoStreamPlayer" parent="MPFChildPool" unique_id=1511472622]
+layout_mode = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+stream = ExtResource("16_500wi")
+expand = true
+loop = true
+bus = &"effects"
+script = ExtResource("3_vwhy7")
+end_behavior = 1
+metadata/_custom_type_script = "uid://bov7mrgxslshq"
+
+[node name="MPFVideoPlayer13" type="VideoStreamPlayer" parent="MPFChildPool" unique_id=300748664]
+layout_mode = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+stream = ExtResource("17_78kyi")
+expand = true
+loop = true
+bus = &"effects"
+script = ExtResource("3_vwhy7")
+end_behavior = 1
+metadata/_custom_type_script = "uid://bov7mrgxslshq"
+
+[node name="MPFVideoPlayer14" type="VideoStreamPlayer" parent="MPFChildPool" unique_id=879040993]
+layout_mode = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+stream = ExtResource("18_hixh0")
+expand = true
+loop = true
+bus = &"effects"
+script = ExtResource("3_vwhy7")
+end_behavior = 1
+metadata/_custom_type_script = "uid://bov7mrgxslshq"
+
+[node name="MPFVideoPlayer15" type="VideoStreamPlayer" parent="MPFChildPool" unique_id=307352746]
+layout_mode = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+stream = ExtResource("19_r4rag")
+expand = true
+loop = true
+bus = &"effects"
+script = ExtResource("3_vwhy7")
+end_behavior = 1
+metadata/_custom_type_script = "uid://bov7mrgxslshq"
+
+[node name="MPFVideoPlayer16" type="VideoStreamPlayer" parent="MPFChildPool" unique_id=1669066497]
+layout_mode = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+stream = ExtResource("20_eitte")
+expand = true
+loop = true
+bus = &"effects"
+script = ExtResource("3_vwhy7")
+end_behavior = 1
+metadata/_custom_type_script = "uid://bov7mrgxslshq"
+
+[node name="MPFVideoPlayer17" type="VideoStreamPlayer" parent="MPFChildPool" unique_id=113692422]
+layout_mode = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+stream = ExtResource("21_smbj4")
+expand = true
+loop = true
+bus = &"effects"
+script = ExtResource("3_vwhy7")
+end_behavior = 1
+metadata/_custom_type_script = "uid://bov7mrgxslshq"
+
+[node name="MPFVideoPlayer18" type="VideoStreamPlayer" parent="MPFChildPool" unique_id=1466482972]
+layout_mode = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+stream = ExtResource("22_6uo5p")
+expand = true
+loop = true
+bus = &"effects"
+script = ExtResource("3_vwhy7")
+end_behavior = 1
+metadata/_custom_type_script = "uid://bov7mrgxslshq"
+
+[node name="MPFVideoPlayer19" type="VideoStreamPlayer" parent="MPFChildPool" unique_id=663325992]
+layout_mode = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+stream = ExtResource("23_t8y6b")
+expand = true
+loop = true
+bus = &"effects"
+script = ExtResource("3_vwhy7")
+end_behavior = 1
+metadata/_custom_type_script = "uid://bov7mrgxslshq"
+
+[node name="MPFVideoPlayer20" type="VideoStreamPlayer" parent="MPFChildPool" unique_id=1691073877]
+layout_mode = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+stream = ExtResource("24_a6b18")
+expand = true
+loop = true
+bus = &"effects"
+script = ExtResource("3_vwhy7")
+end_behavior = 1
+metadata/_custom_type_script = "uid://bov7mrgxslshq"
+
+[node name="MPFVideoPlayer21" type="VideoStreamPlayer" parent="MPFChildPool" unique_id=1262808595]
+layout_mode = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+stream = ExtResource("25_hd1nj")
+expand = true
+loop = true
+bus = &"effects"
+script = ExtResource("3_vwhy7")
+end_behavior = 1
+metadata/_custom_type_script = "uid://bov7mrgxslshq"
+
+[node name="MPFVideoPlayer22" type="VideoStreamPlayer" parent="MPFChildPool" unique_id=1399786263]
+layout_mode = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+stream = ExtResource("26_7u2bi")
 expand = true
 loop = true
 bus = &"effects"

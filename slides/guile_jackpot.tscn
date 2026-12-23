@@ -1,0 +1,80 @@
+[gd_scene format=3 uid="uid://dhcs0cq5i8jfx"]
+
+[ext_resource type="Script" uid="uid://dru3usokwlhd3" path="res://addons/mpf-gmc/classes/mpf_slide.gd" id="1_1ec2s"]
+[ext_resource type="Script" uid="uid://bh3xoo03q0ii0" path="res://addons/mpf-gmc/classes/mpf_child_pool.gd" id="2_30qjh"]
+[ext_resource type="Script" uid="uid://bov7mrgxslshq" path="res://addons/mpf-gmc/classes/mpf_video_player.gd" id="4_jrk4d"]
+[ext_resource type="VideoStream" uid="uid://bha4o07gp6scg" path="res://assets/guile_clip_3.ogv" id="6_mrv44"]
+[ext_resource type="VideoStream" uid="uid://brwxj053371xr" path="res://assets/guile_clip_4.ogv" id="7_nidi0"]
+[ext_resource type="VideoStream" uid="uid://b1ogx0e0raexb" path="res://assets/guile_clip_11.ogv" id="14_ns358"]
+[ext_resource type="VideoStream" uid="uid://m6h7kvjp2tpk" path="res://assets/guile_clip_13.ogv" id="16_24ruw"]
+[ext_resource type="VideoStream" uid="uid://cprvbb5l8vqus" path="res://assets/guile_clip_14.ogv" id="17_qo1lb"]
+
+[node name="GuileJackpot" type="Control" unique_id=2085516752]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_1ec2s")
+metadata/_custom_type_script = "uid://dru3usokwlhd3"
+
+[node name="MPFChildPool" type="Control" parent="." unique_id=923641232]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("2_30qjh")
+playback_method = 3
+child_method = "play"
+metadata/_custom_type_script = "uid://bh3xoo03q0ii0"
+
+[node name="MPFVideoPlayer3" type="VideoStreamPlayer" parent="MPFChildPool" unique_id=58804013]
+layout_mode = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+stream = ExtResource("6_mrv44")
+expand = true
+bus = &"effects"
+script = ExtResource("4_jrk4d")
+end_behavior = 1
+metadata/_custom_type_script = "uid://bov7mrgxslshq"
+
+[node name="MPFVideoPlayer4" type="VideoStreamPlayer" parent="MPFChildPool" unique_id=1935013989]
+layout_mode = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+stream = ExtResource("7_nidi0")
+expand = true
+bus = &"effects"
+script = ExtResource("4_jrk4d")
+end_behavior = 1
+metadata/_custom_type_script = "uid://bov7mrgxslshq"
+
+[node name="MPFVideoPlayer11" type="VideoStreamPlayer" parent="MPFChildPool" unique_id=2134388666]
+layout_mode = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+stream = ExtResource("14_ns358")
+expand = true
+bus = &"effects"
+script = ExtResource("4_jrk4d")
+end_behavior = 1
+metadata/_custom_type_script = "uid://bov7mrgxslshq"
+
+[node name="MPFVideoPlayer13" type="VideoStreamPlayer" parent="MPFChildPool" unique_id=1472794582]
+layout_mode = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+stream = ExtResource("16_24ruw")
+expand = true
+bus = &"effects"
+script = ExtResource("4_jrk4d")
+end_behavior = 1
+metadata/_custom_type_script = "uid://bov7mrgxslshq"
+
+[node name="MPFVideoPlayer14" type="VideoStreamPlayer" parent="MPFChildPool" unique_id=1485945277]
+layout_mode = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+stream = ExtResource("17_qo1lb")
+expand = true
+bus = &"effects"
+script = ExtResource("4_jrk4d")
+end_behavior = 1
+metadata/_custom_type_script = "uid://bov7mrgxslshq"
