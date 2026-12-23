@@ -566,6 +566,7 @@ switches:
     number: back-12
   s_loop_switch:
     number: back-13
+    tags: playfield_active, skillshot_ramp_trigger
 spinners:
   loop_spinner:
     switch: s_loop_spinner

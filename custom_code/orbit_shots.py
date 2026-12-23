@@ -7,8 +7,8 @@ class OrbitShots(CustomCode):
     Events posted:
         shot_left_orbit     left rollover, then right rollover
         shot_right_orbit    right rollover, then left rollover
-        shot_loop           under the right ramp: the loop spinner is turning
-                            when the ball crosses the left rollover
+        shot_loop           under the right ramp: s_loop_switch, then the
+                            left rollover
 
     Use these instead of the rollover switches for anything that scores.
     An autolaunched ball crosses the rollovers too.
@@ -17,8 +17,8 @@ class OrbitShots(CustomCode):
     # Both rollovers have to be hit within this long.
     ORBIT_SECONDS = 1.0
 
-    # The loop spinner turned this recently when the left rollover was hit.
-    LOOP_SECONDS = 0.5
+    # s_loop_switch was hit this recently when the left rollover was hit.
+    LOOP_SECONDS = 1.0
 
     # After a ball leaves the shooter lane, orbits don't count for this long.
     LAUNCH_SECONDS = 2.0
@@ -34,14 +34,14 @@ class OrbitShots(CustomCode):
         for event, handler in (
             ("s_left_orbit_rollover_active", self._left),
             ("s_right_orbit_rollover_active", self._right),
-            ("s_loop_spinner_active", self._spin),
+            ("s_loop_switch_active", self._loop_switch),
             ("s_shooter_inactive", self._launch),
             ("ball_starting", self._reset),
         ):
             self.machine.events.add_handler(event, handler)
 
     def _reset(self, **kwargs):
-        self.last_spin = self.NEVER
+        self.last_loop_switch = self.NEVER
         self.last_launch = self.NEVER
         self.last_hit = {"left": self.NEVER, "right": self.NEVER}
 
@@ -52,8 +52,8 @@ class OrbitShots(CustomCode):
     def _now(self):
         return self.machine.clock.get_time()
 
-    def _spin(self, **kwargs):
-        self.last_spin = self._now()
+    def _loop_switch(self, **kwargs):
+        self.last_loop_switch = self._now()
 
     def _launch(self, **kwargs):
         self.last_launch = self._now()
@@ -73,8 +73,9 @@ class OrbitShots(CustomCode):
         if bounce:
             return
 
-        if side == "left" and now - self.last_spin < self.LOOP_SECONDS:
+        if side == "left" and now - self.last_loop_switch < self.LOOP_SECONDS:
             self.first = None
+            self.last_loop_switch = self.NEVER
             self._post("shot_loop")
             return
 
