@@ -32,7 +32,7 @@
 [ext_resource type="VideoStream" uid="uid://bjso0t8lj4f1s" path="res://assets/Lair_of_the_Four_Kings_Street_Fighter_V_1920x1080[01M67M3H98KQHETC2ZH7KPVWR8].ogv" id="24_38e2g"]
 [ext_resource type="Texture2D" uid="uid://b2es25r7ff8g5" path="res://assets/cammy3.png" id="24_cxje7"]
 [ext_resource type="Texture2D" uid="uid://b3td548bagdpg" path="res://assets/fei_long_transparent.png" id="31_b8gcv"]
-[ext_resource type="Script" uid="uid://hxhsfa7gtrdy" path="res://addons/mpf-gmc/classes/mpf_progress.gd" id="32_3uswu"]
+[ext_resource type="Script" uid="uid://c4k2mhx7w0pqe" path="res://slides/hud_progress.gd" id="32_3uswu"]
 
 [node name="Field" type="Control" unique_id=2085516752]
 layout_mode = 3
