@@ -42,17 +42,18 @@ sound_player:
       action: replace
       
 slide_player:
-  logicblock_combos_hits_hit{device.counters.combos_hits.value==0}:
+  # This event is posted after the hit is counted, so the first combo is 1.
+  logicblock_combos_hits_hit{device.counters.combos_hits.value==1}:
     c_ammy:
       expire: 3s
       priority: 501
-  logicblock_combos_hits_hit{device.counters.combos_hits.value==1}:
+  logicblock_combos_hits_hit{device.counters.combos_hits.value==2}:
     c_ammy:
       action: remove
     ca_mmy:
       expire: 3s
       priority: 501
-  logicblock_combos_hits_hit{device.counters.combos_hits.value==2}:
+  logicblock_combos_hits_hit{device.counters.combos_hits.value==3}:
     c_ammy:
       action: remove
     ca_mmy:
@@ -60,7 +61,7 @@ slide_player:
     cam_my:
       expire: 3s
       priority: 501
-  logicblock_combos_hits_hit{device.counters.combos_hits.value==3}:
+  logicblock_combos_hits_hit{device.counters.combos_hits.value==4}:
     c_ammy:
       action: remove
     ca_mmy:
@@ -70,7 +71,7 @@ slide_player:
     camm_y:
       expire: 3s
       priority: 501
-  logicblock_combos_hits_hit{device.counters.combos_hits.value==4}:
+  logicblock_combos_hits_hit{device.counters.combos_hits.value==5}:
     c_ammy:
       action: remove
     ca_mmy:
