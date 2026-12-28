@@ -53,6 +53,8 @@ fast:
       playfield:
         model: FP-EXP-0071-2
         led_fade_time: 100ms
+      shaker_board:
+        model: FP-EXP-1313
 
 custom_code:
   - custom_code.chunli.ChunLi
@@ -630,6 +632,27 @@ coils:
   c_car_mech:
     number: back-6
     default_pulse_ms: 200
+
+# Shaker motor (Stern Spike 2 shaker on the FAST 1313 board).
+# To shake, post one of these events from any show, mode or event_player:
+#   shaker_light, shaker_medium, shaker_strong, shaker_stop
+# Power is 0.0-1.0. MPF has no upper limit, so raise it in small steps.
+shakers:
+  shaker:
+    number: shaker_board-1
+    default_power: 0.15
+    control_events:
+      shaker_light:
+        duration: 250ms
+        power: 0.15
+      shaker_medium:
+        duration: 500ms
+        power: 0.22
+      shaker_strong:
+        duration: 1s
+        power: 0.30
+      shaker_stop:
+        action: stop
 
 # flippers_off / flippers_on are posted in global.yaml (barrel stage, fighter select).
 # The other events are the MPF defaults.
