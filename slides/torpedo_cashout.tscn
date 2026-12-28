@@ -38,14 +38,15 @@ text = "TORPEDO COLLECT"
 
 [node name="MPFVariable" type="Label" parent="." unique_id=1802380430]
 layout_mode = 0
-offset_left = 486.0
-offset_top = 593.0
-offset_right = 2287.0
-offset_bottom = 825.0
+offset_left = -5.0
+offset_top = 592.0
+offset_right = 1796.0
+offset_bottom = 824.0
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 35
 theme_override_font_sizes/font_size = 170
 text = "15,000,000"
+horizontal_alignment = 1
 script = ExtResource("4_ct7mx")
 variable_name = "torpedo_cashout_value"
 comma_separate = true
