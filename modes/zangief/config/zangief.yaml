@@ -76,6 +76,10 @@ slide_player:
       action: play
       expire: 3s
       priority: 5
+    fight_hit_1:
+      action: remove
+    fight_hit_2:
+      action: remove
   zangief_losing:
     health_Left_2hit:
       action: remove
@@ -298,6 +302,8 @@ slide_player:
     health_Right_2hit:
       action: play
       priority: 3
+    fight_hit_1:
+      action: remove
     fight_hit_2:
       action: play
       expire: 3s
