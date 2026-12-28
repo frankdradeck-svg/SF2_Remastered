@@ -498,9 +498,11 @@ switches:
   s_left_vuk:
     number: front-19
     tags: skillshot_ramp_trigger
+    ignore_window_ms: 500ms
   s_right_vuk:
     number: front-20
     tags: skillshot_ramp_trigger
+    ignore_window_ms: 500ms
   s_right_standup_1:
     number: front-21
     tags: playfield_active, skillshot_ramp_trigger
