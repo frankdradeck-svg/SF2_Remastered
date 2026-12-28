@@ -47,18 +47,38 @@ slide_player:
       expire: 3s
       priority: 501
   logicblock_combos_hits_hit{device.counters.combos_hits.value==1}:
+    c_ammy:
+      action: remove
     ca_mmy:
       expire: 3s
       priority: 501
   logicblock_combos_hits_hit{device.counters.combos_hits.value==2}:
+    c_ammy:
+      action: remove
+    ca_mmy:
+      action: remove
     cam_my:
       expire: 3s
       priority: 501
   logicblock_combos_hits_hit{device.counters.combos_hits.value==3}:
+    c_ammy:
+      action: remove
+    ca_mmy:
+      action: remove
+    cam_my:
+      action: remove
     camm_y:
       expire: 3s
       priority: 501
   logicblock_combos_hits_hit{device.counters.combos_hits.value==4}:
+    c_ammy:
+      action: remove
+    ca_mmy:
+      action: remove
+    cam_my:
+      action: remove
+    camm_y:
+      action: remove
     cammy_qualified:
       expire: 3s
       priority: 501

@@ -189,10 +189,16 @@ slide_player:
       expire: 3s
       priority: 103
   logicblock_cammy_combos_events_hit{device.counters.cammy_combos_events.value==2}:
+    cammy_jackpot:
+      action: remove
     cammy_jackpot_2:
       expire: 3s
       priority: 103
   logicblock_cammy_combos_events_hit{device.counters.cammy_combos_events.value==3}:
+    cammy_jackpot:
+      action: remove
+    cammy_jackpot_2:
+      action: remove
     cammy_jackpot_3:
       expire: 3s
       priority: 103
