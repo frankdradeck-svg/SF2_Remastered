@@ -27,7 +27,20 @@ class MatchMode(Match):
     # Names match assets/match/match_<name>.webp and slides/match.gd.
     CHARACTERS = ("ryu", "akuma", "mbison")
 
+    # Chance that someone matches, unless Match Percentage has been changed in
+    # the service menu (Standard tab). Has to be one of the menu's choices:
+    # 0, 2, 5, 10, 15, 30 or 50.
+    DEFAULT_PERCENTAGE = 50
+
     __slots__ = []
+
+    def __init__(self, *args, **kwargs):
+        """Use our default for MPF's match percentage setting (MPF has 10)."""
+        super().__init__(*args, **kwargs)
+        settings = self.machine.settings
+        for setting in settings.get_settings():
+            if setting.name == "match_percentage":
+                settings.add_setting(setting._replace(default=self.DEFAULT_PERCENTAGE))
 
     def _get_winner_number(self, match_numbers, match_percentage) -> int:
         """Pick the number. Any player's number wins match_percentage of the time."""
