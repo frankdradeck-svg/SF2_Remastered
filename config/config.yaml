@@ -33,6 +33,7 @@ modes:
  - world
  - random_shot
  - service
+ - match
 
 hardware:
  platform: fast

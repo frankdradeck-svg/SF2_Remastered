@@ -1,0 +1,204 @@
+[gd_scene format=3 uid="uid://dm4tchs0fr3my"]
+
+[ext_resource type="Script" path="res://slides/match.gd" id="1_match"]
+[ext_resource type="Script" path="res://slides/match_digit.gd" id="2_digit"]
+[ext_resource type="Texture2D" path="res://assets/match/match_stage.png" id="3_stage"]
+[ext_resource type="Texture2D" path="res://assets/match/match_ryu.webp" id="4_ryu"]
+[ext_resource type="Texture2D" uid="uid://s6emeqsbdeqq" path="res://assets/score.png" id="2_mixwp"]
+[ext_resource type="Texture2D" uid="uid://b88kdbp24eiwk" path="res://assets/hud1.png" id="3_myvl5"]
+[ext_resource type="Script" uid="uid://bfvhmv2eirpua" path="res://addons/mpf-gmc/classes/mpf_variable.gd" id="4_myvl5"]
+[ext_resource type="AudioStream" path="res://sounds/match_flip.ogg" id="5_flip"]
+[ext_resource type="AudioStream" path="res://sounds/match_lock.ogg" id="6_lock"]
+
+[node name="Match" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_match")
+
+[node name="Stage" type="Sprite2D" parent="."]
+texture = ExtResource("3_stage")
+centered = false
+
+[node name="Fighter" type="Sprite2D" parent="."]
+position = Vector2(0, 156)
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("4_ryu")
+centered = false
+hframes = 5
+vframes = 3
+
+[node name="Tens" type="Node2D" parent="."]
+texture_filter = 1
+position = Vector2(1130, 470)
+script = ExtResource("2_digit")
+
+[node name="Ones" type="Node2D" parent="."]
+texture_filter = 1
+position = Vector2(1640, 470)
+script = ExtResource("2_digit")
+
+[node name="TensFlip" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("5_flip")
+volume_db = -4.0
+max_polyphony = 4
+bus = &"effects"
+
+[node name="OnesFlip" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("5_flip")
+volume_db = -4.0
+max_polyphony = 4
+bus = &"effects"
+
+[node name="Lock" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("6_lock")
+volume_db = -5.0
+max_polyphony = 2
+bus = &"effects"
+
+[node name="HUD" type="Node2D" parent="."]
+
+[node name="Sprite2D2" type="Sprite2D" parent="HUD"]
+position = Vector2(962.5, 926.0001)
+scale = Vector2(0.24804686, 0.419922)
+texture = ExtResource("3_myvl5")
+
+[node name="Sprite2D" type="Sprite2D" parent="HUD"]
+position = Vector2(967.50006, 1013.50006)
+scale = Vector2(1.4199219, 0.8466797)
+texture = ExtResource("2_mixwp")
+
+[node name="Score1" type="Label" parent="HUD"]
+offset_left = 37.5
+offset_top = 993.0
+offset_right = 467.5
+offset_bottom = 1076.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 14
+theme_override_font_sizes/font_size = 60
+text = "1,000,000"
+horizontal_alignment = 1
+vertical_alignment = 2
+script = ExtResource("4_myvl5")
+variable_type = 4
+variable_name = "score"
+comma_separate = true
+min_digits = 2
+metadata/_custom_type_script = "uid://bfvhmv2eirpua"
+
+[node name="Score2" type="Label" parent="HUD"]
+offset_left = 511.5
+offset_top = 993.0
+offset_right = 941.5
+offset_bottom = 1076.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 14
+theme_override_font_sizes/font_size = 60
+text = "1,000,000"
+horizontal_alignment = 1
+vertical_alignment = 2
+script = ExtResource("4_myvl5")
+variable_type = 5
+variable_name = "score"
+comma_separate = true
+min_digits = 2
+metadata/_custom_type_script = "uid://bfvhmv2eirpua"
+
+[node name="Score3" type="Label" parent="HUD"]
+offset_left = 968.5
+offset_top = 993.0
+offset_right = 1398.5
+offset_bottom = 1076.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 14
+theme_override_font_sizes/font_size = 60
+text = "1,000,000"
+horizontal_alignment = 1
+vertical_alignment = 2
+script = ExtResource("4_myvl5")
+variable_type = 6
+variable_name = "score"
+comma_separate = true
+min_digits = 2
+metadata/_custom_type_script = "uid://bfvhmv2eirpua"
+
+[node name="Score4" type="Label" parent="HUD"]
+offset_left = 1431.5
+offset_top = 993.0
+offset_right = 1861.5
+offset_bottom = 1076.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 14
+theme_override_font_sizes/font_size = 60
+text = "1,000,000"
+horizontal_alignment = 1
+vertical_alignment = 2
+script = ExtResource("4_myvl5")
+variable_type = 7
+variable_name = "score"
+comma_separate = true
+min_digits = 2
+metadata/_custom_type_script = "uid://bfvhmv2eirpua"
+
+[node name="Label" type="Label" parent="HUD"]
+offset_left = 166.0
+offset_top = 943.0
+offset_right = 339.0
+offset_bottom = 1006.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 12
+theme_override_font_sizes/font_size = 45
+text = "Player 1"
+
+[node name="Label2" type="Label" parent="HUD"]
+offset_left = 640.0
+offset_top = 945.0
+offset_right = 813.0
+offset_bottom = 1008.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 12
+theme_override_font_sizes/font_size = 45
+text = "Player 2"
+
+[node name="Label3" type="Label" parent="HUD"]
+offset_left = 1097.0
+offset_top = 945.0
+offset_right = 1270.0
+offset_bottom = 1008.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 12
+theme_override_font_sizes/font_size = 45
+text = "Player 3"
+
+[node name="Label4" type="Label" parent="HUD"]
+offset_left = 1560.0
+offset_top = 945.0
+offset_right = 1733.0
+offset_bottom = 1008.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 12
+theme_override_font_sizes/font_size = 45
+text = "Player 4"
+
+[node name="Label5" type="Label" parent="HUD"]
+offset_left = 950.9376
+offset_top = 884.6875
+offset_right = 1126.9376
+offset_bottom = 947.6875
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 32
+text = "Free Play"
+
+[node name="MPFVariable2" type="Label" parent="HUD"]
+offset_left = 838.9376
+offset_top = 885.6875
+offset_right = 970.9376
+offset_bottom = 954.6875
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 32
+text = "Ball 2"
+script = ExtResource("4_myvl5")
+variable_name = "ball"
+template_string = "Ball %s"
+metadata/_custom_type_script = "uid://bfvhmv2eirpua"

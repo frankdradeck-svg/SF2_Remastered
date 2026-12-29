@@ -1,0 +1,24 @@
+#config_version=6
+
+# End of game match. Rules are in custom_code/match_mode.py, the look is in
+# slides/match.gd. Merges over MPF's own match mode, which starts it on
+# game_ending (after the last bonus) and holds attract back until it is done.
+mode:
+  code: custom_code.match_mode.MatchMode
+
+mode_settings:
+  spin_seconds: 5
+  result_seconds: 5
+
+slide_player:
+  match_spin: match
+
+# The number flip and lock sounds are played by slides/match.tscn, so they stay
+# in step with the digits. No match has no sound of its own.
+sound_player:
+  match_spin:
+    sfv_game_over:
+      bus: music
+  match_has_match:
+    match_win:    # starts with 0.25s of silence, so the last number locks in first
+      bus: voice_loud
