@@ -23,81 +23,61 @@ metadata/_custom_type_script = "uid://dru3usokwlhd3"
 
 [node name="Label3" type="Label" parent="." unique_id=206914568]
 layout_mode = 0
-offset_left = -34.0
-offset_top = 664.0
-offset_right = 1759.0
-offset_bottom = 941.0
+offset_top = 684.0
+offset_right = 1919.0
+offset_bottom = 961.0
 theme_override_constants/outline_size = 30
 theme_override_font_sizes/font_size = 60
 text = "Shoot Spinners to Slow Chun Li
 Right Ramp Collects Jackpot"
 horizontal_alignment = 1
 
-[node name="Label2" type="Label" parent="." unique_id=96281559]
-layout_mode = 0
-offset_left = 567.0
-offset_top = 844.0
-offset_right = 2290.0
-offset_bottom = 954.0
-theme_override_constants/outline_size = 30
-theme_override_font_sizes/font_size = 50
-text = "Jackpot Value: "
-
-[node name="MPFVariable" type="Label" parent="." unique_id=297892759]
-layout_mode = 0
-offset_left = 922.0
-offset_top = 835.0
-offset_right = 1551.0
-offset_bottom = 1067.0
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 30
-theme_override_font_sizes/font_size = 60
-text = "100,000"
-script = ExtResource("2_mq4q2")
-variable_name = "chunli_jackpot_value"
-comma_separate = true
-initialize_empty = false
-metadata/_custom_type_script = "uid://bfvhmv2eirpua"
-
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=684709676]
 position = Vector2(89, 70)
 scale = Vector2(0.3751627, 0.60717773)
 texture = ExtResource("3_cw10h")
 
-[node name="MPFVariable" type="Label" parent="Sprite2D" unique_id=2133110260]
-offset_left = 205.57727
-offset_top = -117.140305
-offset_right = 976.068
-offset_bottom = 74.859695
+[node name="Sprite2D3" type="Sprite2D" parent="." unique_id=1900796287]
+position = Vector2(1658.5313, 71)
+scale = Vector2(0.4668375, 0.60717773)
+texture = ExtResource("3_cw10h")
+
+[node name="Sprite2D2" type="Sprite2D" parent="." unique_id=397216328]
+position = Vector2(959.62494, 633.875)
+scale = Vector2(0.5867512, 0.58569336)
+texture = ExtResource("3_cw10h")
+
+[node name="Label4" type="Label" parent="." unique_id=253596799]
+layout_mode = 0
+offset_left = 14.0
+offset_top = 9.0
+offset_right = 523.1125
+offset_bottom = 174.0
+theme_override_constants/outline_size = 20
+theme_override_font_sizes/font_size = 70
+text = "Time: "
+
+[node name="MPFVariable2" type="Label" parent="." unique_id=2133110260]
+layout_mode = 0
+offset_left = 204.0
+offset_top = 10.0
+offset_right = 974.4907
+offset_bottom = 202.0
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 30
-theme_override_font_sizes/font_size = 140
+theme_override_constants/outline_size = 20
+theme_override_font_sizes/font_size = 70
 text = "1"
 script = ExtResource("2_mq4q2")
 variable_name = "chunli_fighter_time_left"
 initialize_empty = false
 metadata/_custom_type_script = "uid://bfvhmv2eirpua"
 
-[node name="Label3" type="Label" parent="Sprite2D" unique_id=253596799]
-offset_left = -140.93903
-offset_top = -105.61157
-offset_right = 368.17346
-offset_bottom = 59.388428
-theme_override_constants/outline_size = 30
-theme_override_font_sizes/font_size = 120
-text = "Time: "
-
-[node name="Sprite2D2" type="Sprite2D" parent="." unique_id=397216328]
-position = Vector2(869.62494, 586.875)
-scale = Vector2(0.5867512, 0.58569336)
-texture = ExtResource("3_cw10h")
-
 [node name="MPFProgress" type="ProgressBar" parent="." unique_id=1107421501]
 layout_mode = 0
-offset_left = 679.25
-offset_top = 545.75
-offset_right = 1167.25
-offset_bottom = 604.75
+offset_left = 769.25
+offset_top = 592.75
+offset_right = 1257.25
+offset_bottom = 651.75
 theme_override_styles/fill = SubResource("StyleBoxFlat_cw10h")
 step = 1.0
 value = 12.0
@@ -107,6 +87,33 @@ variable_name = "chun_speed"
 metadata/_custom_type_script = "uid://hxhsfa7gtrdy"
 
 [node name="ChunliSpinningBirdKick" parent="." unique_id=2025460015 instance=ExtResource("5_cw10h")]
-position = Vector2(607, 560)
+position = Vector2(697, 607)
 scale = Vector2(1, 1)
 frame_progress = 0.016991975
+
+[node name="Label2" type="Label" parent="." unique_id=96281559]
+layout_mode = 0
+offset_left = 1424.0
+offset_top = 23.0
+offset_right = 3147.0
+offset_bottom = 133.0
+theme_override_constants/outline_size = 20
+theme_override_font_sizes/font_size = 50
+text = "Jackpot:"
+
+[node name="MPFVariable" type="Label" parent="." unique_id=297892759]
+layout_mode = 0
+offset_left = 1618.0
+offset_top = 24.0
+offset_right = 1903.0
+offset_bottom = 256.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 20
+theme_override_font_sizes/font_size = 50
+text = "1,100,000"
+horizontal_alignment = 1
+script = ExtResource("2_mq4q2")
+variable_name = "chunli_jackpot_value"
+comma_separate = true
+initialize_empty = false
+metadata/_custom_type_script = "uid://bfvhmv2eirpua"
