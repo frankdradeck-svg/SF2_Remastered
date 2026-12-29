@@ -609,6 +609,14 @@ variable_player:
     fighter_mode_qualified:
       int: 1
       action: set
+  # Slings and pop bumper end in 1 so the last two digits of the score vary
+  # (used by the match at the end of the game).
+  s_left_sling_active:
+    score: 5001
+  s_right_sling_active:
+    score: 5001
+  s_pop_bumper_active:
+    score: 5001
   skillshot_hit_event:
     score: 5000000
     skillshot_running:
