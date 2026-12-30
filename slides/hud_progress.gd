@@ -4,8 +4,8 @@ extends MPFProgress
 
 ## The bar itself.
 @export var fill_color := Color("1f6fe0")
-## The empty part of the bar.
-@export var track_color := Color("1c1410")
+## The empty part of the bar. The last two digits are the opacity (80 = 50%).
+@export var track_color := Color("80808080")
 ## The section just gained, before the bar fills into it.
 @export var chunk_color := Color("f0202c")
 ## Pulses over a full bar.
