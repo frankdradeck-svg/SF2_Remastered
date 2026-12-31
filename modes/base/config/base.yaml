@@ -35,11 +35,6 @@ slide_player:
       priority: 300
     attract:
       action: remove
-  get_fighter_letter:
-    get_fighter_letter:
-      action: play
-      expire: 3s
-      priority: 10
 ball_saves:
   default:
     active_time: machine.diff_save_base

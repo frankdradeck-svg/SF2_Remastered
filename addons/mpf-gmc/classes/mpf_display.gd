@@ -125,7 +125,8 @@ func _update_stack(kwargs: Dictionary = {}) -> void:
 				# Non-current slides don't get transitions out, remove immediately
 				s.remove(false)
 			# If this is in the queue, remove it as well
-			if self._queue and s.key == self._queue[0].key:
+			# (compare the slide itself: the next entry may have the same name)
+			if self._queue and s == self._queue[0].get("slide"):
 				self._queue.pop_front()
 				var new_queue = self._process_queue()
 				# Restart this update with the new slide from the queue
@@ -197,6 +198,7 @@ func _process_queue():
 			self._queue.pop_front()
 		else:
 			self.process_slide(s["slide_name"], "play", s["settings"], s["context"], s["priority"], s["kwargs"])
+			s["slide"] = self.get_slide(s["key"])
 			return s
 
 func _on_clear(context_name: String) -> void:
@@ -205,6 +207,15 @@ func _on_clear(context_name: String) -> void:
 	self._queue = self._queue.filter(
 		func(queue_entry): return queue_entry.context != context_name
 	)
+	# Cancel the expire timers of the slides about to be cleared, so they can't
+	# be picked up by a new slide with the same name
+	for s in self._slide_stack:
+		if s.context == context_name and self._expirations.has(s.key):
+			var timer = self._expirations[s.key]
+			self._expirations.erase(s.key)
+			if is_instance_valid(timer):
+				timer.stop()
+				timer.queue_free()
 	# Filter all slides with the given context
 	self._slide_stack = self._slide_stack.filter(
 		func(slide): return slide.context != context_name
@@ -212,9 +223,7 @@ func _on_clear(context_name: String) -> void:
 	# If the queued item was removed, process the queue
 	if top_queued and top_queued.context == context_name:
 		self._process_queue()
-	# Otherwise, just refresh the stack
-	else:
-		self._update_stack()
+	self._update_stack()
 
 	# For the remaining slides, clear out any widgets from that context
 	for s in self._slide_stack:

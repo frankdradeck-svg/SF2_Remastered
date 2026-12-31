@@ -344,6 +344,7 @@ slide_player:
       action: remove
   get_fighter_letter:
     get_fighter_letter:
+      action: queue
       expire: 3s
       priority: 801
 

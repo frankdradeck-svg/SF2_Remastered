@@ -34,6 +34,8 @@ event_player:
 slide_player:
   random_shot_hit:
     random_shot_award:
+      action: queue
+      max_queue_time: 10s
       expire: 3s
       priority: 400
   random_shot_bank_collected:
