@@ -78,6 +78,7 @@ class LaneLights(CustomCode):
 
         # M. Bison counts sets instead of bonus X, and starts over each time.
         if self.bison:
+            self.machine.events.post("mbison_lane_hit")
             if all(self.lane_states):
                 self.machine.events.post("mbison_lanes_complete")
                 self._reset()

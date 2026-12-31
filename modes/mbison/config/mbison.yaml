@@ -73,6 +73,12 @@ sound_player:
     mbison_sf5_theme:
       bus: music_loud
       loops: -1
+  # A flashing lane went solid (custom_code/lane_lights.py). "replace" so every
+  # lane gets its callout, even when the last one is still talking.
+  mbison_lane_hit:
+    good_shot_randomizer:
+      action: replace
+      bus: voice_loud
   mbison_vuk_started:
     hurry:
       bus: voice_boost
