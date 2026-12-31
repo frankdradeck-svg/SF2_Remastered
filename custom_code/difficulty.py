@@ -47,7 +47,7 @@ PRESETS = {
     },
     NORMAL: {
         "save_base": 6,
-        "save_akuma_build": 25,
+        "save_akuma_build": 36,
         "save_chunli_fighter": 35,
         "save_akuma_mb_ms": 25000,
         "save_guile_mb_ms": 20000,

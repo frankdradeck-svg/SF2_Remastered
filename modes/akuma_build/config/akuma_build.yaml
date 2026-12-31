@@ -2,7 +2,7 @@
 
 mode:
   start_events: akuma_chosen
-  stop_events: ball_will_end, timer_akuma_timer_stopped
+  stop_events: ball_will_end, timer_akuma_timer_complete
   priority: 300
 
 show_player:
@@ -13,10 +13,12 @@ show_player:
       show_tokens:
         lights: led_dhalsim_defeat, led_dhalsim_double, led_dhalsim_flame
         color: white
+  # priority 10: the red all-insert pulses (akuma_build, akuma_build2) must not cover it
   ball_save_akuma_timer_start:
     flash_color:
       key: ball_save_akuma
       speed: 2
+      priority: 10
       show_tokens:
         lights: led_shoot_again
         color: red
@@ -24,10 +26,12 @@ show_player:
     flash_color:
       key: ball_save_akuma
       speed: 4
+      priority: 10
       show_tokens:
         lights: led_shoot_again
         color: red
-  ball_save_akuma_disabled:
+  # Light off when the grace period starts, so a drain while it flashes is always saved
+  ball_save_akuma_grace_period:
     ball_save_akuma: stop
   timer_akuma_timer_tick{device.timers.akuma_timer.ticks==20}:
     akuma_build2:
@@ -63,6 +67,8 @@ event_player:
         value: 16_000_000 + device.counters.akuma_build_hits.value * 250_000
   timer_akuma_intro_timer_stopped: fighter_eject
 
+# Ball save lasts the whole build: akuma_timer (46s) minus the 10s intro is the
+# 36s in custom_code/difficulty.py. Change them together.
 ball_saves:
   akuma:
     active_time: machine.diff_save_akuma_build

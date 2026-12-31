@@ -1,7 +1,8 @@
 #config_version=6
 
 mode:
-  start_events: timer_akuma_timer_stopped
+  # _complete, not _stopped: a ball ending during the build also stops the timer
+  start_events: timer_akuma_timer_complete
   stop_events: ball_will_end, multiball_akuma_mb_ended
   priority: 300
 
