@@ -145,4 +145,9 @@ func hit() -> void:
 
 func _on_animation_finished() -> void:
 	if smashed and animation == "barrel_smash":
+		# Deleting the barrel cuts its sounds off, so let them finish first.
+		hide()
+		for sound in [smash_sound, hit_sound]:
+			if sound.playing:
+				await sound.finished
 		queue_free()

@@ -21,25 +21,32 @@ variable_player:
   blanka_frenzy_complete:
     score: 100000000
 
+# Both clips are recorded about 9 dB hotter than the other sounds
 sound_player:
   mode_blanka_frenzy_started:
     blanka_electric:
       bus: effects
+      volume: -8 db
   spinner_loop_spinner_active:
     blanka_electric:
       bus: effects
+      volume: -8 db
   spinner_center_spinner_active:
     blanka_electric:
       bus: effects
+      volume: -8 db
   spinner_loop_spinner_inactive:
     blanka_wahoo:
       bus: voice
+      volume: -9 db
   spinner_center_spinner_inactive:
     blanka_wahoo:
       bus: voice
+      volume: -9 db
   blanka_frenzy_complete:
     blanka_wahoo:
       bus: voice
+      volume: -9 db
 
 show_player:
   # priority 100: above field (299), whose fight ready chase uses the same LEDs

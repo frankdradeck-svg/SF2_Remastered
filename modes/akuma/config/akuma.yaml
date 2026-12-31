@@ -22,6 +22,7 @@ sound_player:
   mode_akuma_started:
     akuma_theme:
       bus: music
+      volume: -5 db
       action: play
   akuma_jackpot_event:
     vo_jackpot:
