@@ -42,12 +42,15 @@ sound_player:
       bus: voice
 
 show_player:
+  # priority 100: above field (299), whose fight ready chase uses the same LEDs
   mode_blanka_frenzy_started:
     chase_dhalsim:
-      speed: 2
+      speed: 32
+      priority: 100
       loops: -1
     chase_loop:
-      speed: 2
+      speed: 32
+      priority: 100
       loops: -1
 
 slide_player:
