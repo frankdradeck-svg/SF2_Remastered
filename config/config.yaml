@@ -863,6 +863,12 @@ player_vars:
     initial_value: 10
   fighter_modes_played:
     initial_value: 0
+  akuma_fighter_played:
+    initial_value: 0
+  chunli_fighter_played:
+    initial_value: 0
+  mbison_fighter_played:
+    initial_value: 0
   random_shots_hit:
     initial_value: 0
   random_shot_value:

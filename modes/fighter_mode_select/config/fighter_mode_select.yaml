@@ -7,10 +7,12 @@ mode:
   code: mpf.modes.carousel.code.carousel.Carousel
 
 mode_settings:
+  # Each fighter mode can be picked once per game. The ">=3" part is a safety
+  # net: with an empty list the held ball would never be released.
   selectable_items:
-    - chunli
-    - mbison
-    - akuma
+    - chunli{current_player.chunli_fighter_played!=1 or current_player.fighter_modes_played>=3}
+    - mbison{current_player.mbison_fighter_played!=1 or current_player.fighter_modes_played>=3}
+    - akuma{current_player.akuma_fighter_played!=1 or current_player.fighter_modes_played>=3}
   next_item_events: s_right_flipper_inactive
   previous_item_events: s_left_flipper_inactive
   select_item_events: flipper_cancel, timer_fighter_select_timer_complete, s_action_inactive
