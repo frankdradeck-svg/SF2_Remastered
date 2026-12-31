@@ -201,6 +201,8 @@ show_player:
       show_tokens:
         lights: led_extra_ball
         color: red
+  # CAR chase only while the standups build, so it can't bleed into the lit shots
+  timer_car_intro_timer_complete:
     car_mb_idle:
       speed: 12
   multiball_car_mb_started:
@@ -220,6 +222,8 @@ show_player:
   multiball_car_mb_shoot_again_ended:
     ball_save2: stop
   timer_car_jackpot_timer_complete:
+    car_mb_idle:
+      speed: 12
     flash_color:
       speed: 6
       show_tokens:
@@ -229,6 +233,7 @@ show_player:
       show_tokens:
         lights: led_double
   timer_car_smash_timer_complete:
+    car_mb_idle: stop
     off:
       show_tokens:
         lights: led_extra_ball

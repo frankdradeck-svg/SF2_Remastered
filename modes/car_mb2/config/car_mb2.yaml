@@ -182,9 +182,6 @@ show_player:
       speed: 12
       loops: 5
       priority: 1
-  mode_car_mb2_started:
-    car_mb_idle:
-      speed: 12
   multiball_car_mb2_started:
     flash_color:
       key: ball_save2
@@ -201,8 +198,11 @@ show_player:
         color: red
   multiball_car_mb2_shoot_again_ended:
     ball_save2: stop
-  # Center standups flash only during the jackpot phase
+  # Center standups and the CAR chase run only during the jackpot phase, so
+  # the chase can't bleed into the lit build shot
   timer_car_junkyard_build_timer_complete:
+    car_mb_idle:
+      speed: 12
     flash_color:
       key: junkyard_standups
       speed: 6
@@ -211,6 +211,7 @@ show_player:
         color: red
   timer_car_junkyard_jackpot_timer_complete:
     junkyard_standups: stop
+    car_mb_idle: stop
   car_junkyard_shot_hit:
     car_mb_hit_single:
       speed: 6
