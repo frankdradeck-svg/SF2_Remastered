@@ -15,7 +15,7 @@ class OrbitShots(CustomCode):
     """
 
     # Both rollovers have to be hit within this long.
-    ORBIT_SECONDS = 1.0
+    ORBIT_SECONDS = 1.5
 
     # s_loop_switch was hit this recently when the left rollover was hit.
     LOOP_SECONDS = 1.0

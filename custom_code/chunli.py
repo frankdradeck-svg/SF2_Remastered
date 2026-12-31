@@ -74,6 +74,8 @@ class ChunLi(CustomCode):
         # Possible states:
         #
         #   idle
+        #   starting          (Tic is being reset, homing move not sent yet:
+        #                      the home switch is ignored)
         #   homing
         #   moving_50
         #   moving_back_20
@@ -230,7 +232,7 @@ class ChunLi(CustomCode):
         self.fighter_active = False
 
         # Already home and stopped, or field has already started homing her.
-        if self.state in ("idle", "homing"):
+        if self.state in ("idle", "starting", "homing"):
             return
 
         self.state = "homing"
@@ -364,7 +366,10 @@ class ChunLi(CustomCode):
             "ChunLi intro starting."
         )
 
-        self.state = "homing"
+        # Not "homing" yet. After the fighter mode she is still turning, and
+        # if she passed home before _start_homing ran, home() marked her as
+        # done and the homing move then ran with nothing left to stop it.
+        self.state = "starting"
         self.at_home = False
 
         # Reset the Tic.
@@ -386,6 +391,10 @@ class ChunLi(CustomCode):
         """
         Start continuous movement toward the physical home switch.
         """
+
+        # Something else took over the motor (or this is a second call).
+        if self.state != "starting":
+            return
 
         self._ticcmd(
             "--max-speed",
@@ -417,6 +426,9 @@ class ChunLi(CustomCode):
             "--velocity",
             str(self.HOME_SPEED)
         )
+
+        # From here on the home switch stops her.
+        self.state = "homing"
 
         self.log.info(
             "ChunLi homing motion started at %d.",
