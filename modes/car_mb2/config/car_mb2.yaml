@@ -18,7 +18,7 @@ event_player:
 sound_player:
   mode_car_mb2_started:
     car_mb3:
-      bus: music
+      bus: music_loud
   car_junkyard_shot_hit:
     good_shot_randomizer:
       bus: voice_loud

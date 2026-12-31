@@ -53,12 +53,12 @@ variable_player:
 sound_player:
   mode_bonus_stage_select_started:
     bonus_stage_select:
-      bus: music
+      bus: music_loud
     bonus_stage_start:
       bus: voice_boost
   bonus_stage_pick:
     bonus_stage_select:
-      bus: music
+      bus: music_loud
       action: stop
 
 slide_player:

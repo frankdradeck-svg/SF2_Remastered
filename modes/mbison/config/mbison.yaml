@@ -71,12 +71,22 @@ variable_player:
 sound_player:
   mode_mbison_started:
     mbison_sf5_theme:
-      bus: music
+      bus: music_loud
       loops: -1
+  mbison_vuk_started:
+    hurry:
+      bus: voice_boost
   mbison_jackpot:
     vo_jackpot:
       action: replace
       bus: voice_loud
+      # Music drops under the callout
+      ducking:
+        bus: music_loud
+        attack: 0.1s
+        attenuation: 0.7
+        release_point: 0.2s
+        release: 0.8s
 
 slide_player:
   mode_mbison_started:
@@ -137,8 +147,15 @@ show_player:
     chase_balrog: stop
     jackpot_default:
       speed: 6
-      priority: 10
+      priority: 60
       loops: 2
+    # Until the jackpot video ends
+    psycho_power:
+      speed: 12
+      priority: 50
+      loops: -1
+  mbison_base_started:
+    psycho_power: stop
   # Ball save
   multiball_mbison_mb_started:
     flash_color:

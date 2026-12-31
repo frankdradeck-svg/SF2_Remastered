@@ -25,7 +25,7 @@ event_player:
 sound_player:
   mode_barrel_started:
     barrel_music:
-      bus: music
+      bus: music_loud
   barrel_perfect:
     barrel_perfect:
       bus: voice_boost

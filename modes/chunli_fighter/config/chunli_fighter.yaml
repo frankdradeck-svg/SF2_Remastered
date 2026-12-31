@@ -78,7 +78,7 @@ variable_player:
 sound_player:
   mode_chunli_fighter_started:
     chunli_sf5_theme:
-      bus: music
+      bus: music_loud
       loops: -1
   s_chunli_entrance_active:
     chun_vfx:
