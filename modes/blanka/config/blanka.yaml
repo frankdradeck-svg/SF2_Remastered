@@ -392,6 +392,8 @@ timers:
     control_events:
       - action: restart
         event: blanka_losing
+      - action: stop
+        event: finishing_blanka
 #timer_finishing_mode_complete
 
 light_player:

@@ -392,6 +392,8 @@ timers:
     control_events:
       - action: restart
         event: ehonda_losing
+      - action: stop
+        event: finishing_ehonda
 #timer_finishing_mode_complete
 
 light_player:

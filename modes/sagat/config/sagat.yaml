@@ -392,6 +392,8 @@ timers:
     control_events:
       - action: restart
         event: sagat_losing
+      - action: stop
+        event: finishing_sagat
 #timer_finishing_mode_complete
 
 light_player:

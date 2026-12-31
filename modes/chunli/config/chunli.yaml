@@ -392,6 +392,8 @@ timers:
     control_events:
       - action: restart
         event: chunli_losing
+      - action: stop
+        event: finishing_chunli
 #timer_finishing_mode_complete
 
 light_player:

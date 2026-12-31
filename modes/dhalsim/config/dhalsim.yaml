@@ -392,6 +392,8 @@ timers:
     control_events:
       - action: restart
         event: dhalsim_losing
+      - action: stop
+        event: finishing_dhalsim
 #timer_finishing_mode_complete
 
 light_player:

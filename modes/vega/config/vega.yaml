@@ -388,6 +388,8 @@ timers:
     control_events:
       - action: restart
         event: vega_losing
+      - action: stop
+        event: finishing_vega
 #timer_finishing_mode_complete
 
 light_player:

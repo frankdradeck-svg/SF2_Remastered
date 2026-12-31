@@ -392,6 +392,8 @@ timers:
     control_events:
       - action: restart
         event: zangief_losing
+      - action: stop
+        event: finishing_zangief
 #timer_finishing_mode_complete
 
 light_player:

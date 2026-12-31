@@ -392,6 +392,8 @@ timers:
     control_events:
       - action: restart
         event: balrog_losing
+      - action: stop
+        event: finishing_balrog
 #timer_finishing_mode_complete
 
 light_player:
