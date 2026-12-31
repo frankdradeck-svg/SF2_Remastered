@@ -7,7 +7,7 @@ class OrbitShots(CustomCode):
     Events posted:
         shot_left_orbit     left rollover, then right rollover
         shot_right_orbit    right rollover, then left rollover
-        shot_loop           under the right ramp: s_loop_switch, then the
+        shot_loop           the Ryu/Ken loop shot: s_loop_switch, then the
                             left rollover
 
     Use these instead of the rollover switches for anything that scores.

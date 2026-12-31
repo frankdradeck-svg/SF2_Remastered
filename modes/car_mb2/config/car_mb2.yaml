@@ -212,14 +212,10 @@ show_player:
   timer_car_junkyard_jackpot_timer_complete:
     junkyard_standups: stop
   car_junkyard_shot_hit:
-    flash_color:
-      key: junkyard_shot_hit
+    car_mb_hit_single:
       speed: 6
       priority: 1
-      loops: 2
-      show_tokens:
-        lights: led_flasher_middle
-        color: white
+      loops: 1
   car_junkyard_jackpot:
     car_mb_hit_single:
       speed: 6
