@@ -79,11 +79,32 @@ sound_player:
     good_shot_randomizer:
       action: replace
       bus: voice_loud
+  # The lane that finishes a set gets this instead of a good shot
+  mbison_lanes_complete:
+    vo_JPisLit:
+      action: replace
+      bus: voice_loud
+      ducking:
+        bus: music_loud
+        attack: 0.1s
+        attenuation: 0.7
+        release_point: 0.2s
+        release: 0.8s
   mbison_vuk_started:
+    vo_superjackpotislit:
+      action: replace
+      bus: voice_loud
+      ducking:
+        bus: music_loud
+        attack: 0.1s
+        attenuation: 0.7
+        release_point: 0.2s
+        release: 0.8s
+  timer_mbison_vuk_timer_tick{ticks_remaining==5}:
     hurry:
       bus: voice_boost
   mbison_jackpot:
-    vo_jackpot:
+    vo_superjackpot:
       action: replace
       bus: voice_loud
       # Music drops under the callout
@@ -133,6 +154,12 @@ show_player:
       speed: 12
       loops: 5
       priority: 200
+  # Every completed set of lanes: the jackpot just went up
+  mbison_lanes_complete:
+    purple_flash:
+      speed: 10
+      priority: 40
+      loops: 0
   # Lit VUKs
   mbison_lit:
     chase_honda:

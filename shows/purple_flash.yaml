@@ -1,0 +1,23 @@
+#show_version=6
+# M. Bison: a set of lanes was completed. Two purple hits, then it fades out.
+- time: 0
+  duration: 2
+  lights:
+    led_all: '8000FF'
+    led_gi: '8000FF'
+    lanes: '8000FF'
+- duration: 2
+  lights:
+    led_all: '180030'
+    led_gi: '180030'
+    lanes: '180030'
+- duration: 2
+  lights:
+    led_all: 'FF00C8'
+    led_gi: '8000FF'
+    lanes: 'FF00C8'
+- duration: 4
+  lights:
+    led_all: '100020-f400ms'
+    led_gi: '100020-f400ms'
+    lanes: '100020-f400ms'
