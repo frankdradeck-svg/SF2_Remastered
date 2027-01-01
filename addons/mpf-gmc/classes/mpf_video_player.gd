@@ -40,9 +40,20 @@ enum EndBehavior {
 @warning_ignore("shadowed_global_identifier")
 var log: GMCLogger
 
+# SF Remastered change: see _hold_pool_videos in scripts/media.gd
+func open_stream() -> void:
+	if self.has_meta(&"held_stream") and not self.stream:
+		self.stream = self.get_meta(&"held_stream")
+
+func close_stream() -> void:
+	if self.has_meta(&"held_stream") and self.stream:
+		self.stream = null
+
 func _enter_tree() -> void:
 	if Engine.is_editor_hint():
 		return
+	if not self.get_parent() is MPFChildPool:
+		self.open_stream()
 	self.log = preload("res://addons/mpf-gmc/scripts/log.gd").new("VideoPlayer<%s>" % self.name)
 	if not self.is_visible_in_tree() and self.hide_behavior != HideBehavior.CONTINUE:
 		self.stop()

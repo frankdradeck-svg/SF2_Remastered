@@ -73,11 +73,43 @@ func _get_scene(scene_name: String, collection: Dictionary, preload_only: bool =
 	# If this is the first access, load the scene
 	if collection[scene_name] is String:
 		collection[scene_name] = load(collection[scene_name])
+		if collection[scene_name] is PackedScene:
+			self._hold_pool_videos(collection[scene_name])
 	if preload_only:
 		return
 	if collection == self.sounds:
 		return collection[scene_name]
 	return collection[scene_name].instantiate()
+
+# SF Remastered change (not in stock GMC): Godot opens every video in a scene when
+# the scene is created, about 20 ms and 30 MB each, even the hidden ones. In scenes
+# with an MPFChildPool, store the videos as metadata instead, so that each
+# MPFVideoPlayer opens its own only when it is chosen.
+func _hold_pool_videos(scene: PackedScene) -> void:
+	var state := scene.get_state()
+	var has_pool := false
+	for n in state.get_node_count():
+		var script: Script = null
+		var has_stream := false
+		for p in state.get_node_property_count(n):
+			match state.get_node_property_name(n, p):
+				&"script": script = state.get_node_property_value(n, p) as Script
+				&"stream": has_stream = true
+		if script == MPFChildPool:
+			has_pool = true
+		# Something else uses a stream (a sound, a plain video player): leave it all alone
+		if has_stream and script != MPFVideoPlayer:
+			return
+	if not has_pool:
+		return
+	var bundle: Dictionary = scene.get("_bundled")
+	var names: PackedStringArray = bundle["names"]
+	# The name can be listed once per node
+	for i in names.size():
+		if names[i] == "stream":
+			names[i] = "metadata/held_stream"
+	bundle["names"] = names
+	scene.set("_bundled", bundle)
 
 func traverse_tree_for(obj_type: String, acc: Dictionary, ext="tscn") -> void:
 	# Look for a specified content root

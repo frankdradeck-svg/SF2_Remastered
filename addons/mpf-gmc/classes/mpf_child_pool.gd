@@ -65,11 +65,16 @@ func _initialize() -> void:
 	self.log.info("Selected child %s to show.", child_to_show.name)
 	for c in self.get_children():
 		if c == child_to_show:
+			# SF Remastered change: open only the chosen video
+			if c is MPFVideoPlayer:
+				c.open_stream()
 			c.show()
 			if child_method and (call_child_method_in_editor or not Engine.is_editor_hint()):
 				c[child_method].call()
 		else:
 			c.hide()
+			if c is MPFVideoPlayer:
+				c.close_stream()
 
 func _find_next_child() -> Node:
 	if self.playback_method == PlaybackMethod.RANDOM:
