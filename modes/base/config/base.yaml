@@ -35,6 +35,15 @@ slide_player:
       priority: 300
     attract:
       action: remove
+  # Barrel stage: hide the HUD, bring it back when the stage ends
+  mode_barrel_started:
+    base:
+      action: remove
+  mode_barrel_stopped:
+    base:
+      action: play
+      priority: 300
+
 ball_saves:
   default:
     active_time: machine.diff_save_base
