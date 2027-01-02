@@ -40,7 +40,7 @@ PRESETS = {
         "start_combos": 2,               # of 5
         "start_blanka": 75,              # of 200
         "start_center_spinner": 10,      # of 30, also after every fight
-        "start_car_loop": 20,            # of 60, also after every bonus stage
+        "start_car_orbit": 1,            # of 3, also after every bonus stage
         "start_fighter_letters": 2,
         # Fights: center standups spot a power shot (custom_code/power_shots.py)
         "fight_spot": 1,
@@ -59,7 +59,7 @@ PRESETS = {
         "start_combos": 0,
         "start_blanka": 0,
         "start_center_spinner": 0,
-        "start_car_loop": 0,
+        "start_car_orbit": 0,
         "start_fighter_letters": 0,
         "fight_spot": 0,
     },
@@ -73,7 +73,7 @@ PLAYER_STARTS = {
     "combos_count": "start_combos",
     "blanka_spins": "start_blanka",
     "center_spinner_hits_count": "start_center_spinner",
-    "car_loop_spinner_hits_count": "start_car_loop",
+    "car_orbit_hits_count": "start_car_orbit",
     "fighter_letters": "start_fighter_letters",
 }
 

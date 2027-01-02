@@ -533,10 +533,22 @@ variable_player:
     fight_qualified:
       int: 1
       action: set
+  light_advance_car:
+    advance_car_lit:
+      int: 1
+      action: set
+  light_millions:
+    millions_lit:
+      int: 1
+      action: set
   car_mb_qualified_event:
     car_mb_qualified:
       int: 1
       action: set
+    advance_car_lit:
+      int: 0
+      action: set
+    cars_completed: 1
   guile_mb_qualified_event:
     guile_mb_qualified:
       int: 1
@@ -561,8 +573,8 @@ variable_player:
     pop_standups_hits_count:
       int: value
       action: set
-  logicblock_car_loop_spinner_hits_updated:
-    car_loop_spinner_hits_count:
+  logicblock_car_orbit_hits_updated:
+    car_orbit_hits_count:
       int: value
       action: set
   logicblock_super_meter_counter_updated:
@@ -683,16 +695,16 @@ counters:
     starting_count: 1
     direction: up
     persist_state: true
-  car_loop_spinner_hits:
-    # Spins during a bonus stage don't count, so field comes back at 0/60
-    count_events: s_loop_spinner_active{not mode.car_mb.active and not mode.car_mb2.active and not mode.barrel.active}
-    starting_count: machine.diff_start_car_loop
-    count_complete_value: 60
+  car_orbit_hits:
+    # Left orbits spell CAR, in field and only while advance car is lit
+    count_events: shot_left_orbit{current_player.advance_car_lit==1 and mode.field.active}
+    starting_count: machine.diff_start_car_orbit
+    count_complete_value: 3
     direction: up
     persist_state: true
     disable_on_complete: true
     events_when_complete: car_mb_qualified_event
-    # 3 = total number of bonus stages. After the last one the counter stays at 60/60.
+    # 3 = total number of bonus stages. After the last one the counter stays at 3/3.
     restart_events: mode_car_mb_started{current_player.bonus_stages_played<3}, mode_car_mb2_started{current_player.bonus_stages_played<3}, mode_barrel_started{current_player.bonus_stages_played<3}
     reset_on_complete: false
   super_meter_counter:

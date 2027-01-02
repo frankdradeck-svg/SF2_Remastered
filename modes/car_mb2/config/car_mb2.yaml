@@ -1,8 +1,8 @@
 #config_version=6
 
 # Car Multiball 2 (junkyard bonus stage). The right ramp stays up throughout.
-# Build phase:   hit the one lit random shot (custom_code/junkyard_shots.py).
-#                Each adds 7.5M to a 10M jackpot.
+# Build phase:   hit either of two lit random shots (custom_code/junkyard_shots.py).
+#                Each hit adds 7.5M to a 10M jackpot and lights two new shots.
 # Jackpot phase: every center standup hit scores the jackpot and damages the car.
 
 mode:
@@ -199,7 +199,7 @@ show_player:
   multiball_car_mb2_shoot_again_ended:
     ball_save2: stop
   # Center standups and the CAR chase run only during the jackpot phase, so
-  # the chase can't bleed into the lit build shot
+  # the chase can't bleed into the lit build shots
   timer_car_junkyard_build_timer_complete:
     car_mb_idle:
       speed: 12

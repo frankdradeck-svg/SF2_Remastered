@@ -2,7 +2,7 @@
 
 mode:
   start_events: mode_field_started{current_player.fights_completed==2 and current_player.ken_hurry_played!=1}, ken_hurry_test_event
-  stop_events: ball_will_end, chunli_started, vega_started, guile_mb_started, car_mb_started, car_mb2_started, barrel_started, blanka_started, zangief_started, dhalsim_started, balrog_started, sagat_started, ehonda_started, timer_ken_hurry_outro_timer_complete, timer_finishing_ken_timer_complete
+  stop_events: ball_will_end, chunli_started, vega_started, guile_mb_started, car_mb_started, car_mb2_started, barrel_started, blanka_started, zangief_started, dhalsim_started, balrog_started, sagat_started, ehonda_started, start_millions, timer_ken_hurry_outro_timer_complete, timer_finishing_ken_timer_complete
   priority: 200
 
 sound_player:
@@ -40,7 +40,10 @@ event_player:
         type: int
         value: 30_000_000 - ticks * 200_050
   # Left orbit collects, once (ken_hurry_lit goes to 0 on collect or fail).
-  shot_left_orbit{current_player.ken_hurry_lit==1 and current_player.ken_outro_timer_started!=1}: ken_hurry_collected
+  # .100 = before the CAR letter counts, so the hurry-up slide is queued first.
+  shot_left_orbit.100{current_player.ken_hurry_lit==1 and current_player.ken_outro_timer_started!=1}: ken_hurry_collected
+  # Lights Millions; the loop starts it (field.yaml).
+  ken_hurry_collected{current_player.millions_played!=1}: light_millions
   ken_hurry_collected: finishing_ken
 
 slide_player:
@@ -60,10 +63,8 @@ slide_player:
       priority: 101
     ken_hurry_main:
       action: remove
+  # hurry_up_complete is queued in field.yaml
   ken_hurry_collected:
-    hurry_up_complete:
-      expire: 5s
-      priority: 101
     ken_hurry_main:
       action: remove
 
@@ -107,6 +108,9 @@ variable_player:
       action: set
   ken_hurry_collected:
     score: 30_000_000 - device.timers.ken_hurry_timer.ticks * 200_050
+    ken_hurry_value:
+      int: 30_000_000 - device.timers.ken_hurry_timer.ticks * 200_050
+      action: set
     ken_hurry_lit:
       int: 0
       action: set

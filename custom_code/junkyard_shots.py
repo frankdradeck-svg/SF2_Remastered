@@ -4,17 +4,22 @@ from mpf.core.custom_code import CustomCode
 
 
 class JunkyardShots(CustomCode):
-    """Car Multiball 2 build phase: one random lit shot at a time.
+    """Car Multiball 2 build phase: two random lit shots at a time.
 
-    Posts car_junkyard_shot_hit each time the lit shot is collected, then
-    lights a different one, until the build timer runs out. The Chun-Li ramp
-    is left out because the right ramp stays up for the whole mode.
+    Posts car_junkyard_shot_hit when either lit shot is collected, then lights
+    two fresh ones, until the build timer runs out. Neither of the two that
+    were just lit can come straight back. The Chun-Li ramp is left out because
+    the right ramp stays up for the whole mode.
 
     The flashing lights reuse the power_shot_selected_* and
     power_shot_flash_stop_* shows that already live in global.yaml.
     """
 
     MODE = "car_mb2"
+
+    # How many shots are lit at once. At most 3: the next set can't repeat
+    # any of these, and there are 7 in the pool.
+    LIT_COUNT = 2
 
     SHOTS = {
         "s_left_vuk_active": "led_honda_double",
@@ -27,8 +32,8 @@ class JunkyardShots(CustomCode):
     }
 
     def on_load(self):
-        self.lit_shot = None
-        self.last_shot = None
+        self.lit_shots = []
+        self.last_shots = []
 
         add_handler = self.machine.events.add_handler
 
@@ -43,40 +48,43 @@ class JunkyardShots(CustomCode):
 
     def mode_started(self, **kwargs):
         # The intro ball is kicked out of the left VUK, so don't light that first.
-        self.lit_shot = None
-        self.last_shot = "s_left_vuk_active"
+        self.lit_shots = []
+        self.last_shots = ["s_left_vuk_active"]
 
     def build_start(self, **kwargs):
         if self.machine.modes[self.MODE].active:
-            self.light_new_shot()
+            self.light_new_shots()
 
     def build_stop(self, **kwargs):
-        self.unlight_shot()
+        self.unlight_shots()
 
     def shot_hit(self, shot, **kwargs):
-        if shot != self.lit_shot:
+        if shot not in self.lit_shots:
             return
 
         self.machine.events.post("car_junkyard_shot_hit")
-        self.light_new_shot()
+        self.light_new_shots()
 
-    def light_new_shot(self):
-        self.unlight_shot()
+    def light_new_shots(self):
+        self.unlight_shots()
 
-        # Never repeat the last shot.
-        self.lit_shot = random.choice(
-            [shot for shot in self.SHOTS if shot != self.last_shot]
+        # Never repeat either of the last two.
+        self.lit_shots = random.sample(
+            [shot for shot in self.SHOTS if shot not in self.last_shots],
+            self.LIT_COUNT
         )
 
-        light = self.SHOTS[self.lit_shot]
-        self.machine.events.post(f"power_shot_selected_{light}")
-        self.machine.log.info("Junkyard shot lit: %s -> %s", self.lit_shot, light)
+        for shot in self.lit_shots:
+            self.machine.events.post(f"power_shot_selected_{self.SHOTS[shot]}")
 
-    def unlight_shot(self):
-        if not self.lit_shot:
+        self.machine.log.info("Junkyard shots lit: %s", ", ".join(self.lit_shots))
+
+    def unlight_shots(self):
+        if not self.lit_shots:
             return
 
-        light = self.SHOTS[self.lit_shot]
-        self.machine.events.post(f"power_shot_flash_stop_{light}")
-        self.last_shot = self.lit_shot
-        self.lit_shot = None
+        for shot in self.lit_shots:
+            self.machine.events.post(f"power_shot_flash_stop_{self.SHOTS[shot]}")
+
+        self.last_shots = self.lit_shots
+        self.lit_shots = []

@@ -30,7 +30,7 @@ offset_right = 2062.0
 offset_bottom = 493.0
 theme_override_constants/outline_size = 14
 theme_override_font_sizes/font_size = 80
-text = "Shoot the Right Scoop!"
+text = "Shoot the Left Orbit!"
 
 [node name="MPFVariable" type="Label" parent="." unique_id=1101555038]
 layout_mode = 0

@@ -287,6 +287,24 @@ variable_player:
     ramp_skillshot_running:
       int: 0
       action: set
+  # Won fights only (the 8 fighters). fights_completed also counts Guile
+  # multiball and Millions.
+  finishing_vega:
+    fights_won: 1
+  finishing_chunli:
+    fights_won: 1
+  finishing_ehonda:
+    fights_won: 1
+  finishing_zangief:
+    fights_won: 1
+  finishing_sagat:
+    fights_won: 1
+  finishing_dhalsim:
+    fights_won: 1
+  finishing_balrog:
+    fights_won: 1
+  finishing_blanka:
+    fights_won: 1
   timer_finishing_vega_timer_complete:
     fights_completed: 1
   timer_finishing_chunli_timer_complete:

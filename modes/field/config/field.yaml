@@ -2,7 +2,7 @@
 
 mode:
   start_events: timer_blanka_losing_timer_complete, timer_sagat_losing_timer_complete, timer_ehonda_losing_timer_complete, timer_vega_losing_timer_complete, timer_chunli_losing_timer_complete, timer_balrog_losing_timer_complete, timer_zangief_losing_timer_complete, timer_dhalsim_losing_timer_complete, timer_cammy_combos_outro_timer_complete, multiball_millions_mb_ended, multiball_akuma_mb_ended, multiball_mbison_mb_ended, timer_chunli_fighter_timer_complete, ball_starting, timer_finishing_vega_timer_complete, timer_finishing_chunli_timer_complete, mode_guile_mb_stopped, multiball_car_mb_ended, multiball_car_mb2_ended, timer_barrel_outro_timer_complete, timer_finishing_blanka_timer_complete, timer_finishing_ehonda_timer_complete, timer_finishing_sagat_timer_complete, timer_finishing_dhalsim_timer_complete, timer_finishing_balrog_timer_complete, timer_finishing_zangief_timer_complete
-  stop_events: timer_finishing_ken_timer_complete{current_player.millions_played!=1}, ball_will_end, cammy_combos_started, choose_fighter_mode, chunli_started, vega_started, guile_mb_started, choose_bonus_stage, car_mb_started, car_mb2_started, barrel_started, blanka_started, zangief_started, dhalsim_started, balrog_started, sagat_started, ehonda_started
+  stop_events: start_millions, ball_will_end, cammy_combos_started, choose_fighter_mode, chunli_started, vega_started, guile_mb_started, choose_bonus_stage, car_mb_started, car_mb2_started, barrel_started, blanka_started, zangief_started, dhalsim_started, balrog_started, sagat_started, ehonda_started
   priority: 299
 
 sound_player:
@@ -141,16 +141,29 @@ slide_player:
     ehonda_videos:
       expire: 3s
       priority: 101
-  s_loop_spinner_active{device.counters.car_loop_spinner_hits.value==19}:
-    c_ar:
+  # One left orbit can collect the Ken hurry-up and a CAR letter, so these
+  # queue: hurry-up first, then CAR. The hurry-up slide is here and not in
+  # ken_hurry.yaml because that mode ends 3s after the collect, which would
+  # drop the slide if it was still waiting.
+  ken_hurry_collected:
+    hurry_up_complete:
+      action: queue
       expire: 3s
       priority: 103
-  s_loop_spinner_active{device.counters.car_loop_spinner_hits.value==39}:
+  # Advance car: posted after the left orbit is counted, so the first is 1.
+  logicblock_car_orbit_hits_hit{count==1}:
+    c_ar:
+      action: queue
+      expire: 3s
+      priority: 103
+  logicblock_car_orbit_hits_hit{count==2}:
     ca_r:
+      action: queue
       expire: 3s 
       priority: 103
-  s_loop_spinner_active{device.counters.car_loop_spinner_hits.value==59}:
+  logicblock_car_orbit_hits_hit{count==3}:
     car_complete:
+      action: queue
       expire: 3s 
       priority: 103
   fight_qualified_event:
@@ -326,14 +339,93 @@ light_player:
   mode_field_started{current_player.guile_mb_qualified==0}:
     led_guile_advance:
       color: orange
-  ball_started{current_player.car_mb_qualified!=1}:
+  # CAR is complete: solid until the bonus stage is played. While the letters
+  # are being collected it flashes instead (car_flash in show_player).
+  mode_field_started{current_player.car_mb_qualified==1}:
     led_blanka_car: 
       color: orange
-  mode_field_started{current_player.car_mb_qualified!=1}:
+  car_mb_qualified_event:
     led_blanka_car: 
       color: orange
 
 show_player:
+  # Advance car is lit: flashes faster with each letter collected.
+  # Speed 1 = no letters, 3 = C, 6 = CA.
+  mode_field_started{current_player.advance_car_lit==1 and current_player.car_orbit_hits_count==0}:
+    flash_color:
+      key: car_flash
+      speed: 1
+      show_tokens:
+        lights: led_blanka_car
+        color: orange
+  light_advance_car{current_player.car_orbit_hits_count==0}:
+    flash_color:
+      key: car_flash
+      speed: 1
+      show_tokens:
+        lights: led_blanka_car
+        color: orange
+  mode_field_started{current_player.advance_car_lit==1 and current_player.car_orbit_hits_count==1}:
+    flash_color:
+      key: car_flash
+      speed: 3
+      show_tokens:
+        lights: led_blanka_car
+        color: orange
+  light_advance_car{current_player.car_orbit_hits_count==1}:
+    flash_color:
+      key: car_flash
+      speed: 3
+      show_tokens:
+        lights: led_blanka_car
+        color: orange
+  logicblock_car_orbit_hits_hit{count==1}:
+    flash_color:
+      key: car_flash
+      speed: 3
+      show_tokens:
+        lights: led_blanka_car
+        color: orange
+  mode_field_started{current_player.advance_car_lit==1 and current_player.car_orbit_hits_count==2}:
+    flash_color:
+      key: car_flash
+      speed: 6
+      show_tokens:
+        lights: led_blanka_car
+        color: orange
+  light_advance_car{current_player.car_orbit_hits_count==2}:
+    flash_color:
+      key: car_flash
+      speed: 6
+      show_tokens:
+        lights: led_blanka_car
+        color: orange
+  logicblock_car_orbit_hits_hit{count==2}:
+    flash_color:
+      key: car_flash
+      speed: 6
+      show_tokens:
+        lights: led_blanka_car
+        color: orange
+  car_mb_qualified_event:
+    flash_color:
+      key: car_flash
+      action: stop
+  # Millions is lit: shoot the loop to start it.
+  mode_field_started{current_player.millions_lit==1}:
+    flash_color:
+      key: millions_lit_flash
+      speed: 4
+      show_tokens:
+        lights: led_ryu_millions
+        color: white
+  light_millions:
+    flash_color:
+      key: millions_lit_flash
+      speed: 4
+      show_tokens:
+        lights: led_ryu_millions
+        color: white
   ball_started{current_player.blanka_frenzy_qualified==1 or current_player.cammy_combos_qualified==1}:
     chase_balrog:
       speed: 32
@@ -407,6 +499,15 @@ show_player:
 
 
 event_player:
+  # Advance car is lit after 1, 3 and 5 won fights, once for each of the three
+  # bonus stages. If the last one isn't finished yet, the next one waits and
+  # lights when field comes back after that bonus stage.
+  mode_field_started{current_player.advance_car_lit!=1 and current_player.car_mb_qualified!=1 and current_player.cars_completed<3 and current_player.fights_won>=current_player.cars_completed*2+1}: light_advance_car
+  # Millions is lit by the Ken hurry-up (ken_hurry.yaml), or here after 4 won
+  # fights if it hasn't been lit or played yet.
+  mode_field_started{current_player.fights_won>=4 and current_player.millions_lit!=1 and current_player.millions_played!=1}: light_millions
+  # The loop is a Blanka Frenzy shot, so a lit Millions waits for Frenzy to end.
+  shot_loop{current_player.millions_lit==1 and not mode.blanka_frenzy.active}: start_millions
   get_fighter_letter{current_player.fighter_letters==6 or current_player.fighter_letters==13 or current_player.fighter_letters==20}: get_fighter_letter_field
   s_left_ramp_rollover_active{current_player.fight_qualified==1 and current_player.fighter_mode_qualified!=1 and current_player.car_mb_qualified!=1}: choose_fight
   s_left_ramp_rollover_active{current_player.fight_qualified==1 and current_player.fighter_mode_qualified!=1 and current_player.car_mb_qualified==1}: choose_bonus_stage

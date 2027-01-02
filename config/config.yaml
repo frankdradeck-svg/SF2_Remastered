@@ -763,9 +763,21 @@ player_vars:
     initial_value: 0
   guile_hits_count:
     initial_value: 0
-  car_loop_spinner_hits_count:
+  car_orbit_hits_count:
+    initial_value: 0
+  advance_car_lit:
+    initial_value: 0
+  cars_completed:
+    initial_value: 0
+  fights_won:
+    initial_value: 0
+  millions_lit:
+    initial_value: 0
+  millions_played:
     initial_value: 0
   ken_hurry_lit:
+    initial_value: 0
+  ken_hurry_value:
     initial_value: 0
   millions_x:
     initial_value: 1
