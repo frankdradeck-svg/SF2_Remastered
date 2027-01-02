@@ -206,6 +206,65 @@ show_player:
         lights: led_guile_double
         color: orange
 
+  # The one shot of each set that also fills the super meter: same lamp and key,
+  # five times as fast (custom_code/power_shots.py)
+  power_shot_selected_fast_led_honda_double:
+    flash_color:
+      key: power_shot_honda
+      speed: 10
+      show_tokens:
+        lights: led_honda_double
+        color: orange
+  power_shot_selected_fast_led_balrog_double:
+    flash_color:
+      key: power_shot_balrog
+      speed: 10
+      show_tokens:
+        lights: led_balrog_double
+        color: orange
+  power_shot_selected_fast_led_chunli_double:
+    flash_color:
+      key: power_shot_chunli
+      speed: 10
+      show_tokens:
+        lights: led_chunli_double
+        color: orange
+  power_shot_selected_fast_led_blanka_double:
+    flash_color:
+      key: power_shot_blanka
+      speed: 10
+      show_tokens:
+        lights: led_blanka_double
+        color: orange
+  power_shot_selected_fast_led_dhalsim_double:
+    flash_color:
+      key: power_shot_dhalsim
+      speed: 10
+      show_tokens:
+        lights: led_dhalsim_double
+        color: orange
+  power_shot_selected_fast_led_zangief_double:
+    flash_color:
+      key: power_shot_zangief
+      speed: 10
+      show_tokens:
+        lights: led_zangief_double
+        color: orange
+  power_shot_selected_fast_led_guile_double:
+    flash_color:
+      key: power_shot_guile
+      speed: 10
+      show_tokens:
+        lights: led_guile_double
+        color: orange
+  power_shot_selected_fast_led_ryu_double:
+    flash_color:
+      key: power_shot_ryu
+      speed: 10
+      show_tokens:
+        lights: led_ryu_double
+        color: orange
+
   # Stop each flash independently
   power_shot_flash_stop_led_honda_double:
     power_shot_honda: stop
@@ -362,7 +421,7 @@ slide_player:
     super_meter:
       action: play
       priority: 100
-  mode_global_started{super_meter_qualified==1}:
+  mode_global_started{current_player.super_meter_qualified==1}:
     super_meter_2:
       action: play
       priority: 100
@@ -371,6 +430,9 @@ slide_player:
       action: play
       priority: 100
   timer_super_meter_timer_started:
+    super_meter_2:
+      action: remove
+  super_meter_unqualified:
     super_meter_2:
       action: remove
   # Over the fight, its health bars and the HUD. Fades out by itself (removed
@@ -633,6 +695,10 @@ variable_player:
     super_meter_qualified:
       int: 0
       action: set
+  super_meter_unqualified:
+    super_meter_qualified:
+      int: 0
+      action: set
   timer_super_meter_timer_started:
     super_meter_qualified:
       int: 0
@@ -757,7 +823,7 @@ counters:
     reset_on_complete: false
   super_meter_counter:
     count_events: s_pop_bumper_active{device.counters.super_meter_counter.value<20 and current_player.super_meter_running!=1}, s_pop_standup_3_active{device.counters.super_meter_counter.value<20 and current_player.super_meter_running!=1}, s_pop_standup_2_active{device.counters.super_meter_counter.value<20 and current_player.super_meter_running!=1}, s_pop_standup_1_active{device.counters.super_meter_counter.value<20 and current_player.super_meter_running!=1}
-    starting_count: 0
+    starting_count: 20
     direction: up
     persist_state: true
     count_complete_value: 20

@@ -105,7 +105,7 @@ class Parry(CustomCode):
         fight = self._close()
         self.parry_fight = fight
         self.machine.log.info("PARRY: %s", fight)
-        self._meter.reset()
+        self.machine.events.post("super_meter_empty")
         self.machine.events.post(f"parry_started_{fight}")
         self.machine.events.post("parry_started", fight=fight)
         self.delay.reset(name="voice", ms=self.VOICE_MS,
@@ -138,6 +138,4 @@ class Parry(CustomCode):
 
     def _test_meter(self, **kwargs):
         # Key O on a keyboard (gmc.cfg): fill the super meter
-        if self.machine.game and self._meter.value < self.METER_FULL:
-            self._meter.value = self.METER_FULL - 1
-            self._meter.count()
+        self.machine.events.post("super_meter_fill")

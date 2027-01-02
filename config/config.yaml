@@ -65,6 +65,7 @@ custom_code:
   - custom_code.mbison.MBison
   - custom_code.orbit_shots.OrbitShots
   - custom_code.parry.Parry
+  - custom_code.super_meter.SuperMeter
   - custom_code.random_shot.RandomShot
   - custom_code.difficulty.Difficulty
   - custom_code.service_buttons.ServiceButtons
@@ -788,8 +789,12 @@ player_vars:
     initial_value: 0
   center_spinner_hits_count:
     initial_value: 0
+  # Every game starts with a full super meter (see also starting_count of
+  # super_meter_counter in global.yaml)
   super_meter:
-    initial_value: 0
+    initial_value: 20
+  super_meter_qualified:
+    initial_value: 1
   guile_mb_played:
     initial_value: 0
   car_mb_played:

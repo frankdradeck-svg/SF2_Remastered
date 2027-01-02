@@ -5,6 +5,19 @@ from mpf.core.custom_code import CustomCode
 
 
 class PowerShots(CustomCode):
+    """The lit shots of a fight.
+
+    Three random shots flash. Hitting any of them is an attack and lights three
+    new ones; the shot just hit is left out of that next set only. After the
+    second attack the final shot (left ramp) is lit.
+
+    One shot of every set flashes fast. Hitting that one also fills the super
+    meter. It is self.fast_shot, and the log names it ("FAST").
+    """
+
+    # Shots lit at a time, and attacks needed before the final shot
+    SHOTS_LIT = 3
+    HITS_NEEDED = 2
 
     POWER_SHOTS = [
         ("s_left_vuk_active", "led_honda_double"),
@@ -48,6 +61,7 @@ class PowerShots(CustomCode):
     def on_load(self):
         self.active_fight = None
         self.active_targets = {}
+        self.fast_shot = None
         self.power_hits = 0
         self.fight_started_at = 0
         self.spot_available = False
@@ -87,34 +101,29 @@ class PowerShots(CustomCode):
         if self.spot_available:
             self._spot_light(True)
 
-        # Randomly select three unique shot/light pairs.
-        selected = random.sample(self.POWER_SHOTS, 3)
+        self._light_shots()
 
-        self.active_targets = {
-            switch: light
-            for switch, light in selected
-        }
+    def _light_shots(self, leave_out=None):
+        # Light a new random set. leave_out is the switch of the shot just hit.
+        pool = [(switch, light) for switch, light in self.POWER_SHOTS
+                if switch != leave_out]
+        selected = random.sample(pool, self.SHOTS_LIT)
+        self.active_targets = dict(selected)
+        self.fast_shot = random.choice(selected)[0]
+
+        for switch, light in selected:
+            fast = "fast_" if switch == self.fast_shot else ""
+            self.machine.events.post(f"power_shot_selected_{fast}{light}")
 
         self.machine.log.info(
             "Power shots for %s: %s",
-            fight,
+            self.active_fight,
             ", ".join(
                 f"{switch} -> {light}"
+                + (" (FAST)" if switch == self.fast_shot else "")
                 for switch, light in selected
             )
         )
-
-        # Start a separate flash show for each selected light.
-        for switch, light in selected:
-            self.machine.events.post(
-                f"power_shot_selected_{light}"
-            )
-
-            self.machine.log.info(
-                "Started power-shot flash: %s -> %s",
-                switch,
-                light
-            )
 
     def power_shot_hit(self, switch, **kwargs):
         # Ignore hits when no fight is active.
@@ -133,8 +142,8 @@ class PowerShots(CustomCode):
             )
             return
 
-        # Only the first two randomized targets count.
-        if self.power_hits >= 2:
+        # Only the first two attacks are randomized shots.
+        if self.power_hits >= self.HITS_NEEDED:
             return
 
         # Ignore switches that weren't selected for this fight.
@@ -151,7 +160,7 @@ class PowerShots(CustomCode):
         if time.monotonic() - self.fight_started_at < self.HIT_PROTECTION_SECONDS:
             return
 
-        if self.power_hits >= 2 or not self.active_targets:
+        if self.power_hits >= self.HITS_NEEDED or not self.active_targets:
             return
 
         switch = random.choice(list(self.active_targets))
@@ -175,13 +184,14 @@ class PowerShots(CustomCode):
     def _collect(self, switch):
         # Remove the target immediately to prevent duplicate hits.
         light = self.active_targets.pop(switch)
+        fast = switch == self.fast_shot
+        self.fast_shot = None
 
         self.power_hits += 1
 
-        # Stop flashing this specific light.
-        self.machine.events.post(
-            f"power_shot_flash_stop_{light}"
-        )
+        # Stop all three flashes: this set is over.
+        for old_light in [light, *self.active_targets.values()]:
+            self.machine.events.post(f"power_shot_flash_stop_{old_light}")
 
         # Preserve the existing fight progression.
         self.machine.events.post("power_move_event")
@@ -194,30 +204,33 @@ class PowerShots(CustomCode):
             fight=self.active_fight
         )
 
-        # After two valid hits, stop any unused selected flashes.
-        if self.power_hits == 2:
-            for remaining_light in self.active_targets.values():
-                self.machine.events.post(
-                    f"power_shot_flash_stop_{remaining_light}"
-                )
+        if fast:
+            self.machine.log.info("Fast power shot hit: super meter filled")
+            self.machine.events.post("super_meter_fill")
 
-                self.machine.events.post(
-                    "power_shot_light_off",
-                    light=remaining_light
-                )
+        if self.power_hits < self.HITS_NEEDED:
+            self._light_shots(leave_out=switch)
+            return
 
+        # Last randomized attack: the unused shots go dark.
+        for remaining_light in self.active_targets.values():
             self.machine.events.post(
-                "power_shots_complete",
-                fight=self.active_fight
+                "power_shot_light_off",
+                light=remaining_light
             )
 
-            # No further randomized shots count in this fight.
-            self.active_targets.clear()
+        self.machine.events.post(
+            "power_shots_complete",
+            fight=self.active_fight
+        )
 
-            # Final shot is lit: no more spotting.
-            if self.spot_available:
-                self.spot_available = False
-                self._spot_light(False)
+        # No further randomized shots count in this fight.
+        self.active_targets.clear()
+
+        # Final shot is lit: no more spotting.
+        if self.spot_available:
+            self.spot_available = False
+            self._spot_light(False)
 
     def fight_stopped(self, fight, **kwargs):
         # Clear state only when the active fight stops.
@@ -232,5 +245,6 @@ class PowerShots(CustomCode):
             self.spot_available = False
             self._spot_light(False)
             self.active_targets.clear()
+            self.fast_shot = None
             self.power_hits = 0
             self.fight_started_at = 0
