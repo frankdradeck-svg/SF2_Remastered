@@ -49,6 +49,8 @@ slide_player:
       transition:
         type: fade
         duration: 5s
+    balrog_parry_return:
+      action: remove
     balrog_attack_2:
       action: remove
       transition:
@@ -111,6 +113,8 @@ slide_player:
       transition:
         type: fade
         duration: 5s
+    balrog_parry_return:
+      action: remove
     balrog_attack_2:
       action: remove
       transition:
@@ -135,11 +139,8 @@ slide_player:
       action: play
       expire: 10s
   timer_balrog_fight_timer_complete{device.counters.balrog_damage.value==0}:
-    health_Left_full:
+    balrog_parry_return:
       action: remove
-      transition:
-        type: fade
-        duration: 3s
     balrog:
       action: remove
       transition:
@@ -172,9 +173,23 @@ slide_player:
         duration: 5s
     balrog_attack_1:
       action: play
+  # First attack lands. Right away if it can't be parried, otherwise when the
+  # parry window closes (custom_code/parry.py).
+  parry_damage_balrog:
+    health_Left_full:
+      action: remove
+      transition:
+        type: fade
+        duration: 3s
     health_Left_1hit:
       action: play
       priority: 4
+  parry_started_balrog:
+    balrog_attack_1:
+      action: remove
+  parry_return_balrog:
+    balrog_parry_return:
+      action: play
   timer_balrog_fight_timer_complete{device.counters.balrog_damage.value==1}:
     health_Left_1hit:
       action: remove
@@ -191,6 +206,8 @@ slide_player:
       transition:
         type: fade
         duration: 5s
+    balrog_parry_return:
+      action: remove
     balrog_ryu_attack_1:
       action: remove
       transition:
@@ -232,6 +249,8 @@ slide_player:
       transition:
         type: fade
         duration: 5s
+    balrog_parry_return:
+      action: remove
     balrog_attack_2:
       action: remove
       transition:
@@ -277,6 +296,8 @@ slide_player:
       transition:
         type: fade
         duration: 5s
+    balrog_parry_return:
+      action: remove
     balrog_attack_2:
       action: remove
       transition:
@@ -451,3 +472,7 @@ counters:
     persist_state: false
     reset_on_complete: false
     restart_events: mode_balrog_started
+    control_events:
+      - event: parry_started_balrog
+        action: subtract
+        value: 1

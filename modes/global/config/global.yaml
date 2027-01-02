@@ -9,6 +9,21 @@ sound_player:
   valid_action_button:
     standup:
       bus: effects_loud
+  # Perfect parry (custom_code/parry.py)
+  parry_started:
+    parry_sfx:
+      bus: effects
+      ducking:
+        bus: music_loud
+        attack: 0.1s
+        attenuation: 0.7
+        release_point: 0.3s
+        release: 0.8s
+  parry_voice:
+    parry_vfx:
+      bus: voice_loud
+      volume: 3 db
+      action: replace
   lane_lights_complete:
     vo_bonusx:
       bus: voice
@@ -99,6 +114,22 @@ show_player:
       speed: 6
       loops: -1
 
+  # Perfect parry: button cue while the window is open, then the blue show
+  parry_window_opened:
+    flash_color:
+      key: parry_button
+      speed: 12
+      priority: 200
+      show_tokens:
+        lights: led_action
+        color: blue
+  parry_window_closed:
+    parry_button: stop
+  parry_started:
+    parry:
+      speed: 15
+      priority: 300
+      loops: 0
   s_left_vuk_active{not mode.mbison.active}:
     left_vuk_alert:
       speed: 12
@@ -342,6 +373,17 @@ slide_player:
   timer_super_meter_timer_started:
     super_meter_2:
       action: remove
+  # Over the fight, its health bars and the HUD. Fades out by itself (removed
+  # animation in parry.tscn).
+  parry_started:
+    parry:
+      action: play
+      priority: 600
+    super_meter_2:
+      action: remove
+  parry_ended:
+    parry:
+      action: remove
   get_fighter_letter:
     get_fighter_letter:
       action: queue
@@ -584,6 +626,12 @@ variable_player:
   super_meter_qualified_event:
     super_meter_qualified:
       int: 1
+      action: set
+  # A parry uses the whole super meter
+  parry_started:
+    score: 5000000
+    super_meter_qualified:
+      int: 0
       action: set
   timer_super_meter_timer_started:
     super_meter_qualified:
