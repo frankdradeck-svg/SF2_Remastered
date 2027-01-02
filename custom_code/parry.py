@@ -6,7 +6,8 @@ damage, 5M, and the whole super meter is used. The fight timer is not touched.
 
 Posts:
   parry_window_opened / parry_window_closed   action button flash (global.yaml)
-  parry_damage_<fight>      the attack lands: show the smaller health bar
+  parry_damage_<fight>      first attack lands: show the smaller health bar
+  parry_damage_<fight>_2    second attack lands
   parry_started             slide, sound, lights, score (global.yaml)
   parry_started_<fight>     takes the damage back, removes the attack slide
   parry_voice               random voice, once the text has landed
@@ -20,11 +21,17 @@ from mpf.core.delays import DelayManager
 class Parry(CustomCode):
 
     # Fights with a parry, and how long the window stays open (ms) from the
-    # start of the attack. Only the first attack (no damage yet) can be parried.
-    # To add a fight, its mode config needs the same parry_* entries as Balrog.
+    # start of the attack. Both attacks can be parried; the third one is the KO.
+    # Both come back to the same clip, assets/<fight>_parry_return.ogv.
     FIGHTS = {
-        "balrog": 3000,
-        "zangief": 3000,
+        "vega": 2000,
+        "chunli": 2000,
+        "blanka": 2000,
+        "zangief": 2000,
+        "balrog": 2000,
+        "ehonda": 2000,
+        "sagat": 2000,
+        "dhalsim": 2000,
     }
 
     METER_FULL = 20
@@ -37,6 +44,7 @@ class Parry(CustomCode):
     def on_load(self):
         self.delay = DelayManager(self.machine)
         self.window_fight = None    # fight whose window is open
+        self.damage_event = None    # posted if that attack isn't parried
         self.parry_fight = None     # fight whose parry is playing
 
         add = self.machine.events.add_handler
@@ -65,15 +73,18 @@ class Parry(CustomCode):
                     and player["super_meter_running"] != 1)
 
     def _attack(self, fight, **kwargs):
-        if self.machine.counters[f"{fight}_damage"].value != 0:
+        # Before this attack is counted: 0 = first attack, 1 = second, 2 = KO
+        damage = self.machine.counters[f"{fight}_damage"].value
+        if damage > 1:
             return
+        self.damage_event = f"parry_damage_{fight}" + ("_2" if damage else "")
         if self._meter_full() and self.machine.counters[f"{fight}_hits"].value < 3:
             self.window_fight = fight
             self.machine.events.post("parry_window_opened", fight=fight)
             self.delay.reset(name="window", ms=self.FIGHTS[fight],
                              callback=self._close_and_damage)
         else:
-            self.machine.events.post(f"parry_damage_{fight}")
+            self.machine.events.post(self.damage_event)
 
     def _close(self):
         fight, self.window_fight = self.window_fight, None
@@ -86,7 +97,7 @@ class Parry(CustomCode):
         # No parry: the health bar drops now
         fight = self._close()
         if fight:
-            self.machine.events.post(f"parry_damage_{fight}")
+            self.machine.events.post(self.damage_event)
 
     def _button(self, **kwargs):
         if not self.window_fight or not self._meter_full():

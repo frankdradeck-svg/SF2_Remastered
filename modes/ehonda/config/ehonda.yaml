@@ -49,6 +49,8 @@ slide_player:
       transition:
         type: fade
         duration: 5s
+    ehonda_parry_return:
+      action: remove
     ehonda_attack_2:
       action: remove
       transition:
@@ -111,6 +113,8 @@ slide_player:
       transition:
         type: fade
         duration: 5s
+    ehonda_parry_return:
+      action: remove
     ehonda_attack_2:
       action: remove
       transition:
@@ -135,21 +139,72 @@ slide_player:
       action: play
       expire: 10s
   timer_ehonda_fight_timer_complete{device.counters.ehonda_damage.value==0}:
+    ehonda_parry_return:
+      action: remove
+    ehonda:
+      action: remove
+      transition:
+        type: fade
+        duration: 5s
+    ehonda_attack_2:
+      action: remove
+      transition:
+        type: fade
+        duration: 5s
+    ehonda_ryu_attack_1:
+      action: remove
+      transition:
+        type: fade
+        duration: 5s
+    ehonda_ryu_attack_2:
+      action: remove
+      transition:
+        type: fade
+        duration: 5s
+    ehonda_ko:
+      action: remove
+      transition:
+        type: fade
+        duration: 5s
+    ehonda_ko_loss:
+      action: remove
+      transition:
+        type: fade
+        duration: 5s
+    ehonda_attack_1:
+      action: play
+  # The attack lands. Right away if it can't be parried, otherwise when the
+  # parry window closes (custom_code/parry.py).
+  parry_damage_ehonda:
     health_Left_full:
       action: remove
       transition:
         type: fade
         duration: 3s
+    health_Left_1hit:
+      action: play
+      priority: 4
+  parry_started_ehonda:
+    ehonda_attack_1:
+      action: remove
+    ehonda_attack_2:
+      action: remove
+  parry_return_ehonda:
+    ehonda_parry_return:
+      action: play
+  timer_ehonda_fight_timer_complete{device.counters.ehonda_damage.value==1}:
     ehonda:
       action: remove
       transition:
         type: fade
         duration: 5s
-    ehonda_attack_2:
+    ehonda_attack_1:
       action: remove
       transition:
         type: fade
         duration: 5s
+    ehonda_parry_return:
+      action: remove
     ehonda_ryu_attack_1:
       action: remove
       transition:
@@ -170,49 +225,14 @@ slide_player:
       transition:
         type: fade
         duration: 5s
-    ehonda_attack_1:
+    ehonda_attack_2:
       action: play
-    health_Left_1hit:
-      action: play
-      priority: 4
-  timer_ehonda_fight_timer_complete{device.counters.ehonda_damage.value==1}:
+  parry_damage_ehonda_2:
     health_Left_1hit:
       action: remove
       transition:
         type: fade
         duration: 3s
-    ehonda:
-      action: remove
-      transition:
-        type: fade
-        duration: 5s
-    ehonda_attack_1:
-      action: remove
-      transition:
-        type: fade
-        duration: 5s
-    ehonda_ryu_attack_1:
-      action: remove
-      transition:
-        type: fade
-        duration: 5s
-    ehonda_ryu_attack_2:
-      action: remove
-      transition:
-        type: fade
-        duration: 5s
-    ehonda_ko:
-      action: remove
-      transition:
-        type: fade
-        duration: 5s
-    ehonda_ko_loss:
-      action: remove
-      transition:
-        type: fade
-        duration: 5s
-    ehonda_attack_2:
-      action: play
     health_Left_2hit:
       action: play
       priority: 3
@@ -232,6 +252,8 @@ slide_player:
       transition:
         type: fade
         duration: 5s
+    ehonda_parry_return:
+      action: remove
     ehonda_attack_2:
       action: remove
       transition:
@@ -277,6 +299,8 @@ slide_player:
       transition:
         type: fade
         duration: 5s
+    ehonda_parry_return:
+      action: remove
     ehonda_attack_2:
       action: remove
       transition:
@@ -451,4 +475,8 @@ counters:
     persist_state: false
     reset_on_complete: false
     restart_events: mode_ehonda_started
+    control_events:
+      - event: parry_started_ehonda
+        action: subtract
+        value: 1
 

@@ -49,6 +49,8 @@ slide_player:
       transition:
         type: fade
         duration: 5s
+    dhalsim_parry_return:
+      action: remove
     dhalsim_attack_2:
       action: remove
       transition:
@@ -111,6 +113,8 @@ slide_player:
       transition:
         type: fade
         duration: 5s
+    dhalsim_parry_return:
+      action: remove
     dhalsim_attack_2:
       action: remove
       transition:
@@ -135,21 +139,72 @@ slide_player:
       action: play
       expire: 10s
   timer_dhalsim_fight_timer_complete{device.counters.dhalsim_damage.value==0}:
+    dhalsim_parry_return:
+      action: remove
+    dhalsim:
+      action: remove
+      transition:
+        type: fade
+        duration: 5s
+    dhalsim_attack_2:
+      action: remove
+      transition:
+        type: fade
+        duration: 5s
+    dhalsim_ryu_attack_1:
+      action: remove
+      transition:
+        type: fade
+        duration: 5s
+    dhalsim_ryu_attack_2:
+      action: remove
+      transition:
+        type: fade
+        duration: 5s
+    dhalsim_ko:
+      action: remove
+      transition:
+        type: fade
+        duration: 5s
+    dhalsim_ko_loss:
+      action: remove
+      transition:
+        type: fade
+        duration: 5s
+    dhalsim_attack_1:
+      action: play
+  # The attack lands. Right away if it can't be parried, otherwise when the
+  # parry window closes (custom_code/parry.py).
+  parry_damage_dhalsim:
     health_Left_full:
       action: remove
       transition:
         type: fade
         duration: 3s
+    health_Left_1hit:
+      action: play
+      priority: 4
+  parry_started_dhalsim:
+    dhalsim_attack_1:
+      action: remove
+    dhalsim_attack_2:
+      action: remove
+  parry_return_dhalsim:
+    dhalsim_parry_return:
+      action: play
+  timer_dhalsim_fight_timer_complete{device.counters.dhalsim_damage.value==1}:
     dhalsim:
       action: remove
       transition:
         type: fade
         duration: 5s
-    dhalsim_attack_2:
+    dhalsim_attack_1:
       action: remove
       transition:
         type: fade
         duration: 5s
+    dhalsim_parry_return:
+      action: remove
     dhalsim_ryu_attack_1:
       action: remove
       transition:
@@ -170,49 +225,14 @@ slide_player:
       transition:
         type: fade
         duration: 5s
-    dhalsim_attack_1:
+    dhalsim_attack_2:
       action: play
-    health_Left_1hit:
-      action: play
-      priority: 4
-  timer_dhalsim_fight_timer_complete{device.counters.dhalsim_damage.value==1}:
+  parry_damage_dhalsim_2:
     health_Left_1hit:
       action: remove
       transition:
         type: fade
         duration: 3s
-    dhalsim:
-      action: remove
-      transition:
-        type: fade
-        duration: 5s
-    dhalsim_attack_1:
-      action: remove
-      transition:
-        type: fade
-        duration: 5s
-    dhalsim_ryu_attack_1:
-      action: remove
-      transition:
-        type: fade
-        duration: 5s
-    dhalsim_ryu_attack_2:
-      action: remove
-      transition:
-        type: fade
-        duration: 5s
-    dhalsim_ko:
-      action: remove
-      transition:
-        type: fade
-        duration: 5s
-    dhalsim_ko_loss:
-      action: remove
-      transition:
-        type: fade
-        duration: 5s
-    dhalsim_attack_2:
-      action: play
     health_Left_2hit:
       action: play
       priority: 3
@@ -232,6 +252,8 @@ slide_player:
       transition:
         type: fade
         duration: 5s
+    dhalsim_parry_return:
+      action: remove
     dhalsim_attack_2:
       action: remove
       transition:
@@ -277,6 +299,8 @@ slide_player:
       transition:
         type: fade
         duration: 5s
+    dhalsim_parry_return:
+      action: remove
     dhalsim_attack_2:
       action: remove
       transition:
@@ -451,4 +475,8 @@ counters:
     persist_state: false
     reset_on_complete: false
     restart_events: mode_dhalsim_started
+    control_events:
+      - event: parry_started_dhalsim
+        action: subtract
+        value: 1
 

@@ -49,6 +49,8 @@ slide_player:
       transition:
         type: fade
         duration: 5s
+    blanka_parry_return:
+      action: remove
     blanka_attack_2:
       action: remove
       transition:
@@ -111,6 +113,8 @@ slide_player:
       transition:
         type: fade
         duration: 5s
+    blanka_parry_return:
+      action: remove
     blanka_attack_2:
       action: remove
       transition:
@@ -135,21 +139,72 @@ slide_player:
       action: play
       expire: 10s
   timer_blanka_fight_timer_complete{device.counters.blanka_damage.value==0}:
+    blanka_parry_return:
+      action: remove
+    blanka:
+      action: remove
+      transition:
+        type: fade
+        duration: 5s
+    blanka_attack_2:
+      action: remove
+      transition:
+        type: fade
+        duration: 5s
+    blanka_ryu_attack_1:
+      action: remove
+      transition:
+        type: fade
+        duration: 5s
+    blanka_ryu_attack_2:
+      action: remove
+      transition:
+        type: fade
+        duration: 5s
+    blanka_ko:
+      action: remove
+      transition:
+        type: fade
+        duration: 5s
+    blanka_ko_loss:
+      action: remove
+      transition:
+        type: fade
+        duration: 5s
+    blanka_attack_1:
+      action: play
+  # The attack lands. Right away if it can't be parried, otherwise when the
+  # parry window closes (custom_code/parry.py).
+  parry_damage_blanka:
     health_Left_full:
       action: remove
       transition:
         type: fade
         duration: 3s
+    health_Left_1hit:
+      action: play
+      priority: 4
+  parry_started_blanka:
+    blanka_attack_1:
+      action: remove
+    blanka_attack_2:
+      action: remove
+  parry_return_blanka:
+    blanka_parry_return:
+      action: play
+  timer_blanka_fight_timer_complete{device.counters.blanka_damage.value==1}:
     blanka:
       action: remove
       transition:
         type: fade
         duration: 5s
-    blanka_attack_2:
+    blanka_attack_1:
       action: remove
       transition:
         type: fade
         duration: 5s
+    blanka_parry_return:
+      action: remove
     blanka_ryu_attack_1:
       action: remove
       transition:
@@ -170,49 +225,14 @@ slide_player:
       transition:
         type: fade
         duration: 5s
-    blanka_attack_1:
+    blanka_attack_2:
       action: play
-    health_Left_1hit:
-      action: play
-      priority: 4
-  timer_blanka_fight_timer_complete{device.counters.blanka_damage.value==1}:
+  parry_damage_blanka_2:
     health_Left_1hit:
       action: remove
       transition:
         type: fade
         duration: 3s
-    blanka:
-      action: remove
-      transition:
-        type: fade
-        duration: 5s
-    blanka_attack_1:
-      action: remove
-      transition:
-        type: fade
-        duration: 5s
-    blanka_ryu_attack_1:
-      action: remove
-      transition:
-        type: fade
-        duration: 5s
-    blanka_ryu_attack_2:
-      action: remove
-      transition:
-        type: fade
-        duration: 5s
-    blanka_ko:
-      action: remove
-      transition:
-        type: fade
-        duration: 5s
-    blanka_ko_loss:
-      action: remove
-      transition:
-        type: fade
-        duration: 5s
-    blanka_attack_2:
-      action: play
     health_Left_2hit:
       action: play
       priority: 3
@@ -232,6 +252,8 @@ slide_player:
       transition:
         type: fade
         duration: 5s
+    blanka_parry_return:
+      action: remove
     blanka_attack_2:
       action: remove
       transition:
@@ -277,6 +299,8 @@ slide_player:
       transition:
         type: fade
         duration: 5s
+    blanka_parry_return:
+      action: remove
     blanka_attack_2:
       action: remove
       transition:
@@ -451,3 +475,7 @@ counters:
     persist_state: false
     reset_on_complete: false
     restart_events: mode_blanka_started
+    control_events:
+      - event: parry_started_blanka
+        action: subtract
+        value: 1

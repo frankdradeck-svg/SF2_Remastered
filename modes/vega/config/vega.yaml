@@ -49,6 +49,8 @@ slide_player:
       transition:
         type: fade
         duration: 5s
+    vega_parry_return:
+      action: remove
     vega_attack_2:
       action: remove
       transition:
@@ -111,6 +113,8 @@ slide_player:
       transition:
         type: fade
         duration: 5s
+    vega_parry_return:
+      action: remove
     vega_attack_2:
       action: remove
       transition:
@@ -135,21 +139,72 @@ slide_player:
       action: play
       expire: 10s
   timer_vega_fight_timer_complete{device.counters.vega_damage.value==0}:
+    vega_parry_return:
+      action: remove
+    vega:
+      action: remove
+      transition:
+        type: fade
+        duration: 5s
+    vega_attack_2:
+      action: remove
+      transition:
+        type: fade
+        duration: 5s
+    vega_ryu_attack_1:
+      action: remove
+      transition:
+        type: fade
+        duration: 5s
+    vega_ryu_attack_2:
+      action: remove
+      transition:
+        type: fade
+        duration: 5s
+    vega_ko:
+      action: remove
+      transition:
+        type: fade
+        duration: 5s
+    vega_ko_loss:
+      action: remove
+      transition:
+        type: fade
+        duration: 5s
+    vega_attack_1:
+      action: play
+  # The attack lands. Right away if it can't be parried, otherwise when the
+  # parry window closes (custom_code/parry.py).
+  parry_damage_vega:
     health_Left_full:
       action: remove
       transition:
         type: fade
         duration: 3s
+    health_Left_1hit:
+      action: play
+      priority: 4
+  parry_started_vega:
+    vega_attack_1:
+      action: remove
+    vega_attack_2:
+      action: remove
+  parry_return_vega:
+    vega_parry_return:
+      action: play
+  timer_vega_fight_timer_complete{device.counters.vega_damage.value==1}:
     vega:
       action: remove
       transition:
         type: fade
         duration: 5s
-    vega_attack_2:
+    vega_attack_1:
       action: remove
       transition:
         type: fade
         duration: 5s
+    vega_parry_return:
+      action: remove
     vega_ryu_attack_1:
       action: remove
       transition:
@@ -170,49 +225,14 @@ slide_player:
       transition:
         type: fade
         duration: 5s
-    vega_attack_1:
+    vega_attack_2:
       action: play
-    health_Left_1hit:
-      action: play
-      priority: 4
-  timer_vega_fight_timer_complete{device.counters.vega_damage.value==1}:
+  parry_damage_vega_2:
     health_Left_1hit:
       action: remove
       transition:
         type: fade
         duration: 3s
-    vega:
-      action: remove
-      transition:
-        type: fade
-        duration: 5s
-    vega_attack_1:
-      action: remove
-      transition:
-        type: fade
-        duration: 5s
-    vega_ryu_attack_1:
-      action: remove
-      transition:
-        type: fade
-        duration: 5s
-    vega_ryu_attack_2:
-      action: remove
-      transition:
-        type: fade
-        duration: 5s
-    vega_ko:
-      action: remove
-      transition:
-        type: fade
-        duration: 5s
-    vega_ko_loss:
-      action: remove
-      transition:
-        type: fade
-        duration: 5s
-    vega_attack_2:
-      action: play
     health_Left_2hit:
       action: play
       priority: 3
@@ -232,6 +252,8 @@ slide_player:
       transition:
         type: fade
         duration: 5s
+    vega_parry_return:
+      action: remove
     vega_attack_2:
       action: remove
       transition:
@@ -277,6 +299,8 @@ slide_player:
       transition:
         type: fade
         duration: 5s
+    vega_parry_return:
+      action: remove
     vega_attack_2:
       action: remove
       transition:
@@ -447,4 +471,8 @@ counters:
     persist_state: false
     reset_on_complete: false
     restart_events: mode_vega_started
+    control_events:
+      - event: parry_started_vega
+        action: subtract
+        value: 1
 
