@@ -698,9 +698,10 @@ diverters:
     enable_events: ball_starting, ball_started
 
 timed_switches:
+  # Long press of the action button: the right ramp (event_player in global.yaml)
   action_long_press:
     switches: s_action
-    time: 2s
+    time: 1s
     
 playfields:
   playfield:
